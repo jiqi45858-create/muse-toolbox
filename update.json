@@ -1,15 +1,13 @@
 {
-  "version": "3.29",
-  "versionCode": 329,
+  "version": "3.30",
+  "versionCode": 330,
   "changelog": {
     "added": [
-      "下载量统计修准：官网下载、App 内更新下载、新设备首次打开（附件/朋友转发安装包都算）三渠道合并计数",
-      "分享文案带官网链接，朋友点开下载即计入"
+      "官网链接更新：分享文案带新官网链接，朋友点开即可下载体验"
     ],
     "removed": [],
     "fixed": [
-      "修复数据看板下载数全是 0、在线人数不准：心跳多通道并发，任一通即可达",
-      "包含 v3.28 全部更新：匿名统计、官网宣传页、苹果网页版添加桌面、常用工具动态排序"
+      "包含 v3.29 全部更新：下载量三渠道计数、在线人数实时统计、常用工具动态排序"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
