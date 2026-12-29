@@ -8,7 +8,8 @@
     ],
     "removed": [],
     "fixed": [
-      "头像与壁纸加载提速：缩略图更小（头像180px、壁纸150x233）、预取下一屏更多、通道切换更快、看过的图本机缓存秒显"
+      "头像与壁纸加载提速：缩略图更小（头像180px、壁纸150x233）、预取下一屏更多、通道切换更快、看过的图本机缓存秒显",
+      "修复进首页不弹更新提醒：更新检查改为多源并行、一进首页就查，有新版直接弹窗显示更新内容"
     ]
   },
   "downloadUrl": "https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk"

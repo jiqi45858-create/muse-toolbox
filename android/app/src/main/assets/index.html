@@ -15746,19 +15746,34 @@ const UPDATE_MIRRORS=[
       return info.versionCode>APP_VERSION_CODE;
     return cmpVer(info.version,APP_VERSION)>0;
   }
-  async function fetchUpdateInfo(){
+  /* v3.23 修复更新弹窗不弹：旧版三源串行各等 9 秒，国内 raw 慢/超时后
+     jsDelivr 带 ?t= 缓存戳会回旧版 update.json，判定无新版就停、永远轮不到
+     后面的镜像。现在三源并行竞速、不加缓存戳：任一源报新版立即弹窗，
+     只有全部源都回旧版/失败才算无更新；单源 7 秒封顶。 */
+  function fetchUpdateInfo(){
     var urls=[UPDATE_URL].concat(UPDATE_MIRRORS).filter(Boolean);
-    var lastErr=null;
-    for(var i=0;i<urls.length;i++){
-      try{
-        var r=await x32Fetch(urls[i]+(urls[i].indexOf("?")<0?"?":"&")+"t="+Date.now(),9000);
-        if(!r.ok)throw new Error(r.status);
-        var j=await r.json();
-        if(j&&j.version)return j;
-        throw new Error("shape");
-      }catch(e){lastErr=e}
-    }
-    throw lastErr||new Error("fail");
+    return new Promise(function(resolve,reject){
+      var left=urls.length,best=null,lastErr=null,done=false;
+      if(!left){reject(new Error("fail"));return}
+      urls.forEach(function(u){
+        x32Fetch(u,7000).then(function(r){
+          if(!r.ok)throw new Error(r.status);
+          return r.json();
+        }).then(function(j){
+          if(done)return;
+          if(j&&j.version){
+            if(!best||cmpVer(j.version,best.version)>0||
+               (j.versionCode||0)>(best.versionCode||0))best=j;
+            if(isNewer(j)){done=true;resolve(j);return}
+          }
+          if(--left<=0){done=true;best?resolve(best):reject(lastErr||new Error("fail"))}
+        }).catch(function(e){
+          if(done)return;
+          lastErr=e;
+          if(--left<=0){done=true;best?resolve(best):reject(lastErr||new Error("fail"))}
+        });
+      });
+    });
   }
   function changelogHtml(cl){
     if(!cl)return '<p class="upd-plain">本次更新优化了使用体验，建议升级到最新版。</p>';
@@ -15844,8 +15859,17 @@ const UPDATE_MIRRORS=[
     aboutBtn.disabled=false;
     aboutBtn.textContent=old;
   });
-  /* 启动后延迟自动检查，不挡首屏；只在有新版时弹窗 */
-  setTimeout(function(){checkUpdate(false)},2500);
+  /* 一进首页就检查（300ms 后，不挡首屏渲染）；有新版直接弹窗，
+     无新版/离线静默。回首页 tab 时若距上次检查超 10 分钟再查一次。 */
+  var lastCheckAt=Date.now();
+  setTimeout(function(){checkUpdate(false)},300);
+  document.querySelectorAll('.tab[data-page="home"]').forEach(function(t){
+    t.addEventListener("click",function(){
+      if(Date.now()-lastCheckAt>10*60*1000&&mask&&!mask.classList.contains("on")){
+        lastCheckAt=Date.now();checkUpdate(false);
+      }
+    });
+  });
 })();
 </script>
 </body>
