@@ -1,16 +1,21 @@
 {
-  "version": "3.23",
-  "versionCode": 323,
+  "version": "3.24",
+  "versionCode": 324,
   "changelog": {
     "added": [
-      "头像大全内置图库扩到11888张（18大类深抓扩库、分类纯净去重）",
-      "聚合壁纸内置图库大幅扩量：adesk十四大类10578张、混合流1320张、热门流814张，哲风/壁纸墙/Craft/Arst/图集/Unsplash/Bing各源同步扩量"
+      "更新下载新增国内镜像线路，不开 VPN 也能下载安装包"
     ],
     "removed": [],
     "fixed": [
-      "头像与壁纸加载提速：缩略图更小（头像180px、壁纸150x233）、预取下一屏更多、通道切换更快、看过的图本机缓存秒显",
-      "修复进首页不弹更新提醒：更新检查改为多源并行、一进首页就查，有新版直接弹窗显示更新内容"
+      "修复 App 内更新下载失败：下载改为多源依次回退（gh-proxy 镜像优先、GitHub 原链兜底），一条线路失败自动换下一条",
+      "包含 v3.23 全部更新：头像大全扩到11888张、聚合壁纸大幅扩量、头像壁纸加载提速、进首页自动弹窗提醒更新"
     ]
   },
-  "downloadUrl": "https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk"
+  "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+  "downloadUrls": [
+    "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+    "https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+    "https://ghproxy.net/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+    "https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk"
+  ]
 }

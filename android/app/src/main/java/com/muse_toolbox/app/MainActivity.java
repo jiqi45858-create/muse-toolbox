@@ -52,6 +52,8 @@ import java.io.OutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -457,9 +459,70 @@ public class MainActivity extends Activity {
                 return true;
             }catch(Exception ignored){ return false; }
         }
-        @JavascriptInterface public boolean downloadAndInstall(String url){
+        // v3.24: JS 传入 JSON 数组形式的候选下载源(国内镜像优先、GitHub 原链兜底),
+        // 也兼容旧版单个 URL 字符串。依次尝试,一条线路失败自动换下一条。
+        private List<String> parseDownloadUrls(String urlOrJson){
+            LinkedHashSet<String> set=new LinkedHashSet<>();
             try{
-                if(url==null||!url.startsWith("https://"))return false;
+                String t=urlOrJson==null?"":urlOrJson.trim();
+                if(t.startsWith("[")){
+                    JSONArray arr=new JSONArray(t);
+                    for(int i=0;i<arr.length();i++){
+                        String u=arr.optString(i,"").trim();
+                        if(u.startsWith("https://"))set.add(u);
+                    }
+                }else if(t.startsWith("https://")){
+                    set.add(t);
+                }
+            }catch(Exception ignored){}
+            return new ArrayList<>(set);
+        }
+        private String hostOf(String url){
+            try{ String h=new URL(url).getHost(); return h==null?url:h; }
+            catch(Exception e){ return url; }
+        }
+        private long downloadApkOnce(String url,File f)throws Exception{
+            String cur=url;
+            HttpURLConnection conn=null;
+            for(int hop=0;hop<6;hop++){
+                conn=(HttpURLConnection)new URL(cur).openConnection();
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(60000);
+                conn.setRequestProperty("User-Agent","MuseToolbox-Update");
+                int code=conn.getResponseCode();
+                if(code>=300&&code<400){
+                    String loc=conn.getHeaderField("Location");
+                    conn.disconnect();
+                    if(loc==null)throw new Exception("重定向无地址");
+                    cur=new URL(new URL(cur),loc).toString();
+                    if(!cur.startsWith("https://"))throw new Exception("重定向非https");
+                    continue;
+                }
+                if(code!=200)throw new Exception("HTTP "+code);
+                break;
+            }
+            if(conn==null)throw new Exception("连接失败");
+            long expected=conn.getContentLengthLong();
+            long total=0; boolean pk=false;
+            try(InputStream in=conn.getInputStream();
+                FileOutputStream out=new FileOutputStream(f)){
+                byte[] buf=new byte[65536]; int n;
+                while((n=in.read(buf))>0){
+                    if(total==0)pk=(n>=2&&buf[0]=='P'&&buf[1]=='K');
+                    out.write(buf,0,n); total+=n;
+                }
+            } finally { conn.disconnect(); }
+            if(!pk)throw new Exception("下载内容不是安装包");
+            if(total<100000)throw new Exception("安装包不完整("+total+"字节)");
+            if(expected>0&&total!=expected)
+                throw new Exception("下载中断("+total+"/"+expected+"字节)");
+            return total;
+        }
+        @JavascriptInterface public boolean downloadAndInstall(String urlOrJson){
+            try{
+                final List<String> urls=parseDownloadUrls(urlOrJson);
+                if(urls.isEmpty())return false;
                 // Android 8+ 需要用户允许本应用安装未知应用，先引导去开启
                 if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){
                     runOnUiThread(()->Toast.makeText(MainActivity.this,
@@ -472,62 +535,50 @@ public class MainActivity extends Activity {
                     return true;
                 }
                 runOnUiThread(()->Toast.makeText(MainActivity.this,
-                    "正在下载最新安装包…",Toast.LENGTH_SHORT).show());
+                    "正在下载最新安装包（国内镜像优先，共"+urls.size()+"条线路）…",Toast.LENGTH_SHORT).show());
                 new Thread(()->{
-                    try{
-                        File dir=new File(getCacheDir(),"share");
-                        if(!dir.exists())dir.mkdirs();
-                        String safe="暮色工具箱-update.apk";
-                        File f=new File(dir,safe);
-                        String cur=url;
-                        HttpURLConnection conn=null;
-                        for(int hop=0;hop<6;hop++){
-                            conn=(HttpURLConnection)new URL(cur).openConnection();
-                            conn.setInstanceFollowRedirects(false);
-                            conn.setConnectTimeout(15000);
-                            conn.setReadTimeout(60000);
-                            conn.setRequestProperty("User-Agent","MuseToolbox-Update");
-                            int code=conn.getResponseCode();
-                            if(code>=300&&code<400){
-                                String loc=conn.getHeaderField("Location");
-                                conn.disconnect();
-                                if(loc==null)throw new Exception("redirect");
-                                cur=new URL(new URL(cur),loc).toString();
-                                if(!cur.startsWith("https://"))throw new Exception("scheme");
-                                continue;
+                    File dir=new File(getCacheDir(),"share");
+                    if(!dir.exists())dir.mkdirs();
+                    String safe="暮色工具箱-update.apk";
+                    File f=new File(dir,safe);
+                    String lastErr="";
+                    for(int i=0;i<urls.size();i++){
+                        String url=urls.get(i);
+                        try{
+                            if(i>0){
+                                final int line=i+1;
+                                runOnUiThread(()->Toast.makeText(MainActivity.this,
+                                    "上一条线路失败，正在换第"+line+"条线路下载…",Toast.LENGTH_SHORT).show());
                             }
-                            if(code!=200)throw new Exception("http "+code);
-                            break;
+                            downloadApkOnce(url,f);
+                            Uri uri=new Uri.Builder().scheme("content")
+                                .authority(getPackageName()+".fileprovider")
+                                .appendPath("share").appendPath(safe).build();
+                            runOnUiThread(()->{
+                                try{
+                                    Toast.makeText(MainActivity.this,
+                                        "下载完成，正在打开安装…",Toast.LENGTH_SHORT).show();
+                                    Intent in=new Intent(Intent.ACTION_VIEW);
+                                    in.setDataAndType(uri,"application/vnd.android.package-archive");
+                                    in.setClipData(ClipData.newUri(getContentResolver(),safe,uri));
+                                    in.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                        |Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    startActivity(in);
+                                }catch(Exception e){
+                                    Toast.makeText(MainActivity.this,
+                                        "安装包已下载，但打开安装失败，请到关于页重试",Toast.LENGTH_LONG).show();
+                                }
+                            });
+                            return;
+                        }catch(Exception e){
+                            lastErr=hostOf(url)+": "+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage());
+                            try{ if(f.exists())f.delete(); }catch(Exception ignored){}
                         }
-                        long total=0;
-                        try(InputStream in=conn.getInputStream();
-                            FileOutputStream out=new FileOutputStream(f)){
-                            byte[] buf=new byte[65536]; int n;
-                            while((n=in.read(buf))>0){ out.write(buf,0,n); total+=n; }
-                        } finally { conn.disconnect(); }
-                        if(total<100000)throw new Exception("too small");
-                        Uri uri=new Uri.Builder().scheme("content")
-                            .authority(getPackageName()+".fileprovider")
-                            .appendPath("share").appendPath(safe).build();
-                        runOnUiThread(()->{
-                            try{
-                                Toast.makeText(MainActivity.this,
-                                    "下载完成，正在打开安装…",Toast.LENGTH_SHORT).show();
-                                Intent i=new Intent(Intent.ACTION_VIEW);
-                                i.setDataAndType(uri,"application/vnd.android.package-archive");
-                                i.setClipData(ClipData.newUri(getContentResolver(),safe,uri));
-                                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                                    |Intent.FLAG_ACTIVITY_NEW_TASK);
-                                startActivity(i);
-                            }catch(Exception e){
-                                Toast.makeText(MainActivity.this,
-                                    "打开安装失败，请到关于页重试",Toast.LENGTH_LONG).show();
-                            }
-                        });
-                    }catch(Exception e){
-                        runOnUiThread(()->Toast.makeText(MainActivity.this,
-                            "下载失败，请检查网络后到关于页重试",Toast.LENGTH_LONG).show());
                     }
+                    final String err=lastErr;
+                    runOnUiThread(()->Toast.makeText(MainActivity.this,
+                        "下载失败：已试"+urls.size()+"条线路（镜像+GitHub）仍未成功（"+err+"），请换个网络后到关于页重试",
+                        Toast.LENGTH_LONG).show());
                 }).start();
                 return true;
             }catch(Exception ignored){ return false; }
