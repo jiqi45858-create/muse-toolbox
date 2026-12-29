@@ -8,7 +8,8 @@
     "removed": [],
     "fixed": [
       "修复 App 内更新下载失败：下载改为多源依次回退（gh-proxy 镜像优先、GitHub 原链兜底），一条线路失败自动换下一条",
-      "包含 v3.23 全部更新：头像大全扩到11888张、聚合壁纸大幅扩量、头像壁纸加载提速、进首页自动弹窗提醒更新"
+      "包含 v3.23 全部更新：头像大全扩到11888张、聚合壁纸大幅扩量、头像壁纸加载提速、进首页自动弹窗提醒更新",
+      "头像/壁纸去重补强：跨源跨分类全局已看去重、首页最新与封面记已看、已看记录上限扩到60000条，刷多屏不重复"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

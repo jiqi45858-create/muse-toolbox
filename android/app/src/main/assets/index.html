@@ -2194,11 +2194,36 @@ function bakedIds(b64){
 function loadSeen(key){
   try{const a=store.get(key,[]);return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}
 }
+/* 已看键存 16 位短哈希（cyrb53）：头像 11888 张 + 壁纸双键全记下也不撑爆本机存储 */
+function seenHash(str){
+  str=String(str==null?"":str);
+  let h1=0xdeadbeef,h2=0x41c6ce57;
+  for(let i=0,ch;i<str.length;i++){
+    ch=str.charCodeAt(i);
+    h1=Math.imul(h1^ch,2654435761);
+    h2=Math.imul(h2^ch,1597334677);
+  }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
+}
+/* 新键已有记录直接用；没有则把旧键记录逐条转哈希迁移过来，老用户已看不丢 */
+function loadSeenHashed(newKey,oldKey,oldToKey){
+  try{
+    const cur=store.get(newKey,null);
+    if(Array.isArray(cur))return new Set(cur);
+    const old=store.get(oldKey,[]);
+    const set=new Set();
+    if(Array.isArray(old))old.forEach(v=>{if(typeof v==="string"&&v)set.add(oldToKey(v))});
+    if(set.size)saveSeen(newKey,set);
+    return set;
+  }catch(e){return new Set()}
+}
 const seenSaveTimers={};
 function saveSeen(key,set){
   clearTimeout(seenSaveTimers[key]);
   seenSaveTimers[key]=setTimeout(()=>{
-    try{store.set(key,[...set].slice(-8000))}catch(e){}
+    try{store.set(key,[...set].slice(-60000))}catch(e){}
   },700);
 }
 function cursorGet(storeKey,feedKey){
@@ -6928,8 +6953,8 @@ const WP_QINGXIN_CAT="4ef0a35c0569795756000000"; /* adesk 情感 */
    Bing 多地区轮换合并。page 为批次号，调用方顺序递增并全局去重，绝不随机跳页。 */
 /* v3.9.2 壁纸全局去重：按 id + URL 归一化双键判重（哲风同一张图的 png/webp
    缩略变体、360 不同尺寸后缀都算同一张），跨源/跨 tab 记住已看，绝不重复刷。 */
-const wpSeenGlobal=loadSeen("wpSeen2");
-function wpMarkSeen(k){if(!wpSeenGlobal.has(k)){wpSeenGlobal.add(k);saveSeen("wpSeen2",wpSeenGlobal)}}
+const wpSeenGlobal=loadSeenHashed("wpSeen3","wpSeen2",v=>seenHash(v));
+function wpMarkSeen(k){if(!wpSeenGlobal.has(k)){wpSeenGlobal.add(k);saveSeen("wpSeen3",wpSeenGlobal)}}
 function wpNormUrl(u){
   return String(u||"").replace(/^https?:\/\//,"").split("?")[0]
     .replace(/_s\d+q\d+\.(webp|jpg|jpeg|png)$/i,"")
@@ -6938,8 +6963,8 @@ function wpNormUrl(u){
 }
 function wpKeys(it){
   const keys=[];
-  if(it&&it.id)keys.push("id:"+String(it.id).split("~")[0].toLowerCase());
-  if(it&&it.url)keys.push("url:"+wpNormUrl(it.url));
+  if(it&&it.id)keys.push(seenHash("id:"+String(it.id).split("~")[0].toLowerCase()));
+  if(it&&it.url)keys.push(seenHash("url:"+wpNormUrl(it.url)));
   return keys;
 }
 function wpMerge(lists){
@@ -7331,8 +7356,17 @@ RENDER.wallpaper=body=>{
     latestBox.classList.add("wp-grid");
     function renderLatest(){
       latestBox.innerHTML="";
-      const shown=homeLatest.slice(0,9);
-      shown.forEach((it,i)=>latestBox.appendChild(cell(it,homeLatest,i)));
+      /* 只展示未看的 9 张（批内也去重），展示即记已看：进源页/切源不再重复 */
+      const batch=new Set(),shown=[];
+      for(const it of homeLatest){
+        if(shown.length>=9)break;
+        const keys=wpKeys(it);
+        if(!keys.length||keys.some(k=>batch.has(k)||wpSeenGlobal.has(k)))continue;
+        keys.forEach(k=>batch.add(k));
+        shown.push(it);
+      }
+      shown.forEach(it=>wpKeys(it).forEach(k=>wpMarkSeen(k)));
+      shown.forEach((it,i)=>latestBox.appendChild(cell(it,shown,i)));
       latestMeta.textContent="已加载 "+homeLatest.length+" 张"+
         (homeLatestAt?" · "+liveClock(homeLatestAt)+" 更新":" · 内置图库秒开");
     }
@@ -7460,7 +7494,7 @@ RENDER.wallpaper=body=>{
     head.appendChild(titleBox);
     head.appendChild(el("div","sp"));
     const refreshBtn=el("button","btn small primary","刷新最新");
-    refreshBtn.onclick=()=>{renderFrom(0,true);checkFresh(true)};
+    refreshBtn.onclick=()=>{renderFrom(cursor,false);checkFresh(true)};
     head.appendChild(refreshBtn);
     root.appendChild(head);
     const newBar=makeNewBar("有新壁纸，点击查看",()=>applyFresh());
@@ -7512,7 +7546,7 @@ RENDER.wallpaper=body=>{
       b.onclick=()=>{
         if(exhausted){
           pool.forEach(it=>wpKeys(it).forEach(k=>wpSeenGlobal.delete(k)));
-          saveSeen("wpSeen2",wpSeenGlobal);
+          saveSeen("wpSeen3",wpSeenGlobal);
           renderFrom(0,true);
           toast("从头再看这一源");
         }else loadPage(false);
@@ -7599,7 +7633,7 @@ RENDER.wallpaper=body=>{
       body.scrollTop=0;
       if(pool.length&&pool.every(it=>isSeen(it))){
         pool.forEach(it=>wpKeys(it).forEach(k=>wpSeenGlobal.delete(k)));
-        saveSeen("wpSeen2",wpSeenGlobal);
+        saveSeen("wpSeen3",wpSeenGlobal);
         force=true;cursor=0;
       }
       loadPage(force);
@@ -7626,7 +7660,7 @@ RENDER.wallpaper=body=>{
       if(navigator.onLine===false)return Promise.resolve();
       return withTimeout(wpSourceFetch(src.id,tab,0,catId,recSeed),8000).then(list=>{
         apiOk=true;
-        const fresh=(list||[]).filter(it=>it&&it.id&&
+        const fresh=wpMerge([list]).filter(it=>it&&it.id&&
           !wpKeys(it).some(k=>poolSet.has(k))&&!isSeen(it))
           .map(it=>({...it,src:src.id}));
         if(fresh.length){
@@ -7637,7 +7671,7 @@ RENDER.wallpaper=body=>{
     }
     function setupPool(){
       feedKey=src.id+"|"+tab+"|"+catId;
-      pool=bakedOf(src.id,tab,catId,recSeed).map(it=>({...it,src:src.id}));
+      pool=wpMerge([bakedOf(src.id,tab,catId,recSeed)]).map(it=>({...it,src:src.id}));
       poolSet=new Set();
       pool.forEach(it=>wpKeys(it).forEach(k=>poolSet.add(k)));
       cursor=cursorGet("wpCursor",feedKey);
@@ -7656,7 +7690,7 @@ RENDER.wallpaper=body=>{
       observer.observe(sentinel);
     }
     setScrollFallback(()=>{if(nearBottom(body))maybeMore()});
-    currentRefresh=()=>{renderFrom(0,true);return checkFresh()};
+    currentRefresh=()=>{renderFrom(cursor,false);return checkFresh()};
     currentLiveCheck=()=>{if(alive&&view==="source")checkFresh()};
     setTimeout(()=>{if(alive&&view==="source")checkFresh()},3500);
   }
@@ -8078,8 +8112,10 @@ function avAdeskId(url){
 /* v3.9.2 全局去重：已显示集合跨分类/精选/最新共用（本次打开期间记住已看），
    按接口 id + 图片 URL 归一化双键判重，同一张图在同一流里绝不出现第二次。
    旧版重复根源：超时拿同一批内置图加后缀重复刷、随机跳页撞回看过的页、精选混排其他组。 */
-const avSeenGlobal=loadSeen("avSeen2");
-function avMarkSeen(id){if(id&&!avSeenGlobal.has(id)){avSeenGlobal.add(id);saveSeen("avSeen2",avSeenGlobal)}}
+const avSeenGlobal=loadSeenHashed("avSeen3","avSeen2",v=>seenHash("id:"+String(v).toLowerCase()));
+function avKey(id){return seenHash("id:"+String(id).toLowerCase())}
+function avSeen(id){return !!id&&avSeenGlobal.has(avKey(id))}
+function avMarkSeen(id){if(id&&!avSeen(id)){avSeenGlobal.add(avKey(id));saveSeen("avSeen3",avSeenGlobal)}}
 function avNormUrl(u){
   return String(u||"").replace(/^https?:\/\//,"").split("?")[0]
     .replace(/_s\d+q\d+\.(webp|jpg|jpeg|png)$/i,"").replace(/\.(webp|jpg|jpeg|png)$/i,"").toLowerCase();
@@ -9139,15 +9175,18 @@ RENDER.avatars=body=>{
     const latestBox=el("div");root.appendChild(latestBox);
     let latestList=[];
     function renderLatest(rawList){
+      /* 过滤已看 + 批内去重，展示的 12 张记已看：进分类/精选不再重复 */
       const seenIds=new Set();latestList=[];homeCoverSeen.clear();
       (rawList||[]).forEach(raw=>{
-        if(!raw||!raw.id||seenIds.has(raw.id))return;
+        if(!raw||!raw.id||seenIds.has(raw.id)||avSeen(raw.id))return;
         seenIds.add(raw.id);homeCoverSeen.add(raw.id);
         latestList.push(avAdeskItem("最新头像",raw));
       });
+      const shown=latestList.slice(0,12);
+      shown.forEach(item=>avMarkSeen(item.d.id));
       latestBox.innerHTML="";
       const grid=el("div","av-grid");
-      latestList.slice(0,12).forEach(item=>grid.appendChild(avCell(item,it=>openPreview(it,latestList))));
+      shown.forEach(item=>grid.appendChild(avCell(item,it=>openPreview(it,latestList))));
       latestBox.appendChild(grid);
       latestCnt.textContent="已加载 "+latestList.length+" 张";
     }
@@ -9169,8 +9208,9 @@ RENDER.avatars=body=>{
         if(!g.items||!g.items.length)return;
         const seenIds=new Set();
         g.items=g.items.filter(it=>it&&it.id&&!seenIds.has(it.id)&&seenIds.add(it.id));
-        const cover=g.items.find(it=>!homeCoverSeen.has(it.id))||g.items[0];
-        homeCoverSeen.add(cover.id);
+        const cover=g.items.find(it=>!homeCoverSeen.has(it.id)&&!avSeen(it.id))||
+          g.items.find(it=>!homeCoverSeen.has(it.id))||g.items[0];
+        homeCoverSeen.add(cover.id);avMarkSeen(cover.id);
         const b=el("button","av-cat");b.type="button";
         b.appendChild(avImg({k:"adesk",id:cover.id,seed:cover.id},g.name,()=>b.classList.add("done")));
         const cap=el("span");cap.textContent=g.name;
@@ -9204,11 +9244,11 @@ RENDER.avatars=body=>{
       (list||[]).forEach(c=>{
         const b=el("button","av-cat");b.type="button";
         let coverId=c.imgId;
-        if(coverId&&homeCoverSeen.has(coverId)){
-          const alt=avBakedItems(c._id).find(id=>!homeCoverSeen.has(id));
+        if(!coverId||homeCoverSeen.has(coverId)||avSeen(coverId)){
+          const alt=avBakedItems(c._id).find(id=>!homeCoverSeen.has(id)&&!avSeen(id));
           if(alt)coverId=alt;
         }
-        if(coverId)homeCoverSeen.add(coverId);
+        if(coverId){homeCoverSeen.add(coverId);avMarkSeen(coverId)}
         if(coverId)b.appendChild(avImg({k:"adesk",id:coverId,seed:coverId},c.name,()=>b.classList.add("done")));
         else b.classList.add("done");
         const cap=el("span");cap.textContent=c.name;
@@ -9242,7 +9282,7 @@ RENDER.avatars=body=>{
       avLatestBatch(0).then(rawList=>{
         const known=new Set(bakedIds(AV_BAKED_LATEST));
         (curHome.latest||[]).forEach(r=>known.add(r.id));
-        const fresh=(rawList||[]).filter(r=>r&&r.id&&!known.has(r.id)&&!avSeenGlobal.has(r.id));
+        const fresh=(rawList||[]).filter(r=>r&&r.id&&!known.has(r.id)&&!avSeen(r.id));
         if(fresh.length)newBar.show("有 "+fresh.length+" 张新头像，点击刷新");
       }).catch(()=>{});
     };
@@ -9274,7 +9314,7 @@ RENDER.avatars=body=>{
     avPollGen++;avHomeToken++;
     avAdeskImgOk=0;avAdeskImgFail=0;avImgFailHook=null;
     root.innerHTML="";body.scrollTop=0;
-    const pool=(opts.poolIds||[]).slice();
+    const pool=[...new Set(opts.poolIds||[])];
     const poolSet=new Set(pool);
     let cursor=cursorGet("avCursor",opts.feedKey);
     if(cursor<0||cursor>=pool.length)cursor=0;
@@ -9338,7 +9378,7 @@ RENDER.avatars=body=>{
         const id=pool[cursor];
         cursor=(cursor+1)%pool.length;steps++;
         if(seenLocal.has(id))continue;
-        if(!force&&avSeenGlobal.has(id))continue;
+        if(!force&&avSeen(id))continue;
         picked.push(id);
       }
       cursorSet("avCursor",opts.feedKey,cursor);
@@ -9348,7 +9388,7 @@ RENDER.avatars=body=>{
       const specs=[];
       for(let i=0;i<pool.length&&specs.length<9;i++){
         const id=pool[(cursor+i)%pool.length];
-        if(!avSeenGlobal.has(id)&&!seenLocal.has(id)){
+        if(!avSeen(id)&&!seenLocal.has(id)){
           const d={k:"adesk",id:id};
           const chan=avChanSpec();
           specs.push({
@@ -9386,9 +9426,9 @@ RENDER.avatars=body=>{
       list.length=0;shown=0;seenLocal.clear();grid.innerHTML="";
       exhausted=false;cursor=pool.length?((idx%pool.length)+pool.length)%pool.length:0;
       body.scrollTop=0;
-      if(pool.length&&pool.every(id=>avSeenGlobal.has(id))){
-        pool.forEach(id=>avSeenGlobal.delete(id));
-        saveSeen("avSeen2",avSeenGlobal);
+      if(pool.length&&pool.every(id=>avSeen(id))){
+        pool.forEach(id=>avSeenGlobal.delete(avKey(id)));
+        saveSeen("avSeen3",avSeenGlobal);
         force=true;cursor=0;
       }
       loadPage(force);
@@ -9410,8 +9450,12 @@ RENDER.avatars=body=>{
     function checkFresh(){
       if(!opts.fetchFresh||navigator.onLine===false)return Promise.resolve();
       return withTimeout(opts.fetchFresh(),8000).then(rawList=>{
-        const fresh=(rawList||[]).filter(raw=>raw&&raw.id&&
-          !poolSet.has(raw.id)&&!avSeenGlobal.has(raw.id)&&!seenLocal.has(raw.id));
+        const batch=new Set();
+        const fresh=(rawList||[]).filter(raw=>{
+          if(!raw||!raw.id||batch.has(raw.id))return false;
+          batch.add(raw.id);
+          return !poolSet.has(raw.id)&&!avSeen(raw.id)&&!seenLocal.has(raw.id);
+        });
         if(fresh.length){
           pendingFresh=fresh;
           newBar.show("有 "+fresh.length+" 张新图，点击查看");
@@ -9425,8 +9469,8 @@ RENDER.avatars=body=>{
     };
     moreBtn.onclick=()=>{
       if(exhausted){
-        pool.forEach(id=>avSeenGlobal.delete(id));
-        saveSeen("avSeen2",avSeenGlobal);
+        pool.forEach(id=>avSeenGlobal.delete(avKey(id)));
+        saveSeen("avSeen3",avSeenGlobal);
         renderFrom(0,true);
         toast("从头再看这一类");
       }else loadPage(false);
@@ -9439,7 +9483,7 @@ RENDER.avatars=body=>{
       observer.observe(sentinel);
     }
     setScrollFallback(()=>{if(nearBottom(body))maybeMore()});
-    currentRefresh=()=>{renderFrom(0,true);return checkFresh()};
+    currentRefresh=()=>{renderFrom(cursor,false);return checkFresh()};
     currentLiveCheck=()=>{checkFresh()};
     renderFrom(cursor,false);
     updateMeta();setMore();
