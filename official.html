@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>暮色工具箱官网 · 97 个工具装进一个 App</title>
+<meta name="description" content="暮色工具箱官方下载：97 个工具、11888 张头像、海量壁纸、69 家电台，安卓安装包约 720KB，不开 VPN 也能下载。LX 工作室出品。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#2e7d32;--deep:#1b4d2e;--mint:#e8f5e9;--ink:#17251b;--mut:#5a6b5f;--card:#fff;--line:#dfe9df}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f4f8f3;overflow-x:hidden}
+section{min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:56px 20px 96px;max-width:980px;margin:0 auto;width:100%}
+.kicker{color:var(--green);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:12px}
+h1{font-size:clamp(42px,11vw,76px);line-height:1.08;color:var(--deep)}
+h2{font-size:clamp(30px,7.5vw,48px);line-height:1.2;color:var(--deep);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:8px}
+p.lead{font-size:clamp(16px,4.4vw,20px);color:var(--mut);line-height:1.75;margin:14px 0}
+.logo{width:92px;height:92px;border-radius:34% 66% 58% 42%/46% 38% 62% 54%;background:linear-gradient(145deg,#43a047,#1b5e20);color:#fff;font-size:46px;font-weight:800;display:grid;place-items:center;box-shadow:0 18px 40px rgba(46,125,50,.35);margin-bottom:22px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.badges span{background:var(--mint);color:var(--deep);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.dl{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;text-decoration:none;font-size:20px;font-weight:800;padding:18px 38px;border-radius:999px;box-shadow:0 16px 36px rgba(46,125,50,.4);border:0;cursor:pointer}
+.dl:active{transform:scale(.98)}
+.dlsub{margin-top:12px;color:var(--mut);font-size:14px}
+.alt{margin-top:8px;font-size:13px;color:var(--mut)}
+.alt a{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 14px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--green)}
+.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card,.catcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.card p,.catcard p{color:var(--mut);line-height:1.7;font-size:15px}
+.catcard .glyph{width:48px;height:48px;border-radius:16px;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:10px}
+.catcard b{color:var(--green);font-size:13px}
+.toolcat{margin-top:22px}
+.toolcat h3{color:var(--deep)}
+.toolgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:640px){.toolgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.toolgrid{grid-template-columns:1fr 1fr 1fr}}
+.tool{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0}
+.tool>span{flex:0 0 36px;height:36px;border-radius:12px;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-weight:800}
+.tool b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.tool div{min-width:0}
+ul.feat{list-style:none;margin-top:10px}
+ul.feat li{padding:10px 0 10px 30px;position:relative;line-height:1.65;color:#33463a;border-bottom:1px dashed var(--line)}
+ul.feat li:before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+.steps{counter-reset:s;margin-top:14px;display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 18px 62px;position:relative;line-height:1.7;color:#33463a}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px}
+.faq b{display:block;margin-bottom:6px}
+.faq p{color:var(--mut);line-height:1.7;font-size:15px}
+#floatDl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;border:0;font-size:17px;font-weight:800;padding:15px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(46,125,50,.45);cursor:pointer;white-space:nowrap}
+#dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:7px}
+#dots a{width:8px;height:8px;border-radius:50%;background:#b9cfba;display:block}
+#dots a.on{background:var(--green);height:20px;border-radius:99px}
+#pageno{position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;color:var(--mut);font-size:13px;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:99px}
+footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
+.big{font-size:clamp(34px,9vw,56px);font-weight:900;color:var(--deep);line-height:1.25}
+.note{background:#fff8e1;border:1px solid #f0dfae;border-radius:16px;padding:14px 16px;color:#6b5a1e;line-height:1.7;margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+
+<section id="s1">
+ <div class="logo">暮</div>
+ <div class="kicker">LX 工作室出品 · 官方下载</div>
+ <h1>暮色工具箱</h1>
+ <p class="lead">97 个工具，装进一个只有约 720KB 的 App。<br>头像、壁纸、电台、影视、设备测评、记账打卡……日常要用的，这里都有。</p>
+ <div class="badges"><span>✓ 绿色免费</span><span>✓ 无广告打扰</span><span>✓ 数据存本机</span><span>✓ 不开 VPN 能下载</span></div>
+ <div><button class="dl" data-dl>⬇ 立即下载安装</button></div>
+ <p class="dlsub">最新版 <b data-ver>v3.26</b> · 安卓安装包约 720KB · 鸿蒙 4 及以前可装</p>
+ <p class="alt">下载没反应？备用线路：<a href="https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">线路二</a> · <a href="https://ghproxy.net/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">线路三</a> · <a href="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">原链</a></p>
+ <p class="dlsub">向下滑动，看详细介绍 ↓</p>
+</section>
+
+<section id="s2">
+ <div class="kicker">亮点总览</div>
+ <h2>一个 App，顶一堆小软件</h2>
+ <p class="lead">不用再为一个小功能装一个 App、看一堆广告。暮色工具箱把高频工具做全、做顺手，还越用越懂你。</p>
+ <div class="stats">
+  <div class="stat"><b>97</b><span>个工具</span></div>
+  <div class="stat"><b>11888</b><span>张内置头像</span></div>
+  <div class="stat"><b>18601</b><span>条壁纸索引</span></div>
+  <div class="stat"><b>720KB</b><span>安装包大小</span></div>
+ </div>
+ <ul class="feat">
+  <li><b>常用工具按你的习惯排</b>：常用什么就显示什么，用得越多、最近用过越靠前</li>
+  <li><b>有新版进首页就弹窗</b>：写清更新了什么，点一下走国内镜像下载，不开 VPN</li>
+  <li><b>数据只存本机</b>：记账、打卡、待办、密码保险箱都在你手机里，不上传</li>
+  <li><b>分享给朋友</b>：关于页一键把安装包发给朋友下载体验</li>
+ </ul>
+</section>
+
+<section id="s3">
+ <div class="kicker">工具全家福</div>
+ <h2>8 大类，97 个工具</h2>
+ <p class="lead">从生活计算到设备测评，从头像壁纸到小游戏，分类清楚、搜索直达。</p>
+ <div class="grid"><div class="catcard"><div class="glyph">生</div><h3>生活工具</h3><p>计算、换算、鲁班尺、打卡</p><b>15 个工具</b></div><div class="catcard"><div class="glyph">查</div><h3>查询工具</h3><p>天气、新闻、黄历、热搜</p><b>10 个工具</b></div><div class="catcard"><div class="glyph">媒</div><h3>媒体工具</h3><p>影视、音乐、漫画、图片、头像、壁纸</p><b>18 个工具</b></div><div class="catcard"><div class="glyph">办</div><h3>办公工具</h3><p>编辑、PDF、记账、待办、金额大写</p><b>8 个工具</b></div><div class="catcard"><div class="glyph">文</div><h3>文本工具</h3><p>统计、编解码、密码、语录</p><b>12 个工具</b></div><div class="catcard"><div class="glyph">机</div><h3>设备工具</h3><p>设备信息、电池、金属探测、分贝仪</p><b>11 个工具</b></div><div class="catcard"><div class="glyph">榜</div><h3>设备测评</h3><p>10 大性能续航排行榜</p><b>10 个工具</b></div><div class="catcard"><div class="glyph">游</div><h3>小游戏</h3><p>2048、贪吃蛇、抽签、转盘</p><b>13 个工具</b></div></div>
+</section>
+
+<section id="s4">
+ <div class="kicker">完整清单</div>
+ <h2>97 个工具，一个不少</h2>
+ <p class="lead">下面是全部工具的真实清单，每一个点开都能用，不是摆设。</p>
+ <div class="toolcat"><h3>生 · 生活工具（15）</h3><div class="toolgrid"><div class="tool"><span>算</span><div><b>科学计算器</b><small>三角函数、对数、阶乘</small></div></div><div class="tool"><span>体</span><div><b>BMI 指数</b><small>身高体重算健康指数</small></div></div><div class="tool"><span>分</span><div><b>计分牌</b><small>多人加减分，自动保存</small></div></div><div class="tool"><span>秒</span><div><b>秒表</b><small>计时、记圈</small></div></div><div class="tool"><span>倒</span><div><b>倒计时</b><small>到点响铃震动</small></div></div><div class="tool"><span>长</span><div><b>长度换算</b><small>米、尺、英寸、里</small></div></div><div class="tool"><span>鲁</span><div><b>鲁班尺</b><small>门洞家具尺寸吉凶，丁兰尺双尺对照</small></div></div><div class="tool"><span>重</span><div><b>重量换算</b><small>千克、斤、磅</small></div></div><div class="tool"><span>积</span><div><b>体积换算</b><small>升、毫升、加仑</small></div></div><div class="tool"><span>温</span><div><b>温度换算</b><small>摄氏、华氏、开尔文</small></div></div><div class="tool"><span>亲</span><div><b>亲戚称谓</b><small>爸爸的妈妈叫什么</small></div></div><div class="tool"><span>吃</span><div><b>今天吃什么</b><small>随机抽，可自定义菜单</small></div></div><div class="tool"><span>到</span><div><b>每日签到</b><small>连签积分，本地日历</small></div></div><div class="tool"><span>惯</span><div><b>习惯打卡</b><small>每日打卡，连续天数</small></div></div><div class="tool"><span>纪</span><div><b>倒数日</b><small>纪念日与倒计时卡片</small></div></div></div></div><div class="toolcat"><h3>查 · 查询工具（10）</h3><div class="toolgrid"><div class="tool"><span>世</span><div><b>世界时间</b><small>多城市实时时钟</small></div></div><div class="tool"><span>汇</span><div><b>汇率换算</b><small>内置参考汇率</small></div></div><div class="tool"><span>历</span><div><b>万年历</b><small>月历与公历节日</small></div></div><div class="tool"><span>史</span><div><b>历史上的今天</b><small>内置大事记</small></div></div><div class="tool"><span>元</span><div><b>元素周期表</b><small>118 元素网格与详情</small></div></div><div class="tool"><span>晴</span><div><b>天气</b><small>实时动态图，7 天预报</small></div></div><div class="tool"><span>订</span><div><b>RSS 阅读</b><small>订阅源阅读，可自定义</small></div></div><div class="tool"><span>热</span><div><b>热搜榜</b><small>微博知乎百度等热搜</small></div></div><div class="tool"><span>闻</span><div><b>新闻聚合</b><small>分类新闻，公开源阅读缓存</small></div></div><div class="tool"><span>黄</span><div><b>黄历宜忌</b><small>农历干支，宜忌节气</small></div></div></div></div><div class="toolcat"><h3>媒 · 媒体工具（18）</h3><div class="toolgrid"><div class="tool"><span>色</span><div><b>颜色码转换</b><small>HEX、RGB、HSL 互转</small></div></div><div class="tool"><span>调</span><div><b>调色板</b><small>随机和谐配色</small></div></div><div class="tool"><span>压</span><div><b>图片压缩</b><small>本地压缩下载</small></div></div><div class="tool"><span>九</span><div><b>九宫格切图</b><small>切成 9 张发朋友圈</small></div></div><div class="tool"><span>二</span><div><b>二维码生成</b><small>生成可下载二维码</small></div></div><div class="tool"><span>水</span><div><b>图片水印</b><small>给图片加文字水印</small></div></div><div class="tool"><span>头</span><div><b>头像大全</b><small>18 大类内置 11888 张 · 30张/页顺序续图不重复</small></div></div><div class="tool"><span>胶</span><div><b>暗房滤镜</b><small>24 款胶片滤镜，本地处理</small></div></div><div class="tool"><span>壁</span><div><b>聚合壁纸</b><small>10 大壁纸源内置海量图库 · 顺序续图不重复 · 高清下载</small></div></div><div class="tool"><span>拍</span><div><b>节拍器</b><small>真发声打拍子</small></div></div><div class="tool"><span>琴</span><div><b>电子琴</b><small>点按弹奏</small></div></div><div class="tool"><span>图</span><div><b>图片工具箱</b><small>裁剪旋转翻转拼图转格式</small></div></div><div class="tool"><span>站</span><div><b>站牌制作</b><small>地铁公交站牌，导出图片</small></div></div><div class="tool"><span>台</span><div><b>网络电台</b><small>央广与地方台直播，分类搜索收藏</small></div></div><div class="tool"><span>舞</span><div><b>随机小姐姐</b><small>国内热门舞蹈无限刷，上滑换下一个不重复</small></div></div><div class="tool"><span>影</span><div><b>影视大全</b><small>热映热门搜索，短剧页内连播 40 部，真人+动漫榜，77 部经典整片</small></div></div><div class="tool"><span>乐</span><div><b>音乐播放器</b><small>导入本地歌曲，歌单播放</small></div></div><div class="tool"><span>漫</span><div><b>漫画阅读器</b><small>本地图片集，条漫翻页书签</small></div></div></div></div><div class="toolcat"><h3>办 · 办公工具（8）</h3><div class="toolgrid"><div class="tool"><span>番</span><div><b>专注番茄钟</b><small>25/5 专注节奏，统计保存</small></div></div><div class="tool"><span>编</span><div><b>文本编辑器</b><small>本地保存，可导出</small></div></div><div class="tool"><span>M</span><div><b>Markdown 预览</b><small>编辑实时渲染，可导出</small></div></div><div class="tool"><span>档</span><div><b>PDF 工具</b><small>图片转 PDF，PDF 预览</small></div></div><div class="tool"><span>账</span><div><b>记账本</b><small>收支分类，月度汇总预算</small></div></div><div class="tool"><span>写</span><div><b>金额大写</b><small>人民币金额转中文大写</small></div></div><div class="tool"><span>期</span><div><b>日期计算</b><small>相隔天数、加减日期、星期</small></div></div><div class="tool"><span>办</span><div><b>待办清单</b><small>记待办，勾选完成，本地保存</small></div></div></div></div><div class="toolcat"><h3>文 · 文本工具（12）</h3><div class="toolgrid"><div class="tool"><span>数</span><div><b>字数统计</b><small>字数、行数、阅读时长</small></div></div><div class="tool"><span>拼</span><div><b>汉字转拼音</b><small>6763 个常用汉字</small></div></div><div class="tool"><span>码</span><div><b>编解码</b><small>Base64、URL、Unicode</small></div></div><div class="tool"><span>进</span><div><b>进制转换</b><small>二、八、十、十六进制</small></div></div><div class="tool"><span>J</span><div><b>JSON 格式化</b><small>格式化与校验</small></div></div><div class="tool"><span>摩</span><div><b>摩斯电码</b><small>互转并可播放</small></div></div><div class="tool"><span>密</span><div><b>随机密码</b><small>强密码生成</small></div></div><div class="tool"><span>Aa</span><div><b>大小写转换</b><small>驼峰、下划线等格式</small></div></div><div class="tool"><span>言</span><div><b>随机一言</b><small>无限不重复文案</small></div></div><div class="tool"><span>舔</span><div><b>舔狗日记</b><small>无限不重复，纯属娱乐</small></div></div><div class="tool"><span>毒</span><div><b>毒鸡汤</b><small>无限不重复扎心语录</small></div></div><div class="tool"><span>锁</span><div><b>密码保险箱</b><small>主密码 AES 本地加密</small></div></div></div></div><div class="toolcat"><h3>机 · 设备工具（11）</h3><div class="toolgrid"><div class="tool"><span>机</span><div><b>设备信息</b><small>真实读取机型、系统、传感器、电量</small></div></div><div class="tool"><span>尺</span><div><b>屏幕尺子</b><small>校准后量小物件</small></div></div><div class="tool"><span>芯</span><div><b>芯片排行</b><small>2026 全部芯片天梯，搜索对比</small></div></div><div class="tool"><span>电</span><div><b>电池信息</b><small>实时电量、预计充满与健康度估算</small></div></div><div class="tool"><span>对</span><div><b>手机参数对比</b><small>2026 全部机型双机对比</small></div></div><div class="tool"><span>磁</span><div><b>金属探测器</b><small>磁场/航向扰动探测，找金属与磁铁</small></div></div><div class="tool"><span>震</span><div><b>震动器</b><small>多档震动模式与自定义时长</small></div></div><div class="tool"><span>贝</span><div><b>分贝仪</b><small>麦克风实时测环境音量 dB</small></div></div><div class="tool"><span>灯</span><div><b>手电筒</b><small>闪光灯优先，屏幕白光兜底</small></div></div><div class="tool"><span>平</span><div><b>水平仪</b><small>气泡水平仪，挂画摆家具校准</small></div></div><div class="tool"><span>桥</span><div><b>App 能力中心</b><small>原生桥检测：设备信息、闪光灯、震动、通知、保存分享逐项测试</small></div></div></div></div><div class="toolcat"><h3>榜 · 设备测评（10）</h3><div class="toolgrid"><div class="tool"><span>榜</span><div><b>设备排行</b><small>综合旗舰机排行，搜索看详情</small></div></div><div class="tool"><span>电</span><div><b>设备续航排行</b><small>电池容量与续航评分排行</small></div></div><div class="tool"><span>芯</span><div><b>GPU性能排行（GFXBench）</b><small>GFXBench 帧率排行</small></div></div><div class="tool"><span>芯</span><div><b>3DMark排行</b><small>3DMark Wild Life Extreme 分数</small></div></div><div class="tool"><span>芯</span><div><b>综合性能排行</b><small>安兔兔跑分量级排行</small></div></div><div class="tool"><span>芯</span><div><b>CPU性能排行</b><small>CPU 单核多核综合指数</small></div></div><div class="tool"><span>芯</span><div><b>GPU性能排行（综合）</b><small>GPU 图形性能综合指数</small></div></div><div class="tool"><span>芯</span><div><b>CPU能效排行</b><small>性能功耗比，能效指数排行</small></div></div><div class="tool"><span>芯</span><div><b>Geekbench6跑分排行</b><small>Geekbench 6 单核/多核切换</small></div></div><div class="tool"><span>芯</span><div><b>Geekbench5跑分排行</b><small>Geekbench 5 单核/多核切换</small></div></div></div></div><div class="toolcat"><h3>游 · 小游戏（13）</h3><div class="toolgrid"><div class="tool"><span>盘</span><div><b>随机转盘</b><small>自定义选项抽奖</small></div></div><div class="tool"><span>星</span><div><b>星座运势</b><small>按日期生成，娱乐</small></div></div><div class="tool"><span>签</span><div><b>今日抽签</b><small>抽一签，娱乐</small></div></div><div class="tool"><span>反</span><div><b>反应力测试</b><small>测你的反应毫秒数</small></div></div><div class="tool"><span>注</span><div><b>专注力训练</b><small>舒尔特方格</small></div></div><div class="tool"><span>24</span><div><b>2048</b><small>滑动合并数字</small></div></div><div class="tool"><span>蛇</span><div><b>贪吃蛇</b><small>方向键或滑动</small></div></div><div class="tool"><span>雷</span><div><b>扫雷</b><small>9×9 简版扫雷</small></div></div><div class="tool"><span>卦</span><div><b>六爻排盘</b><small>摇卦解读，纯属娱乐</small></div></div><div class="tool"><span>猫</span><div><b>猫咪图鉴</b><small>品种图鉴加猫格测试</small></div></div><div class="tool"><span>画</span><div><b>一笔画</b><small>九关挑战，一笔连完</small></div></div><div class="tool"><span>梅</span><div><b>梅花易数</b><small>时间数字起卦，体用解读</small></div></div><div class="tool"><span>命</span><div><b>八字排盘</b><small>四柱五行，娱乐版</small></div></div></div></div>
+</section>
+
+<section id="s5">
+ <div class="kicker">头像大全</div>
+ <h2>11888 张头像，刷不重复</h2>
+ <p class="lead">18 大类国内风格头像：个性男头、个性女头、情侣、动漫、有趣、萌宠、治愈、古风、团头、萌娃、星座、节日……</p>
+ <ul class="feat">
+  <li><b>分类纯净</b>：男头全是男生、女头全是女生，不串类</li>
+  <li><b>顺序续图不重复</b>：每页 30 张一直往下刷，看过的不再出现</li>
+  <li><b>看过的存本机</b>：下次点开直接看，不用重新加载</li>
+  <li><b>加载提速</b>：小图先行、提前预取下一屏，刷起来顺滑</li>
+ </ul>
+</section>
+
+<section id="s6">
+ <div class="kicker">聚合壁纸</div>
+ <h2>海量壁纸，三列竖屏流</h2>
+ <p class="lead">10 大壁纸源聚合，索引约 18601 条：风景、动漫、美女、汽车、美食、简约……想要的风格都有。</p>
+ <ul class="feat">
+  <li><b>无限下拉</b>：一直刷一直有新图，跨来源也去重</li>
+  <li><b>高清下载</b>：点开看大图，一键保存到手机</li>
+  <li><b>缓存秒显</b>：看过的壁纸本机缓存，回头再看不用等</li>
+ </ul>
+</section>
+
+<section id="s7">
+ <div class="kicker">电台 · 音乐</div>
+ <h2>69 家电台，打开就听</h2>
+ <div class="grid">
+  <div class="card"><h3>📻 网络电台</h3><p>央广与各地电台直播，新闻、交通、音乐、相声分类齐全，可搜索、可收藏常听，断线自动换源。</p></div>
+  <div class="card"><h3>🎵 音乐播放器</h3><p>导入本地歌曲，歌单随机循环，封面取色云背景，听自己的歌不用会员。</p></div>
+  <div class="card"><h3>📰 新闻聚合 + 热搜榜</h3><p>综合、科技、财经、国际分类阅读；微博、知乎、百度等平台热搜一页看全。</p></div>
+  <div class="card"><h3>💬 随机一言 · 舔狗日记 · 毒鸡汤</h3><p>大文案池无限抽、绝不重复，发朋友圈、逗朋友都够用。</p></div>
+ </div>
+</section>
+
+<section id="s8">
+ <div class="kicker">影视 · 短剧</div>
+ <h2>找片看榜，一键去正版</h2>
+ <ul class="feat">
+  <li><b>影视大全</b>：热映、热门、搜索、详情、预告，点开跳到正版平台观看</li>
+  <li><b>短剧榜单</b>：真人 30 部 + 动漫 18 部热门榜，跳红果、抖音、快手、B站</li>
+  <li><b>页内连播</b>：40 部公版动画短剧竖屏连播，77 部经典公版整片直接看</li>
+  <li><b>随机小姐姐</b>：国内热门舞蹈无限刷，上滑换下一个不重复</li>
+ </ul>
+ <div class="note">我们只做榜单与正版跳转、公版内容页内播放，不接盗版源，用得安心。</div>
+</section>
+
+<section id="s9">
+ <div class="kicker">设备测评 · 原生能力</div>
+ <h2>你的手机，它比你还懂</h2>
+ <div class="grid">
+  <div class="card"><h3>📱 设备信息</h3><p>真实读取机型、系统、芯片、屏幕、传感器、电量，读不到的如实标注，绝不编假数。</p></div>
+  <div class="card"><h3>🏆 10 大排行榜</h3><p>综合性能、CPU、GPU、能效、续航、Geekbench、3DMark……2026 芯片机型全跟上。</p></div>
+  <div class="card"><h3>🔋 电池健康</h3><p>App 内读真实电池健康度、电量与预计充满时间。</p></div>
+  <div class="card"><h3>🔦 真原生功能</h3><p>手电筒、震动、通知提醒、文件保存、分享安装包，App 能力中心逐项检测。</p></div>
+ </div>
+</section>
+
+<section id="s10">
+ <div class="kicker">越用越顺手</div>
+ <h2>它会记住你的习惯</h2>
+ <ul class="feat">
+  <li><b>智能常用工具</b>：首页常用工具按使用次数和最近使用实时排序，你常用什么它就显示什么</li>
+  <li><b>更新弹窗</b>：一进首页有新版直接弹窗，新增/删除/修复写得清清楚楚</li>
+  <li><b>国内镜像下载</b>：更新和安装都走国内线路，不开 VPN 也能下</li>
+  <li><b>深浅色模式</b>：Material 绿色设计，大圆角、胶囊导航，看着舒服</li>
+  <li><b>离线可用</b>：大部分工具不联网也能用，联网内容自动缓存</li>
+ </ul>
+</section>
+
+<section id="s11">
+ <div class="kicker">安装教程</div>
+ <h2>三步装好</h2>
+ <div class="steps">
+  <div class="step"><b>点「立即下载安装」</b>，等安装包下完（约 720KB，几秒钟）。</div>
+  <div class="step"><b>点开安装包</b>，如果提示「未知应用」，按提示允许本浏览器/文件管理器安装应用，再点安装。</div>
+  <div class="step"><b>打开暮色工具箱</b>，97 个工具随便用；以后有新版，进首页就会弹窗提醒更新。</div>
+ </div>
+ <div class="note"><b>系统支持：</b>安卓手机直接装；鸿蒙 4.0 及以前可装 APK；鸿蒙 NEXT / 5.0 与苹果手机请用网页版（Safari 打开后「添加到主屏幕」），工具照样能用。</div>
+</section>
+
+<section id="s12">
+ <div class="kicker">常见问题</div>
+ <h2>你想问的，这里都有</h2>
+ <div class="faq"><b>免费吗？有广告吗？</b><p>免费使用，没有开屏广告打扰你。LX 工作室出品，自己做自己玩，也分享给朋友。</p></div>
+ <div class="faq"><b>安装包为什么这么小，靠谱吗？</b><p>约 720KB 是因为工具做得轻、图片走在线图库加本机缓存。正式签名打包，覆盖安装升级不丢数据。</p></div>
+ <div class="faq"><b>我的数据会上传吗？</b><p>记账、打卡、待办、密码保险箱等都只存在你手机本机，不上传服务器。</p></div>
+ <div class="faq"><b>下载失败怎么办？</b><p>页面会自动换备用线路；还不行就点封面下的「线路二/线路三」，或换个网络再试。</p></div>
+ <div class="faq"><b>苹果 / 鸿蒙 NEXT 能用吗？</b><p>装不了 APK，用网页版添加到主屏幕即可，绝大部分工具都能用。</p></div>
+ <div class="faq"><b>怎么更新到最新版？</b><p>打开 App 进首页，有新版会自动弹窗，点立即下载即可；也可以随时回这个官网下载最新版覆盖安装。</p></div>
+</section>
+
+<section id="s13" style="text-align:center;align-items:center">
+ <div class="logo">暮</div>
+ <p class="big">97 个工具<br>一个暮色工具箱就够了</p>
+ <p class="lead">最新版 <b data-ver>v3.26</b> · 约 720KB · 不开 VPN 能下载</p>
+ <div><button class="dl" data-dl>⬇ 立即下载安装</button></div>
+ <p class="dlsub">LX 工作室出品 · 暮色工具箱</p>
+</section>
+
+<footer>暮色工具箱 · LX 工作室出品<br>官网下载页 · 安装包永远指向最新版</footer>
+
+<button id="floatDl" data-dl>⬇ 下载暮色工具箱 <span data-ver>v3.26</span></button>
+<div id="dots"></div>
+<div id="pageno">1 / 13</div>
+
+<script>
+/* ===== 发版时只改这一处版本号（页面会自动尝试拉取 update.json 校准） ===== */
+const APP_VERSION="3.26";
+const APK_SIZE="约 720KB";
+const DL_SOURCES=[
+ "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+ "https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+ "https://ghproxy.net/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
+ "https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk"
+];
+function setVer(v){document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="v"+v)}
+setVer(APP_VERSION);
+/* 自动校准最新版本号（国内镜像优先，失败就用上面常量） */
+(function(){
+ const urls=["https://gh-proxy.org/https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json?t="+Date.now(),
+             "https://gh-proxy.com/https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json?t="+Date.now()];
+ urls.forEach(u=>{fetch(u).then(r=>r.json()).then(j=>{if(j&&j.version)setVer(j.version)}).catch(()=>{})});
+})();
+/* 下载：先探活前两条镜像（带 CORS），谁通下谁；都不通就直接走主镜像并提示备用线路 */
+let downloading=false;
+async function startDownload(btn){
+ if(downloading)return;downloading=true;
+ const old=btn.innerHTML;btn.innerHTML="正在连接下载线路…";
+ let target=DL_SOURCES[0];
+ for(const u of DL_SOURCES.slice(0,2)){
+   try{
+     const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
+     const r=await fetch(u,{headers:{Range:"bytes=0-0"},signal:c.signal});
+     clearTimeout(t);
+     if(r.ok||r.status===206){target=u;break}
+   }catch(e){}
+ }
+ btn.innerHTML="开始下载，去通知栏看进度";
+ const a=document.createElement("a");a.href=target;a.download="Muse-Toolbox.apk";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>{btn.innerHTML=old;downloading=false},4000);
+}
+document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>startDownload(b)));
+/* 页码指示 */
+const secs=[...document.querySelectorAll("section")];
+const dots=document.getElementById("dots"),pageno=document.getElementById("pageno");
+secs.forEach((s,i)=>{const a=document.createElement("a");a.href="#"+s.id;a.title="第"+(i+1)+"页";dots.appendChild(a)});
+const io=new IntersectionObserver(es=>{
+ es.forEach(e=>{if(e.isIntersecting){
+   const i=secs.indexOf(e.target);
+   pageno.textContent=(i+1)+" / "+secs.length;
+   [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));
+ }});
+},{threshold:.45});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
