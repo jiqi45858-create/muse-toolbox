@@ -7,7 +7,7 @@
 - 官网备用链接：https://htmlpreview.github.io/?https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/official.html
 - 注：旧 `raw.githack.com` 链接已作废——在手机上会先跳到 rawgit.hack 拦截页，随后被浏览器拒绝打开；请改用上面的 rawcdn 官方链接（生产 CDN，无拦截页）或备用链接。
 - 网页版：https://rawcdn.githack.com/jiqi45858-create/muse-toolbox/main/index.html
-- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.28）
+- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.29）
 
 ## 发版清单（每次发版逐项做）
 

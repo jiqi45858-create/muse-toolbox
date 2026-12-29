@@ -1067,7 +1067,7 @@ body.dance-immersive-on{overflow:hidden}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.28</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.29</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1126,13 +1126,13 @@ body.dance-immersive-on{overflow:hidden}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.28 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.29 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.28）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.29）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1158,7 +1158,7 @@ body.dance-immersive-on{overflow:hidden}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.28 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.29 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -4917,7 +4917,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.28，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.29，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -15745,11 +15745,11 @@ initHome();
    网页走 navigator.share，没有则自动复制文案可粘贴发送。
    打包发布后如有固定下载页地址，填入 SHARE_DOWNLOAD_URL 即可优先带上。 */
 (function(){
-  var SHARE_DOWNLOAD_URL="https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
+  var SHARE_DOWNLOAD_URL="https://is.gd/D1GiIf";
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.28】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.29】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -15805,8 +15805,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.28";
-const APP_VERSION_CODE=328;
+const APP_VERSION="3.29";
+const APP_VERSION_CODE=329;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
@@ -15929,7 +15929,21 @@ const UPDATE_MIRRORS=[
     APK_DOWNLOAD_FALLBACKS.forEach(add);
     return urls;
   }
+  function hitDownload(){
+    try{
+      var ver=pending&&pending.version?String(pending.version):"";
+      if(ver&&localStorage.getItem("jqtb_updateCounted")===ver)return;
+      if(ver)localStorage.setItem("jqtb_updateCounted",ver);
+      var d=new Date(Date.now()+8*3600*1000);
+      var day=d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0");
+      ["downloads","dl-"+day].forEach(function(k){
+        var u="https://abacus.jasoncameron.dev/hit/muse-toolbox-lx/"+k;
+        fetch(u,{keepalive:true}).catch(function(){var im=new Image();im.src=u});
+      });
+    }catch(e){}
+  }
   async function startDownload(){
+    hitDownload();
     var urls=downloadCandidates(pending);
     if(!urls.length){toast("更新源未提供下载链接，请稍后再试");return}
     closeUpdate();
@@ -15999,10 +16013,11 @@ const UPDATE_MIRRORS=[
 })();
 </script>
 <script>
-/* ===== v3.28 匿名使用统计（在线心跳 + 打开计数）=====
+/* ===== v3.29 匿名使用统计（在线心跳 + 下载计数）=====
    只发随机匿名 ID 与版本号，不收集任何个人信息/设备标识/位置。
-   心跳经公共 MQTT 通道（EMQX 等免费 broker，WSS），页面可见时每 30 秒一次；
-   打开计数经免注册计数服务 abacus。全部静默失败，绝不影响功能。 */
+   下载量口径：官网下载点击 + App 内更新下载 + 新设备首次打开，三渠道同计；
+   心跳经公共 MQTT 通道多 broker 并发（任一通即可达看板），页面可见时每 20 秒一次。
+   全部静默失败，绝不影响功能。 */
 (function(){
   try{
     var TOPIC="mstb-lx-8c41/presence";
@@ -16011,57 +16026,66 @@ const UPDATE_MIRRORS=[
     try{id=localStorage.getItem("jqtb_anonId")}catch(e){}
     if(!id){id="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
       try{localStorage.setItem("jqtb_anonId",id)}catch(e){}}
-    /* 打开计数：每次会话记 1 次（累计 + 今日） */
+    function dayKey(){var d=new Date(Date.now()+8*3600*1000);
+      return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")}
+    function hit(k){
+      var u="https://abacus.jasoncameron.dev/hit/muse-toolbox-lx/"+k;
+      return fetch(u,{keepalive:true}).then(function(r){if(!r.ok)throw new Error(r.status)})
+        .catch(function(){return new Promise(function(res){var im=new Image();im.onload=im.onerror=function(){res()};im.src=u})});
+    }
+    /* 首次打开记 1 次下载：附件/转发/分享安装包等任何渠道装上打开都计入；
+       同浏览器官网下载后 7 天内首次打开网页版不重复计（跨设备无法去重）。 */
     try{
-      if(window.fetch&&!sessionStorage.getItem("jqtb_openCounted")){
-        sessionStorage.setItem("jqtb_openCounted","1");
-        var d=new Date(Date.now()+8*3600*1000);
-        var day=d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0");
-        ["opens","open-"+day].forEach(function(k){
-          fetch("https://abacus.jasoncameron.dev/hit/muse-toolbox-lx/"+k).catch(function(){});
-        });
+      var counted=localStorage.getItem("jqtb_firstDownloadCounted");
+      if(counted!=="1"){
+        var offAt=Number(localStorage.getItem("jqtb_officialDlAt")||0);
+        if(offAt&&Date.now()-offAt<7*24*3600*1000){
+          localStorage.setItem("jqtb_firstDownloadCounted","1");
+        }else{
+          localStorage.setItem("jqtb_firstDownloadCounted","pending");
+          Promise.all([hit("downloads"),hit("dl-"+dayKey())]).then(function(){
+            try{localStorage.setItem("jqtb_firstDownloadCounted","1")}catch(e){}
+          });
+        }
       }
     }catch(e){}
-    /* 极简 MQTT 3.1.1 客户端（仅 CONNECT/PUBLISH/PINGREQ，QoS0） */
+    /* 极简 MQTT 3.1.1 客户端（仅 CONNECT/PUBLISH/PINGREQ，QoS0），三 broker 并发 */
     function encLen(n){var o=[];do{var b=n%128;n=Math.floor(n/128);if(n)b|=128;o.push(b)}while(n);return o}
-    function encStr(s){var b=new TextEncoder().encode(s);return [b.length>>8,b.length&255].concat([].slice.call(b))}
+    function encStr(str){var b=new TextEncoder().encode(str);return [b.length>>8,b.length&255].concat([].slice.call(b))}
     function pkt(type,body){return new Uint8Array([type].concat(encLen(body.length),body))}
-    var ws=null,bi=0,timer=null,ping=null,dead=false;
-    function publish(){
-      if(!ws||ws.readyState!==1||document.visibilityState!=="visible")return;
+    var conns=BROKERS.map(function(url,i){return {url:url,i:i,ws:null,ready:false,tries:0}});
+    function publishOne(c){
+      if(!c.ws||c.ws.readyState!==1||!c.ready||document.visibilityState!=="visible")return;
       var msg=JSON.stringify({id:id,t:Date.now(),v:(typeof APP_VERSION!=="undefined"?APP_VERSION:"")});
       var body=encStr(TOPIC).concat([].slice.call(new TextEncoder().encode(msg)));
-      try{ws.send(pkt(0x30,body))}catch(e){}
+      try{c.ws.send(pkt(0x30,body))}catch(e){}
     }
-    function connect(){
-      if(dead)return;
-      try{ws=new WebSocket(BROKERS[bi%BROKERS.length],"mqtt")}catch(e){retry();return}
-      ws.binaryType="arraybuffer";
+    function publishAll(){conns.forEach(publishOne)}
+    function connect(c){
+      try{c.ws=new WebSocket(c.url,"mqtt")}catch(e){retry(c);return}
+      c.ws.binaryType="arraybuffer";c.ready=false;
       var opened=false;
-      var to=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}}},9000);
-      ws.onopen=function(){
+      var to=setTimeout(function(){if(!opened){try{c.ws.close()}catch(e){}}},9000);
+      c.ws.onopen=function(){
         opened=true;clearTimeout(to);
-        var body=encStr("MQTT").concat([4,2,0,90],encStr("mstb-"+id));
-        try{ws.send(pkt(0x10,body))}catch(e){}
+        var body=encStr("MQTT").concat([4,2,0,90],encStr("mstb-"+id+"-"+c.i));
+        try{c.ws.send(pkt(0x10,body))}catch(e){}
       };
-      ws.onmessage=function(ev){
+      c.ws.onmessage=function(ev){
         var b=new Uint8Array(ev.data);
-        if(b[0]===0x20&&b[3]===0){ /* CONNACK 成功 */
-          publish();
-          clearInterval(timer);timer=setInterval(publish,30000);
-          clearInterval(ping);ping=setInterval(function(){
-            if(ws&&ws.readyState===1){try{ws.send(new Uint8Array([0xC0,0]))}catch(e){}}
-          },50000);
-        }
+        if(b[0]===0x20&&b[3]===0){c.ready=true;c.tries=0;publishOne(c)}
       };
-      ws.onclose=function(){clearInterval(timer);clearInterval(ping);retry()};
-      ws.onerror=function(){try{ws.close()}catch(e){}};
+      c.ws.onclose=function(){c.ready=false;retry(c)};
+      c.ws.onerror=function(){try{c.ws.close()}catch(e){}};
     }
-    function retry(){bi++;setTimeout(connect,Math.min(60000,5000*bi))}
+    function retry(c){c.tries++;setTimeout(function(){connect(c)},Math.min(30000,3000*c.tries))}
     document.addEventListener("visibilitychange",function(){
-      if(document.visibilityState==="visible")publish();
+      if(document.visibilityState==="visible")publishAll();
     });
-    setTimeout(connect,2500); /* 不挡首屏 */
+    setTimeout(function(){conns.forEach(connect)},1200);
+    setInterval(publishAll,20000);
+    setInterval(function(){conns.forEach(function(c){
+      if(c.ws&&c.ws.readyState===1){try{c.ws.send(new Uint8Array([0xC0,0]))}catch(e){}}})},50000);
   }catch(e){}
 })();
 </script>
