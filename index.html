@@ -1061,7 +1061,7 @@ body.dance-immersive-on{overflow:hidden}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.24</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.25</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1120,13 +1120,13 @@ body.dance-immersive-on{overflow:hidden}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.24 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.25 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.24）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.25）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1152,7 +1152,7 @@ body.dance-immersive-on{overflow:hidden}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.24 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.25 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -4879,7 +4879,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.24，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.25，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -15711,7 +15711,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.24】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.25】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -15755,8 +15755,8 @@ initHome();
    网页版跳下载链接。稍后再说后同一版本 24 小时内不再弹窗打扰。
    更新源 JSON 格式（发布新版时同步更新该文件即可）：
    {
-     "version": "3.24",            // 新版本号（必填）
-     "versionCode": 324,           // 版本号数字（可选，有则优先按它比较）
+     "version": "3.25",            // 新版本号（必填）
+     "versionCode": 325,           // 版本号数字（可选，有则优先按它比较）
      "changelog": {                // 更新日志：对象或纯文本均可
        "added":   ["新增了什么", ...],
        "removed": ["删除了什么", ...],
@@ -15767,15 +15767,23 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.24";
-const APP_VERSION_CODE=324;
+const APP_VERSION="3.25";
+const APP_VERSION_CODE=325;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
-const UPDATE_URL="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
+/* v3.25 更新检查镜像优先：不开 VPN 也要能快速弹窗。实测（2026-12-29）
+   gh-proxy.org/com 代理 raw、gcore/testingcf.jsdelivr 均回最新版且快；
+   cdn.jsdelivr 超时、fastly 回旧版、ghproxy.net 约 11 秒，均不用。
+   六源并行竞速，任一报新版立即弹窗，raw 原链放最后兜底。 */
+const UPDATE_RAW_URL="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
+const UPDATE_URL="https://gh-proxy.org/"+UPDATE_RAW_URL;
 const UPDATE_MIRRORS=[
-  "https://cdn.jsdelivr.net/gh/jiqi45858-create/muse-toolbox@main/update.json",
-  "https://gh-proxy.com/https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json"
+  "https://gh-proxy.com/"+UPDATE_RAW_URL,
+  "https://gcore.jsdelivr.net/gh/jiqi45858-create/muse-toolbox@main/update.json",
+  "https://testingcf.jsdelivr.net/gh/jiqi45858-create/muse-toolbox@main/update.json",
+  "https://fastly.jsdelivr.net/gh/jiqi45858-create/muse-toolbox@main/update.json",
+  UPDATE_RAW_URL
 ];
 (function(){
   var mask=document.getElementById("updMask");
@@ -15797,14 +15805,14 @@ const UPDATE_MIRRORS=[
   /* v3.23 修复更新弹窗不弹：旧版三源串行各等 9 秒，国内 raw 慢/超时后
      jsDelivr 带 ?t= 缓存戳会回旧版 update.json，判定无新版就停、永远轮不到
      后面的镜像。现在三源并行竞速、不加缓存戳：任一源报新版立即弹窗，
-     只有全部源都回旧版/失败才算无更新；单源 7 秒封顶。 */
+     只有全部源都回旧版/失败才算无更新；单源 6 秒封顶。 */
   function fetchUpdateInfo(){
     var urls=[UPDATE_URL].concat(UPDATE_MIRRORS).filter(Boolean);
     return new Promise(function(resolve,reject){
       var left=urls.length,best=null,lastErr=null,done=false;
       if(!left){reject(new Error("fail"));return}
       urls.forEach(function(u){
-        x32Fetch(u,7000).then(function(r){
+        x32Fetch(u,6000).then(function(r){
           if(!r.ok)throw new Error(r.status);
           return r.json();
         }).then(function(j){

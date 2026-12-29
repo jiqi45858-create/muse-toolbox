@@ -3,4 +3,4 @@
 个人工具箱应用，97 个工具：头像壁纸、影视大全、短剧、电台、设备信息、芯片排行等。数据保存在本机。
 
 - 网页版：打开 index.html
-- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.24）
+- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.25）
