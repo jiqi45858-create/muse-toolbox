@@ -1,12 +1,12 @@
 {
-  "version": "3.33",
-  "versionCode": 333,
+  "version": "3.34",
+  "versionCode": 334,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "官网链接缩短，分享给朋友的链接更好记",
-      "下载量与在线人数统计修准：每个新版本首次打开计下载、计数失败自动重试、在线心跳五通道并发"
+      "下载量只统计每个设备第一次下载，重复下载与更新不计",
+      "在线人数实时统计五通道并发"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

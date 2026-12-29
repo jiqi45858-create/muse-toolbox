@@ -1067,7 +1067,7 @@ body.dance-immersive-on{overflow:hidden}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.33</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.34</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1126,13 +1126,13 @@ body.dance-immersive-on{overflow:hidden}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.33 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.34 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.33）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.34）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1158,7 +1158,7 @@ body.dance-immersive-on{overflow:hidden}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.33 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.34 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -4917,7 +4917,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.33，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.34，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -15751,7 +15751,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.33】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.34】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -15807,8 +15807,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.33";
-const APP_VERSION_CODE=333;
+const APP_VERSION="3.34";
+const APP_VERSION_CODE=334;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
@@ -15931,23 +15931,7 @@ const UPDATE_MIRRORS=[
     APK_DOWNLOAD_FALLBACKS.forEach(add);
     return urls;
   }
-  function hitDownload(){
-    try{
-      if(navigator.webdriver)return;
-      var ver=pending&&pending.version?String(pending.version):"";
-      if(ver&&localStorage.getItem("jqtb_updateCounted")===ver)return;
-      if(ver)localStorage.setItem("jqtb_updateCounted",ver);
-      /* 交给统计模块的持久化队列：请求失败会自动重试到成功为止，
-         不再像旧版那样发出去没确认就当已计数、失败永久漏计。
-         jqtb_updateCounted 同时让新版首次打开时知道这次下载已计过、不重复计。 */
-      if(window.__lxCountDownload){window.__lxCountDownload();return}
-      var d=new Date(Date.now()+8*3600*1000);
-      var day=d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0");
-      ["downloads","dl-"+day].forEach(function(k){
-        fetch("https://abacus.jasoncameron.dev/hit/muse-toolbox-lx/"+k,{keepalive:true}).catch(function(){});
-      });
-    }catch(e){}
-  }
+  function hitDownload(){ /* 更新下载不计下载量：只计每设备第一次下载，首次打开时登记 */ }
   async function startDownload(){
     hitDownload();
     var urls=downloadCandidates(pending);
@@ -16019,15 +16003,14 @@ const UPDATE_MIRRORS=[
 })();
 </script>
 <script>
-/* ===== v3.33 匿名使用统计（在线心跳 + 下载计数）=====
+/* ===== v3.34 匿名使用统计（在线心跳 + 下载计数）=====
    只发随机匿名 ID 与版本号，不收集任何个人信息/设备标识/位置。
-   下载量口径（所有渠道都算，实时 +1）：
-   ① 官网点下载（官网页计数）；② App 内更新点下载（点下立刻计）；
-   ③ App 每个新版本首次打开计 1 次安装——附件下载、朋友转发/分享的
-      安装包、官网下好装上，任何渠道装上打开都计入，不再只算新设备
-      首次打开（旧版覆盖安装不计数，是下载数不准的主因）。
-      ②已计过的版本③不重复计；同版本覆盖重装存储不变、无法识别，不计。
-      网页版只计首次打开一次，刷新/升级网页不冒充下载。
+   下载量口径：只记录每个设备/用户的第一次下载。
+   首次打开时用持久匿名设备标识（App 端原生桥回 ANDROID_ID 哈希、原值不出
+   设备；网页版用本机匿名 ID）向计数端登记，登记过的不再 +1——删了重装、
+   重复下载、覆盖安装、版本更新下载一律不计。官网点击与 App 更新下载不
+   单独计数，以首次打开登记为准，一人只记一次。网页版清浏览器数据后
+   标识会变，可能再记一次，如实标注。
    计数请求走持久化重试队列：失败存本机，下次打开/联网/回前台自动补发，
    确认成功才销账，离线首开也不漏计。
    在线心跳经公共 MQTT 五通道并发（EMQX 国内/国际、Eclipse 443、HiveMQ、Mosquitto，任一通即可达看板）；每设备一条保留消息，切到看板也能立刻看到；
@@ -16073,6 +16056,7 @@ const UPDATE_MIRRORS=[
       flushing=true;
       var job=jobs[0];
       var legs=[];
+      if(job.dev&&!job.devDone)legs.push(["dl-dev-"+job.dev,"devDone"]);
       if(!job.total)legs.push(["downloads","total"]);
       if(!job.dayDone)legs.push(["dl-"+job.day,"dayDone"]);
       var chain=Promise.resolve();
@@ -16088,36 +16072,47 @@ const UPDATE_MIRRORS=[
       });
       chain.then(function(){
         flushing=false;
-        if(job.total&&job.dayDone){
+        if(job.total&&job.dayDone&&(!job.dev||job.devDone)){
           saveJobs(loadJobs().filter(function(j){return j.id!==job.id}));
           flushJobs();
         }
       });
     }
-    function countDownload(){
+    function countDownload(dev,registerOnly){
       var jobs=loadJobs();
       jobs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
-                 day:dayKey(),total:0,dayDone:0});
+                 day:dayKey(),dev:dev||"",devDone:dev?0:1,
+                 total:registerOnly?1:0,dayDone:registerOnly?1:0});
       saveJobs(jobs);
       flushJobs();
     }
-    window.__lxCountDownload=countDownload;
 
-    /* ---- 安装计数：App 新版本首次打开 = 一次下载/更新安装 ---- */
+    /* ---- 第一次下载登记：每设备只计一次，删了重装/更新不计 ---- */
     try{
-      var ver=(typeof APP_VERSION!=="undefined")?String(APP_VERSION):"";
-      var isApp=false;
-      try{isApp=(typeof NB!=="undefined"&&NB.env&&NB.env()!=="web")}catch(e){}
-      if(ver&&localStorage.getItem("jqtb_installCountedVer")!==ver){
-        var countedAtClick=localStorage.getItem("jqtb_updateCounted")===ver;
-        var offAt=Number(localStorage.getItem("jqtb_officialDlAt")||0);
-        var officialRecent=!!(offAt&&Date.now()-offAt<7*24*3600*1000);
-        var firstEver=localStorage.getItem("jqtb_firstDownloadCounted")!=="1";
-        if(!countedAtClick&&!(officialRecent&&!isApp)&&(isApp||firstEver)){
-          countDownload();
+      if(localStorage.getItem("jqtb_firstDlRegistered")!=="1"){
+        var legacyCounted=localStorage.getItem("jqtb_firstDownloadCounted")==="1"||
+                          !!localStorage.getItem("jqtb_installCountedVer");
+        var devHash="";
+        try{
+          if(typeof NB!=="undefined"&&NB.has&&NB.has("getDeviceHash")){
+            devHash=String(window.MuseNative.getDeviceHash()||"");
+          }
+        }catch(e){}
+        if(!devHash){ /* 网页版/旧壳：本机匿名 ID 哈希，清数据后会变 */
+          var h=0,str="web|"+id;
+          for(var i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0}
+          devHash="w"+(h>>>0).toString(16)+id.slice(1,9);
         }
-        localStorage.setItem("jqtb_installCountedVer",ver);
-        localStorage.setItem("jqtb_firstDownloadCounted","1");
+        devHash=devHash.replace(/[^a-zA-Z0-9]/g,"").slice(0,32);
+        var register=function(already){
+          countDownload(devHash,already||legacyCounted);
+          try{localStorage.setItem("jqtb_firstDlRegistered","1")}catch(e){}
+        };
+        /* 服务端判重：该设备标识登记过就不再 +1（只补登记键） */
+        fetch("https://abacus.jasoncameron.dev/info/muse-toolbox-lx/dl-dev-"+devHash)
+          .then(function(r){return r.json()})
+          .then(function(j){register(!!(j&&j.exists))})
+          .catch(function(){register(false)});
       }
     }catch(e){}
     flushJobs();

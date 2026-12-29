@@ -140,6 +140,18 @@ public class MainActivity extends Activity {
             }catch(Exception ignored){}
             return o.toString();
         }
+        @JavascriptInterface public String getDeviceHash(){
+            /* 只回哈希：ANDROID_ID 删应用重装不变，用于下载量按设备判重，原值不出设备 */
+            try{
+                String aid=Settings.Secure.getString(getContentResolver(),Settings.Secure.ANDROID_ID);
+                if(aid==null||aid.isEmpty())return "";
+                java.security.MessageDigest md=java.security.MessageDigest.getInstance("SHA-256");
+                byte[] h=md.digest((aid+"|"+getPackageName()).getBytes("UTF-8"));
+                StringBuilder sb=new StringBuilder();
+                for(int i=0;i<12;i++)sb.append(String.format("%02x",h[i]));
+                return sb.toString();
+            }catch(Exception e){ return ""; }
+        }
         @JavascriptInterface public String getDeviceInfo(){
             JSONObject o=obj(); PackageManager pm=getPackageManager();
             put(o,"brand",Build.BRAND); put(o,"manufacturer",Build.MANUFACTURER);
