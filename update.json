@@ -1,14 +1,13 @@
 {
-  "version": "3.27",
-  "versionCode": 327,
+  "version": "3.28",
+  "versionCode": 328,
   "changelog": {
     "added": [
-      "苹果手机网页版：官网点开直接用，添加到主屏幕后全屏打开像 App（PWA 图标/名称/独立窗口）",
-      "官网宣传页上线：PPT式详细介绍+下载按钮，不开 VPN 能打开能下载"
+      "匿名使用统计：在线心跳与打开计数（只发随机匿名编号，不含任何个人信息），方便作者看下载量与在线人数"
     ],
     "removed": [],
     "fixed": [
-      "包含 v3.26 全部更新：常用工具按使用习惯动态排序、更新弹窗国内镜像、头像11888张壁纸扩量不重复"
+      "包含 v3.27 全部更新：官网宣传页、苹果网页版添加桌面、常用工具动态排序、头像11888张壁纸扩量"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

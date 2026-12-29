@@ -1186,6 +1186,7 @@ body.dance-immersive-on{overflow:hidden}
         <li>你的收藏、设置、缓存图片等数据只保存在你自己的设备本地，不上传至 LX 工作室的服务器；卸载应用或清除缓存后，本地数据将被删除。</li>
         <li>部分功能（影视、壁纸、头像、电台、天气等）会联网请求第三方公开接口以获取内容；该请求可能向对应服务方暴露你的 IP 地址、设备型号等常规网络信息，其处理规则以对应服务方的隐私政策为准。</li>
         <li>安装包版在你使用闪光灯、通知提醒、保存/分享文件等功能时，才会调用相应系统权限；你可随时在系统设置中关闭这些权限，关闭后仅影响对应功能。</li>
+        <li>为统计下载量与在线人数，本应用会发送匿名使用统计：一个随机生成的匿名编号与应用版本号（页面可见时每约 30 秒一次心跳、每次打开记一次计数），不包含姓名、手机号、设备标识、位置等任何个人信息，也无法据此识别到你本人。</li>
         <li>LX 工作室不会出售你的个人信息。</li>
       </ol>
 
@@ -7983,7 +7984,74 @@ RENDER.markdown=body=>{
       "<style>body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:720px;margin:24px auto;padding:0 18px;line-height:1.75;color:#191D17}"+
       "code{background:#EBF0E3;border-radius:6px;padding:1px 6px}pre{background:#2C322A;color:#EFF3E9;border-radius:14px;padding:15px;overflow-x:auto}pre code{background:none}"+
       "blockquote{border-left:4px solid #2E7D32;margin:1em 0;padding-left:15px;color:#42493F}table{border-collapse:collapse}th,td{border:1px solid #C2C9BB;padding:8px 12px}img{max-width:100%}</style></head><body>"+
-      mdRender(ta.value)+"</body></html>";
+      mdRender(ta.value)+"<script>
+/* ===== v3.28 匿名使用统计（在线心跳 + 打开计数）=====
+   只发随机匿名 ID 与版本号，不收集任何个人信息/设备标识/位置。
+   心跳经公共 MQTT 通道（EMQX 等免费 broker，WSS），页面可见时每 30 秒一次；
+   打开计数经免注册计数服务 abacus。全部静默失败，绝不影响功能。 */
+(function(){
+  try{
+    var TOPIC="mstb-lx-8c41/presence";
+    var BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
+    var id=null;
+    try{id=localStorage.getItem("jqtb_anonId")}catch(e){}
+    if(!id){id="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+      try{localStorage.setItem("jqtb_anonId",id)}catch(e){}}
+    /* 打开计数：每次会话记 1 次（累计 + 今日） */
+    try{
+      if(window.fetch&&!sessionStorage.getItem("jqtb_openCounted")){
+        sessionStorage.setItem("jqtb_openCounted","1");
+        var d=new Date(Date.now()+8*3600*1000);
+        var day=d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0");
+        ["opens","open-"+day].forEach(function(k){
+          fetch("https://abacus.jasoncameron.dev/hit/muse-toolbox-lx/"+k).catch(function(){});
+        });
+      }
+    }catch(e){}
+    /* 极简 MQTT 3.1.1 客户端（仅 CONNECT/PUBLISH/PINGREQ，QoS0） */
+    function encLen(n){var o=[];do{var b=n%128;n=Math.floor(n/128);if(n)b|=128;o.push(b)}while(n);return o}
+    function encStr(s){var b=new TextEncoder().encode(s);return [b.length>>8,b.length&255].concat([].slice.call(b))}
+    function pkt(type,body){return new Uint8Array([type].concat(encLen(body.length),body))}
+    var ws=null,bi=0,timer=null,ping=null,dead=false;
+    function publish(){
+      if(!ws||ws.readyState!==1||document.visibilityState!=="visible")return;
+      var msg=JSON.stringify({id:id,t:Date.now(),v:(typeof APP_VERSION!=="undefined"?APP_VERSION:"")});
+      var body=encStr(TOPIC).concat([].slice.call(new TextEncoder().encode(msg)));
+      try{ws.send(pkt(0x30,body))}catch(e){}
+    }
+    function connect(){
+      if(dead)return;
+      try{ws=new WebSocket(BROKERS[bi%BROKERS.length],"mqtt")}catch(e){retry();return}
+      ws.binaryType="arraybuffer";
+      var opened=false;
+      var to=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}}},9000);
+      ws.onopen=function(){
+        opened=true;clearTimeout(to);
+        var body=encStr("MQTT").concat([4,2,0,90],encStr("mstb-"+id));
+        try{ws.send(pkt(0x10,body))}catch(e){}
+      };
+      ws.onmessage=function(ev){
+        var b=new Uint8Array(ev.data);
+        if(b[0]===0x20&&b[3]===0){ /* CONNACK 成功 */
+          publish();
+          clearInterval(timer);timer=setInterval(publish,30000);
+          clearInterval(ping);ping=setInterval(function(){
+            if(ws&&ws.readyState===1){try{ws.send(new Uint8Array([0xC0,0]))}catch(e){}}
+          },50000);
+        }
+      };
+      ws.onclose=function(){clearInterval(timer);clearInterval(ping);retry()};
+      ws.onerror=function(){try{ws.close()}catch(e){}};
+    }
+    function retry(){bi++;setTimeout(connect,Math.min(60000,5000*bi))}
+    document.addEventListener("visibilitychange",function(){
+      if(document.visibilityState==="visible")publish();
+    });
+    setTimeout(connect,2500); /* 不挡首屏 */
+  }catch(e){}
+})();
+</script>
+</body></html>";
     download(URL.createObjectURL(new Blob([doc],{type:"text/html;charset=utf-8"})),"文档.html");
   };
   if(!ta.value)ta.value=SAMPLE;
@@ -15804,8 +15872,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.27";
-const APP_VERSION_CODE=327;
+const APP_VERSION="3.28";
+const APP_VERSION_CODE=328;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);

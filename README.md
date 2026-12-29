@@ -4,7 +4,7 @@
 
 - 官网宣传页：`official.html`（PPT 式介绍 + 下载按钮，下载走国内镜像指向 Releases 最新版）
 - 网页版：打开 index.html
-- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.27）
+- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.28）
 
 ## 发版清单（每次发版逐项做）
 
