@@ -2,10 +2,10 @@
 
 个人工具箱应用，97 个工具：头像壁纸、影视大全、短剧、电台、设备信息、芯片排行等。数据保存在本机。LX 工作室出品。
 
-- 官网宣传页（官方链接）：https://jiqioffice-muse-toolbox-official.ms.show （魔搭创空间部署，PPT 式介绍 + 下载按钮，下载指向 Releases 最新版；官网改版后需重新上传 official.html 到创空间并部署）
-- 官网分享链接：https://jiqioffice-muse-toolbox-official.ms.show（index.html 分享文案常量 SHARE_DOWNLOAD_URL 同步此链接）
+- 官网宣传页（官方链接）：https://jiqioffice-lx.ms.show （魔搭创空间部署，PPT 式介绍 + 下载按钮，下载指向 Releases 最新版；官网改版后需重新上传 official.html 到创空间并部署）
+- 官网分享链接：https://jiqioffice-lx.ms.show（index.html 分享文案常量 SHARE_DOWNLOAD_URL 同步此链接）
 - 网页版：https://rawcdn.githack.com/jiqi45858-create/muse-toolbox/main/index.html
-- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.32）
+- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.33）
 
 ## 发版清单（每次发版逐项做）
 
