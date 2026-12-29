@@ -1267,6 +1267,8 @@ function copyText(text,msg){
    网页环境优雅降级（Web API 替代或如实标注），绝不报错、不编造数据。
    壳需实现的方法（返回值可为对象或 JSON 字符串，可同步可 Promise）：
    getAppInfo()        -> {appName,versionName,versionCode,packageName}
+   getDeviceHash()     -> ANDROID_ID 的哈希字符串（原始 ID 不出手机；
+                          下载量去重用，卸载重装不变）
    getDeviceInfo()     -> {brand,manufacturer,model,device,product,board,hardware,
                            androidVersion,sdkInt,codename,securityPatch,baseband,
                            fingerprint,host,tags,type,user,incremental,buildId,
@@ -15746,7 +15748,7 @@ initHome();
    打包发布后如有固定下载页地址，填入 SHARE_DOWNLOAD_URL 即可优先带上。 */
 (function(){
   /* 分享链接占位常量（集中一处）：官网链接只改这里（魔搭创空间）；
-   下载计数不依赖此链接域名，靠官网点击/App更新/首次打开三渠道计数。 */
+   下载量只记每台设备第一次装上打开，分享链接本身不计数。 */
   var SHARE_DOWNLOAD_URL="https://jiqioffice-lx.ms.show";
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
@@ -15931,9 +15933,9 @@ const UPDATE_MIRRORS=[
     APK_DOWNLOAD_FALLBACKS.forEach(add);
     return urls;
   }
-  function hitDownload(){ /* 更新下载不计下载量：只计每设备第一次下载，首次打开时登记 */ }
   async function startDownload(){
-    hitDownload();
+    /* v3.34 起下载量只记每台设备的第一次下载：App 内更新点下载、
+       覆盖安装、重复下载一律不再计数，这里只管把安装包下下来。 */
     var urls=downloadCandidates(pending);
     if(!urls.length){toast("更新源未提供下载链接，请稍后再试");return}
     closeUpdate();
@@ -16004,18 +16006,23 @@ const UPDATE_MIRRORS=[
 </script>
 <script>
 /* ===== v3.34 匿名使用统计（在线心跳 + 下载计数）=====
-   只发随机匿名 ID 与版本号，不收集任何个人信息/设备标识/位置。
-   下载量口径：只记录每个设备/用户的第一次下载。
-   首次打开时用持久匿名设备标识（App 端原生桥回 ANDROID_ID 哈希、原值不出
-   设备；网页版用本机匿名 ID）向计数端登记，登记过的不再 +1——删了重装、
-   重复下载、覆盖安装、版本更新下载一律不计。官网点击与 App 更新下载不
-   单独计数，以首次打开登记为准，一人只记一次。网页版清浏览器数据后
-   标识会变，可能再记一次，如实标注。
-   计数请求走持久化重试队列：失败存本机，下次打开/联网/回前台自动补发，
-   确认成功才销账，离线首开也不漏计。
-   在线心跳经公共 MQTT 五通道并发（EMQX 国内/国际、Eclipse 443、HiveMQ、Mosquitto，任一通即可达看板）；每设备一条保留消息，切到看板也能立刻看到；
-   前台每 15 秒一次，切后台/关页面前再补发一帧，看板按最近心跳判在线，
-   切到看板 App 查看时工具箱不会立刻掉线变 0。
+   只发匿名设备哈希/随机匿名 ID 与版本号，不收集个人信息/位置；
+   原始 ANDROID_ID 不出手机，页面只拿到原生桥回的哈希。
+   下载量口径：累计下载与今日下载只记每台设备/用户的第一次下载。
+   删了又下、重复下载、覆盖安装、版本更新下载一律不算；
+   App 内更新点下载不再计数。
+   首次打开用持久匿名设备标识向计数端登记 dl-dev-<标识>：
+   App 走原生桥 getDeviceHash（ANDROID_ID 哈希，卸载重装不变），
+   网页版用本机匿名 ID。登记前先查 info 是否已登记——已登记不再 +1，
+   未登记才计累计 downloads + 今日 dl-<日期> 并登记。
+   已按旧口径计过的老用户只补登记、不重复 +1。
+   计数走持久化重试队列：失败存本机，下次打开/联网/回前台自动补发，
+   确认成功才销账，离线首开也不漏计；查不到登记状态时不盲目计数。
+   在线心跳经公共 MQTT 多 broker 并发（任一通即可达看板，不用 VPN）；
+   前台每 15 秒一次，每设备另发一条 presence/<匿名ID> 保留消息
+   （PUBLISH retain 标志 0x31）并兼容旧主题 presence 非保留一份，
+   切后台/关页面前补发，看板按最近心跳判在线、后打开也能立刻拿到
+   保留心跳，切到看板 App 查看时工具箱不会立刻掉线变 0。
    全部静默失败，绝不影响功能。 */
 (function(){
   try{
@@ -16036,17 +16043,70 @@ const UPDATE_MIRRORS=[
     function dayKey(){var d=new Date(Date.now()+8*3600*1000);
       return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")}
 
-    /* ---- 下载计数持久化重试队列 ---- */
+    /* ---- 下载计数持久化重试队列 ----
+       任务两种：
+       {kind:"count",dev,day,checked,wasReg,total,dayDone,devDone}
+         新设备首次打开：先查 info 的 dl-dev-<dev>，已登记（删了又下/
+         重装）不计数直接销账；未登记才计累计+今日并登记。
+         checked/wasReg 落盘后重试不再复查，避免登记先成功后复查
+         误判已登记、跳过还没补上的计数腿。
+       {kind:"register",dev,devDone}
+         老用户补登记/登记续期：只登记 dl-dev-<dev>，不计下载量。
+       无 kind 的是旧版遗留任务（旧口径已决定计数的下载），照旧补发。 */
     var JOBS_KEY="jqtb_pendingDlJobs";
+    var COUNT_NS="muse-toolbox-lx";
     function loadJobs(){try{var j=JSON.parse(localStorage.getItem(JOBS_KEY)||"[]");return Array.isArray(j)?j:[]}catch(e){return[]}}
     function saveJobs(j){try{localStorage.setItem(JOBS_KEY,JSON.stringify(j.slice(-20)))}catch(e){}}
-    function hitKey(k){
+    function saveJob(job){
+      var cur=loadJobs();
+      for(var i=0;i<cur.length;i++)if(cur[i].id===job.id)cur[i]=job;
+      saveJobs(cur);
+    }
+    function fetchCount(path){
       var ctrl=("AbortController" in window)?new AbortController():null;
       var to=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},8000):null;
-      return fetch("https://abacus.jasoncameron.dev/hit/muse-toolbox-lx/"+k,
+      return fetch("https://abacus.jasoncameron.dev/"+path,
                    {keepalive:true,signal:ctrl?ctrl.signal:undefined})
-        .then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status)},
+        .then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r},
               function(e){if(to)clearTimeout(to);throw e});
+    }
+    function hitKey(k){return fetchCount("hit/"+COUNT_NS+"/"+k).then(function(){})}
+    function infoRegistered(dev){
+      return fetchCount("info/"+COUNT_NS+"/dl-dev-"+dev)
+        .then(function(r){return r.json()})
+        .then(function(j){return !!(j&&(j.exists===true||Number(j.value)>=1))});
+    }
+    function runJob(job){
+      var chain=Promise.resolve();
+      if(job.kind==="count"&&!job.checked){
+        chain=chain.then(function(){
+          return infoRegistered(job.dev).then(function(reg){
+            job.checked=1;job.wasReg=reg?1:0;saveJob(job);
+          });
+          /* 查不到（离线等）就抛错留队：不销账、不盲目计数，下次再查 */
+        });
+      }
+      return chain.then(function(){
+        if(job.kind==="count"&&job.wasReg)return true; /* 已登记过，不再计数 */
+        var legs=[];
+        if(job.kind!=="register"){
+          if(!job.total)legs.push(["downloads","total"]);
+          if(!job.dayDone)legs.push(["dl-"+job.day,"dayDone"]);
+        }
+        if(job.dev&&!job.devDone)legs.push(["dl-dev-"+job.dev,"devDone"]);
+        var c=Promise.resolve();
+        legs.forEach(function(leg){
+          c=c.then(function(){
+            return hitKey(leg[0]).then(function(){
+              job[leg[1]]=1;saveJob(job);
+            }).catch(function(){/* 留在队列里，下次触发再补发 */});
+          });
+        });
+        return c.then(function(){
+          if(job.kind==="register")return !!job.devDone;
+          return !!(job.total&&job.dayDone&&(!job.dev||job.devDone));
+        });
+      }).catch(function(){return false});
     }
     var flushing=false;
     function flushJobs(){
@@ -16055,65 +16115,77 @@ const UPDATE_MIRRORS=[
       if(!jobs.length)return;
       flushing=true;
       var job=jobs[0];
-      var legs=[];
-      if(job.dev&&!job.devDone)legs.push(["dl-dev-"+job.dev,"devDone"]);
-      if(!job.total)legs.push(["downloads","total"]);
-      if(!job.dayDone)legs.push(["dl-"+job.day,"dayDone"]);
-      var chain=Promise.resolve();
-      legs.forEach(function(leg){
-        chain=chain.then(function(){
-          return hitKey(leg[0]).then(function(){
-            job[leg[1]]=1;
-            var cur=loadJobs();
-            for(var i=0;i<cur.length;i++)if(cur[i].id===job.id)cur[i]=job;
-            saveJobs(cur);
-          }).catch(function(){/* 留在队列里，下次触发再补发 */});
-        });
-      });
-      chain.then(function(){
+      runJob(job).then(function(done){
         flushing=false;
-        if(job.total&&job.dayDone&&(!job.dev||job.devDone)){
+        if(done){
           saveJobs(loadJobs().filter(function(j){return j.id!==job.id}));
           flushJobs();
         }
-      });
+      },function(){flushing=false});
     }
-    function countDownload(dev,registerOnly){
+    function enqueueJob(job){
+      job.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
       var jobs=loadJobs();
-      jobs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
-                 day:dayKey(),dev:dev||"",devDone:dev?0:1,
-                 total:registerOnly?1:0,dayDone:registerOnly?1:0});
+      jobs.push(job);
       saveJobs(jobs);
       flushJobs();
     }
+    /* 旧调用点兼容：更新下载等重复下载不再计数，调用了也不 +1 */
+    window.__lxCountDownload=function(){};
 
-    /* ---- 第一次下载登记：每设备只计一次，删了重装/更新不计 ---- */
-    try{
-      if(localStorage.getItem("jqtb_firstDlRegistered")!=="1"){
-        var legacyCounted=localStorage.getItem("jqtb_firstDownloadCounted")==="1"||
-                          !!localStorage.getItem("jqtb_installCountedVer");
-        var devHash="";
-        try{
-          if(typeof NB!=="undefined"&&NB.has&&NB.has("getDeviceHash")){
-            devHash=String(window.MuseNative.getDeviceHash()||"");
-          }
-        }catch(e){}
-        if(!devHash){ /* 网页版/旧壳：本机匿名 ID 哈希，清数据后会变 */
-          var h=0,str="web|"+id;
-          for(var i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0}
-          devHash="w"+(h>>>0).toString(16)+id.slice(1,9);
+    /* ---- 首次下载登记：每台设备只计第一次，更新/重装不算 ---- */
+    function sanitizeDev(v){
+      if(v&&typeof v==="object")v=v.hash||v.deviceHash||v.id||v.value||"";
+      return String(v==null?"":v).trim().replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
+    }
+    function deviceId(){
+      /* App：原生桥 getDeviceHash 回 ANDROID_ID 哈希，删了重装不变；
+         网页版/旧壳无此方法：用本机匿名 ID（清数据会变，网页只能如此）。
+         桥在但没回值时也退回匿名 ID；桥迟迟不回就等它，宁可这次不登记，
+         也不拿匿名 ID 抢先计数、害重装设备被重复 +1。 */
+      try{
+        if(typeof NB!=="undefined"&&NB.has&&NB.has("getDeviceHash")){
+          return Promise.resolve(NB.call("getDeviceHash")).then(function(v){
+            return sanitizeDev(v)||id;
+          },function(){return id});
         }
-        devHash=devHash.replace(/[^a-zA-Z0-9]/g,"").slice(0,32);
-        var register=function(already){
-          countDownload(devHash,already||legacyCounted);
-          try{localStorage.setItem("jqtb_firstDlRegistered","1")}catch(e){}
-        };
-        /* 服务端判重：该设备标识登记过就不再 +1（只补登记键） */
-        fetch("https://abacus.jasoncameron.dev/info/muse-toolbox-lx/dl-dev-"+devHash)
-          .then(function(r){return r.json()})
-          .then(function(j){register(!!(j&&j.exists))})
-          .catch(function(){register(false)});
-      }
+      }catch(e){}
+      return Promise.resolve(id);
+    }
+    try{
+      var ver=(typeof APP_VERSION!=="undefined")?String(APP_VERSION):"";
+      /* 旧口径已计过的证据：任一存在都说明这台设备已计过下载，
+         升到新口径后只补登记设备标识，绝不重复 +1。
+         队列里有旧任务也算：那笔下载旧口径已决定计数、正在补发。 */
+      var countedBefore=
+        localStorage.getItem("jqtb_firstDownloadCounted")==="1"||
+        !!localStorage.getItem("jqtb_installCountedVer")||
+        !!localStorage.getItem("jqtb_updateCounted")||
+        !!localStorage.getItem("jqtb_officialDlAt")||
+        !!localStorage.getItem("jqtb_dlDevId")||
+        loadJobs().length>0;
+      deviceId().then(function(dev){
+        try{
+          if(!dev)return;
+          var regId=localStorage.getItem("jqtb_dlDevId")||"";
+          var regAt=Number(localStorage.getItem("jqtb_dlDevAt")||0);
+          if(regId===dev&&Date.now()-regAt<90*24*3600*1000)return; /* 已登记且未到期 */
+          if(countedBefore){
+            /* 老用户补登记 / 标识变更（旧壳匿名 ID 换原生哈希）/ 登记续期：
+               只登记不计数。计数端登记键约 168 天过期，90 天续一次保住去重。 */
+            enqueueJob({kind:"register",dev:dev,devDone:0});
+          }else{
+            /* 全新设备首次打开：队列里先查 info，已登记不计数，
+               未登记才计累计+今日并登记。 */
+            enqueueJob({kind:"count",dev:dev,day:dayKey(),
+                        checked:0,wasReg:0,total:0,dayDone:0,devDone:0});
+          }
+          localStorage.setItem("jqtb_dlDevId",dev);
+          localStorage.setItem("jqtb_dlDevAt",String(Date.now()));
+          localStorage.setItem("jqtb_firstDownloadCounted","1");
+          if(ver)localStorage.setItem("jqtb_installCountedVer",ver);
+        }catch(e){}
+      });
     }catch(e){}
     flushJobs();
     window.addEventListener("online",flushJobs);
@@ -16128,9 +16200,12 @@ const UPDATE_MIRRORS=[
       if(!c.ws||c.ws.readyState!==1||!c.ready)return;
       var msg=JSON.stringify({id:id,t:Date.now(),v:(typeof APP_VERSION!=="undefined"?APP_VERSION:"")});
       var payload=[].slice.call(new TextEncoder().encode(msg));
-      /* 保留消息：每设备一条 presence/<匿名ID>，看板后订阅也能立刻收到（按时间戳过滤过期） */
+      /* 每设备一条保留消息 presence/<匿名ID>（0x31 = PUBLISH QoS0 + RETAIN）：
+         broker 留存最新心跳，看板后打开/切回来订阅即可立刻拿到，不再漏掉
+         工具箱切后台前的心跳而误判 0 在线；同时兼容旧主题 presence
+         非保留一份（0x30），旧看板照常收到。切后台/关页面前 publishAll
+         补发时两份一起补发，保留消息时间戳随之刷新。 */
       try{c.ws.send(pkt(0x31,encStr(TOPIC+"/"+id).concat(payload)))}catch(e){}
-      /* 兼容旧主题：非保留再发一份 */
       try{c.ws.send(pkt(0x30,encStr(TOPIC).concat(payload)))}catch(e){}
     }
     function publishAll(){conns.forEach(publishOne)}
