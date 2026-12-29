@@ -1,11 +1,14 @@
 {
-  "version": "3.22",
-  "versionCode": 322,
+  "version": "3.23",
+  "versionCode": 323,
   "changelog": {
-    "added": [],
+    "added": [
+      "头像大全内置图库扩到11888张（18大类深抓扩库、分类纯净去重）",
+      "聚合壁纸内置图库大幅扩量：adesk十四大类10578张、混合流1320张、热门流814张，哲风/壁纸墙/Craft/Arst/图集/Unsplash/Bing各源同步扩量"
+    ],
     "removed": [],
     "fixed": [
-      "全面巡检97个工具，修复首页偶发可被横向拖偏、左边缘被裁"
+      "头像与壁纸加载提速：缩略图更小（头像180px、壁纸150x233）、预取下一屏更多、通道切换更快、看过的图本机缓存秒显"
     ]
   },
   "downloadUrl": "https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk"
