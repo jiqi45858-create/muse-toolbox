@@ -1067,7 +1067,7 @@ body.dance-immersive-on{overflow:hidden}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.30</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.31</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1126,13 +1126,13 @@ body.dance-immersive-on{overflow:hidden}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.30 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.31 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.30）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.31）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1158,7 +1158,7 @@ body.dance-immersive-on{overflow:hidden}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.30 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.31 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -4917,7 +4917,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.30，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.31，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -15751,7 +15751,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.30】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.31】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -15807,8 +15807,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.30";
-const APP_VERSION_CODE=330;
+const APP_VERSION="3.31";
+const APP_VERSION_CODE=331;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
@@ -16015,10 +16015,13 @@ const UPDATE_MIRRORS=[
 })();
 </script>
 <script>
-/* ===== v3.30 匿名使用统计（在线心跳 + 下载计数）=====
+/* ===== v3.31 匿名使用统计（在线心跳 + 下载计数）=====
    只发随机匿名 ID 与版本号，不收集任何个人信息/设备标识/位置。
    下载量口径：官网下载点击 + App 内更新下载 + 新设备首次打开，三渠道同计；
-   心跳经公共 MQTT 通道多 broker 并发（任一通即可达看板），页面可见时每 20 秒一次。
+   心跳经公共 MQTT 通道多 broker 并发（任一通即可达看板），页面可见时每 20 秒一次；
+   每设备一条保留消息（presence/<匿名ID>，带时间戳，看板按时间戳过滤过期），
+   切后台时立即补发一次保留心跳再停，解决切到看板时错过心跳、在线显示 0；
+   同时兼容旧主题 presence 再发一份非保留，老看板还能收到。
    全部静默失败，绝不影响功能。 */
 (function(){
   try{
@@ -16056,13 +16059,17 @@ const UPDATE_MIRRORS=[
     function encStr(str){var b=new TextEncoder().encode(str);return [b.length>>8,b.length&255].concat([].slice.call(b))}
     function pkt(type,body){return new Uint8Array([type].concat(encLen(body.length),body))}
     var conns=BROKERS.map(function(url,i){return {url:url,i:i,ws:null,ready:false,tries:0}});
-    function publishOne(c){
-      if(!c.ws||c.ws.readyState!==1||!c.ready||document.visibilityState!=="visible")return;
+    function publishOne(c,force){
+      if(!c.ws||c.ws.readyState!==1||!c.ready)return;
+      if(!force&&document.visibilityState!=="visible")return;
       var msg=JSON.stringify({id:id,t:Date.now(),v:(typeof APP_VERSION!=="undefined"?APP_VERSION:"")});
-      var body=encStr(TOPIC).concat([].slice.call(new TextEncoder().encode(msg)));
-      try{c.ws.send(pkt(0x30,body))}catch(e){}
+      var payload=[].slice.call(new TextEncoder().encode(msg));
+      /* 保留消息：每设备一条，看板后订阅也能立刻收到（按 payload 时间戳过滤过期） */
+      try{c.ws.send(pkt(0x31,encStr(TOPIC+"/"+id).concat(payload)))}catch(e){}
+      /* 兼容旧主题：非保留再发一份，老看板还能收到 */
+      try{c.ws.send(pkt(0x30,encStr(TOPIC).concat(payload)))}catch(e){}
     }
-    function publishAll(){conns.forEach(publishOne)}
+    function publishAll(force){conns.forEach(function(c){publishOne(c,force)})}
     function connect(c){
       try{c.ws=new WebSocket(c.url,"mqtt")}catch(e){retry(c);return}
       c.ws.binaryType="arraybuffer";c.ready=false;
@@ -16083,6 +16090,7 @@ const UPDATE_MIRRORS=[
     function retry(c){c.tries++;setTimeout(function(){connect(c)},Math.min(30000,3000*c.tries))}
     document.addEventListener("visibilitychange",function(){
       if(document.visibilityState==="visible")publishAll();
+      else publishAll(true); /* 切后台立即补发一次保留心跳再停（定时器在后台被可见性守卫挡住） */
     });
     setTimeout(function(){conns.forEach(connect)},1200);
     setInterval(publishAll,20000);

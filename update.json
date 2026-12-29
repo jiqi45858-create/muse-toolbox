@@ -1,13 +1,12 @@
 {
-  "version": "3.30",
-  "versionCode": 330,
+  "version": "3.31",
+  "versionCode": 331,
   "changelog": {
-    "added": [
-      "官网链接更新：分享文案带新官网链接，朋友点开即可下载体验"
-    ],
+    "added": [],
     "removed": [],
     "fixed": [
-      "包含 v3.29 全部更新：下载量三渠道计数、在线人数实时统计、常用工具动态排序"
+      "修复在线人数统计：心跳改为保留消息，切到数据看板也能正确显示当前在线人数",
+      "包含 v3.30 全部更新：官网链接更新、下载量三渠道计数、常用工具动态排序"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
