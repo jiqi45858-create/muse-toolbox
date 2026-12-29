@@ -1,14 +1,13 @@
 {
-  "version": "3.25",
-  "versionCode": 325,
+  "version": "3.26",
+  "versionCode": 326,
   "changelog": {
     "added": [
-      "更新提醒新增国内镜像线路：不开 VPN 进首页也能快速弹窗提醒新版本"
+      "首页常用工具按你的使用习惯动态排序：常用什么就显示什么，用得越多、最近用过排越靠前，长期不用的自动沉下去"
     ],
     "removed": [],
     "fixed": [
-      "更新检查改为国内镜像优先多源并行竞速（gh-proxy、jsDelivr 多节点），任一线路报新版立即弹窗，下载继续走国内镜像不开 VPN 也能下",
-      "包含 v3.24 全部更新：头像大全11888张、聚合壁纸大幅扩量、加载提速、头像壁纸不重复"
+      "包含 v3.25 全部更新：不开 VPN 进首页快速弹窗提醒新版本、更新下载走国内镜像、头像大全11888张、聚合壁纸扩量提速不重复"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

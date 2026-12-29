@@ -1061,7 +1061,7 @@ body.dance-immersive-on{overflow:hidden}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.25</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.26</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1120,13 +1120,13 @@ body.dance-immersive-on{overflow:hidden}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.25 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.26 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.25）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.26）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1152,7 +1152,7 @@ body.dance-immersive-on{overflow:hidden}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.25 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.26 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -2421,6 +2421,36 @@ function toolCell(t,round){
   b.onclick=()=>openTool(t.id);
   return b;
 }
+/* ============ 常用工具：按真实使用动态排序（v3.26）============
+   每个工具打开时在 openTool 公共入口埋点（首页卡片/常用工具/工具页/
+   搜索直达全覆盖），次数+最近使用时间存本机 localStorage。
+   热度 = 次数 ×（0.35 + 0.65 × 0.5^(距上次使用天数/7)）：
+   次数为主，最近 7 天用过的加权最高，长期不用衰减到 35% 慢慢沉底。
+   用过的工具按热度排前面，没用过的用默认四件套等打底补满 8 个。 */
+const DEFAULT_FAVS=["calc","music","news","ledger","habits","days","weather","qr"];
+function toolUsage(){const u=store.get("toolUsage",{});return (u&&typeof u==="object")?u:{}}
+function recordToolUse(id){
+  const u=toolUsage(),now=Date.now();
+  const e=u[id]||{c:0,last:0};
+  e.c=(e.c||0)+1;e.last=now;u[id]=e;
+  store.set("toolUsage",u);
+}
+function favToolIds(){
+  const u=toolUsage(),now=Date.now();
+  const used=Object.keys(u).filter(id=>toolById(id)&&(u[id].c||0)>0).map(id=>{
+    const e=u[id],ageDays=Math.max(0,(now-(e.last||0))/86400000);
+    const score=e.c*(0.35+0.65*Math.pow(0.5,ageDays/7));
+    return {id,score,c:e.c,last:e.last||0};
+  }).sort((a,b)=>b.score-a.score||b.last-a.last||b.c-a.c).map(x=>x.id);
+  const out=used.slice(0,8);
+  for(const id of DEFAULT_FAVS){if(out.length>=8)break;if(!out.includes(id)&&toolById(id))out.push(id)}
+  return out;
+}
+function renderFavTools(){
+  const grid=$("#favGrid");if(!grid)return;
+  grid.innerHTML="";
+  favToolIds().forEach(id=>grid.appendChild(toolCell(toolById(id))));
+}
 const SECTION_ORDER=["device","battery","metal","vibrator","decibel","flashlight","level","nativecap","phonecompare","chip","ruler",
  "nativecap","rankDevice","rankBattery","rankGfx","rank3dmark","rankAntutu","rankCpu","rankGpu","rankEff","rankGb6","rankGb5",
  "editor","markdown","pdf","ledger","todo","amountcn","datecalc","pomodoro"];
@@ -2436,6 +2466,7 @@ const CAT_ICONS={
 };
 function switchPage(name){
   if(name==="tools"&&window.__buildToolsPage)window.__buildToolsPage();
+  if(name==="home")renderFavTools();
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+name));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.page===name));
   window.scrollTo(0,0);
@@ -2480,8 +2511,7 @@ function initHome(){
     b.onclick=()=>openTool("nativecap");
     host.appendChild(b);
   })();
-  const favs=["calc","music","news","ledger","habits","days","weather","qr"];
-  favs.forEach(id=>$("#favGrid").appendChild(toolCell(toolById(id))));
+  renderFavTools();
   const gl=$("#groupList"),side=$("#toolsSide");
   let toolsBuilt=false;
   function buildToolsPage(){
@@ -2563,6 +2593,7 @@ function openGroup(k,scroll){
 let currentTool=null;
 function openTool(id){
   const t=toolById(id);if(!t)return;
+  if(currentTool!==id)recordToolUse(id);
   closeTool(true);
   currentTool=id;
   $("#panelTitle").textContent=t.name;
@@ -2574,7 +2605,7 @@ function openTool(id){
 }
 function closeTool(silent){
   cleanups.forEach(fn=>{try{fn()}catch(e){}});cleanups=[];
-  if(!silent){$("#panel").classList.remove("on");document.body.style.overflow="";currentTool=null}
+  if(!silent){$("#panel").classList.remove("on");document.body.style.overflow="";currentTool=null;renderFavTools()}
 }
 $("#backBtn").onclick=()=>closeTool(false);
 listen(document,"keydown",e=>{if(e.key==="Escape"&&currentTool)closeTool(false)});
@@ -4879,7 +4910,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.25，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.26，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -15711,7 +15742,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.25】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.26】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -15767,8 +15798,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.25";
-const APP_VERSION_CODE=325;
+const APP_VERSION="3.26";
+const APP_VERSION_CODE=326;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
