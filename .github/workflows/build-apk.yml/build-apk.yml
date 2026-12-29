@@ -1,0 +1,51 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Bundle toolbox page into app assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/index.html
+      - name: Decode signing keystore from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.MUSE_TOOLBOX_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/muse-toolbox.keystore"
+            echo "MUSE_TOOLBOX_KEYSTORE=$RUNNER_TEMP/muse-toolbox.keystore" >> "$GITHUB_ENV"
+          fi
+      - name: Build APK
+        working-directory: android
+        env:
+          MUSE_TOOLBOX_KEYSTORE_PASSWORD: ${{ secrets.MUSE_TOOLBOX_KEYSTORE_PASSWORD }}
+          MUSE_TOOLBOX_KEY_ALIAS: ${{ secrets.MUSE_TOOLBOX_KEY_ALIAS }}
+          MUSE_TOOLBOX_KEY_PASSWORD: ${{ secrets.MUSE_TOOLBOX_KEY_PASSWORD }}
+        run: |
+          if [ -n "$MUSE_TOOLBOX_KEYSTORE" ]; then
+            gradle assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk ../Muse-Toolbox.apk
+          else
+            gradle assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk ../Muse-Toolbox.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: Muse-Toolbox-APK, path: Muse-Toolbox.apk }
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: 暮色工具箱 Android 安装包
+          body: 下载 Muse-Toolbox.apk 即可安装。LX工作室出品。
+          files: Muse-Toolbox.apk
