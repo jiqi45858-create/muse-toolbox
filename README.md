@@ -2,8 +2,10 @@
 
 个人工具箱应用，97 个工具：头像壁纸、影视大全、短剧、电台、设备信息、芯片排行等。数据保存在本机。LX 工作室出品。
 
-- 官网宣传页：`official.html`（PPT 式介绍 + 下载按钮，下载走国内镜像指向 Releases 最新版）
-- 网页版：打开 index.html
+- 官网宣传页（官方链接）：https://rawcdn.githack.com/jiqi45858-create/muse-toolbox/main/official.html （PPT 式介绍 + 下载按钮，下载走国内镜像指向 Releases 最新版）
+- 官网备用链接：https://htmlpreview.github.io/?https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/official.html
+- 注：旧 `raw.githack.com` 链接已作废——在手机上会先跳到 rawgit.hack 拦截页，随后被浏览器拒绝打开；请改用上面的 rawcdn 官方链接（生产 CDN，无拦截页）或备用链接。
+- 网页版：https://rawcdn.githack.com/jiqi45858-create/muse-toolbox/main/index.html
 - 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.28）
 
 ## 发版清单（每次发版逐项做）
