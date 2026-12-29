@@ -15807,7 +15807,11 @@ const UPDATE_MIRRORS=[
      后面的镜像。现在三源并行竞速、不加缓存戳：任一源报新版立即弹窗，
      只有全部源都回旧版/失败才算无更新；单源 6 秒封顶。 */
   function fetchUpdateInfo(){
-    var urls=[UPDATE_URL].concat(UPDATE_MIRRORS).filter(Boolean);
+    /* gh-proxy 两源带时间戳绕过镜像缓存（实测不带戳会回上一版 update.json，
+       带戳回最新版）；jsDelivr 带戳反而回旧版，保持不带。 */
+    var urls=[UPDATE_URL].concat(UPDATE_MIRRORS).filter(Boolean).map(function(u){
+      return u.indexOf("gh-proxy.")>-1?u+"?t="+Date.now():u;
+    });
     return new Promise(function(resolve,reject){
       var left=urls.length,best=null,lastErr=null,done=false;
       if(!left){reject(new Error("fail"));return}
