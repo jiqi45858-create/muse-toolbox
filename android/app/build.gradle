@@ -1,0 +1,35 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.muse_toolbox.app"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.muse_toolbox.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 321
+        versionName "3.21"
+    }
+    signingConfigs {
+        release {
+            // 正式签名:密钥只从环境变量注入(GitHub Actions Secrets),
+            // 仓库里不放 keystore、不写密码。未注入时 release 包不签名,
+            // 本地调试继续用 assembleDebug。
+            def ksPath = System.getenv("MUSE_TOOLBOX_KEYSTORE")
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv("MUSE_TOOLBOX_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("MUSE_TOOLBOX_KEY_ALIAS") ?: "muse-toolbox"
+                keyPassword System.getenv("MUSE_TOOLBOX_KEY_PASSWORD") ?: System.getenv("MUSE_TOOLBOX_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("MUSE_TOOLBOX_KEYSTORE")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

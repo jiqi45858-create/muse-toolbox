@@ -1,0 +1,16 @@
+{
+  "version": "3.21",
+  "versionCode": 321,
+  "changelog": {
+    "added": [
+      "随机一言、毒鸡汤、舔狗日记无限不重复文案，一直有新文案",
+      "安装包内置更新：启动自动检查，弹窗显示新增/删除/修复，点立即下载直接升级",
+      "关于页可手动检查更新"
+    ],
+    "removed": [],
+    "fixed": [
+      "热搜榜多源竞速加内置快照，微博/知乎/百度/B站/抖音/头条都能看"
+    ]
+  },
+  "downloadUrl": "https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk"
+}
