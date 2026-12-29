@@ -72,8 +72,10 @@ footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
  <h1>暮色工具箱</h1>
  <p class="lead">97 个工具，装进一个只有约 720KB 的 App。<br>头像、壁纸、电台、影视、设备测评、记账打卡……日常要用的，这里都有。</p>
  <div class="badges"><span>✓ 绿色免费</span><span>✓ 无广告打扰</span><span>✓ 数据存本机</span><span>✓ 不开 VPN 能下载</span></div>
- <div><button class="dl" data-dl>⬇ 立即下载安装</button></div>
- <p class="dlsub">最新版 <b data-ver>v3.26</b> · 安卓安装包约 720KB · 鸿蒙 4 及以前可装</p>
+ <div id="coverBtns"><button class="dl" data-dl id="androidDl">⬇ 立即下载安装</button>
+ <a class="dl" id="appleBtn" style="background:linear-gradient(145deg,#37474f,#102027);margin-top:12px" href="https://raw.githack.com/jiqi45858-create/muse-toolbox/main/index.html">🍎 苹果版：打开网页版</a></div>
+ <p class="dlsub" id="appleTip">苹果手机点「苹果版」打开网页版，Safari 分享→添加到主屏幕，桌面图标点开即用。</p>
+ <p class="dlsub">最新版 <b data-ver>v3.27</b> · 安卓安装包约 720KB</p>
  <p class="alt">下载没反应？备用线路：<a href="https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">线路二</a> · <a href="https://ghproxy.net/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">线路三</a> · <a href="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">原链</a></p>
  <p class="dlsub">向下滑动，看详细介绍 ↓</p>
 </section>
@@ -187,7 +189,14 @@ footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
   <div class="step"><b>点开安装包</b>，如果提示「未知应用」，按提示允许本浏览器/文件管理器安装应用，再点安装。</div>
   <div class="step"><b>打开暮色工具箱</b>，97 个工具随便用；以后有新版，进首页就会弹窗提醒更新。</div>
  </div>
- <div class="note"><b>系统支持：</b>安卓手机直接装；鸿蒙 4.0 及以前可装 APK；鸿蒙 NEXT / 5.0 与苹果手机请用网页版（Safari 打开后「添加到主屏幕」），工具照样能用。</div>
+ <div class="note"><b>苹果手机：</b>不用装安装包，点下方按钮打开网页版，再添加到主屏幕，桌面就有图标，点开全屏像 App 一样用。</div>
+ <div style="margin-top:16px"><a class="dl" style="background:linear-gradient(145deg,#37474f,#102027)" href="https://raw.githack.com/jiqi45858-create/muse-toolbox/main/index.html">🍎 苹果版：打开网页版暮色工具箱</a></div>
+ <div class="steps">
+  <div class="step">用 <b>Safari</b> 打开网页版暮色工具箱（点上面的苹果版按钮即可）。</div>
+  <div class="step">点 Safari 底部中间的<b>分享按钮</b>（方框加向上箭头）。</div>
+  <div class="step">在菜单里选<b>「添加到主屏幕」</b>，名字就是「暮色工具箱」，点添加。</div>
+  <div class="step">回到桌面，点新出现的<b>暮色工具箱图标</b>，全屏打开、没有浏览器地址栏，跟 App 一样。</div>
+ </div>
 </section>
 
 <section id="s12">
@@ -197,27 +206,27 @@ footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
  <div class="faq"><b>安装包为什么这么小，靠谱吗？</b><p>约 720KB 是因为工具做得轻、图片走在线图库加本机缓存。正式签名打包，覆盖安装升级不丢数据。</p></div>
  <div class="faq"><b>我的数据会上传吗？</b><p>记账、打卡、待办、密码保险箱等都只存在你手机本机，不上传服务器。</p></div>
  <div class="faq"><b>下载失败怎么办？</b><p>页面会自动换备用线路；还不行就点封面下的「线路二/线路三」，或换个网络再试。</p></div>
- <div class="faq"><b>苹果 / 鸿蒙 NEXT 能用吗？</b><p>装不了 APK，用网页版添加到主屏幕即可，绝大部分工具都能用。</p></div>
+ <div class="faq"><b>苹果手机能用吗？</b><p>能。用 Safari 打开网页版，分享→添加到主屏幕，桌面图标点开全屏使用，绝大部分工具都能用；手电筒、震动等原生功能只有安卓 App 有。</p></div>
  <div class="faq"><b>怎么更新到最新版？</b><p>打开 App 进首页，有新版会自动弹窗，点立即下载即可；也可以随时回这个官网下载最新版覆盖安装。</p></div>
 </section>
 
 <section id="s13" style="text-align:center;align-items:center">
  <div class="logo">暮</div>
  <p class="big">97 个工具<br>一个暮色工具箱就够了</p>
- <p class="lead">最新版 <b data-ver>v3.26</b> · 约 720KB · 不开 VPN 能下载</p>
+ <p class="lead">最新版 <b data-ver>v3.27</b> · 约 720KB · 不开 VPN 能下载</p>
  <div><button class="dl" data-dl>⬇ 立即下载安装</button></div>
  <p class="dlsub">LX 工作室出品 · 暮色工具箱</p>
 </section>
 
 <footer>暮色工具箱 · LX 工作室出品<br>官网下载页 · 安装包永远指向最新版</footer>
 
-<button id="floatDl" data-dl>⬇ 下载暮色工具箱 <span data-ver>v3.26</span></button>
+<button id="floatDl" data-dl>⬇ 下载暮色工具箱 <span data-ver>v3.27</span></button>
 <div id="dots"></div>
 <div id="pageno">1 / 13</div>
 
 <script>
 /* ===== 发版时只改这一处版本号（页面会自动尝试拉取 update.json 校准） ===== */
-const APP_VERSION="3.26";
+const APP_VERSION="3.27";
 const APK_SIZE="约 720KB";
 const DL_SOURCES=[
  "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
@@ -253,6 +262,17 @@ async function startDownload(btn){
  setTimeout(()=>{btn.innerHTML=old;downloading=false},4000);
 }
 document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>startDownload(b)));
+/* 苹果设备优先显示网页版入口 */
+(function(){
+ const ua=navigator.userAgent;
+ const isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ if(isIOS){
+   const ab=document.getElementById("appleBtn"),ad=document.getElementById("androidDl"),fl=document.getElementById("floatDl");
+   if(ab&&ad){ab.parentNode.insertBefore(ab,ad);ab.textContent="🍎 打开网页版暮色工具箱";}
+   if(ad)ad.style.display="none";
+   if(fl){fl.textContent="🍎 打开网页版暮色工具箱";fl.onclick=()=>location.href="https://raw.githack.com/jiqi45858-create/muse-toolbox/main/index.html";}
+ }
+})();
 /* 页码指示 */
 const secs=[...document.querySelectorAll("section")];
 const dots=document.getElementById("dots"),pageno=document.getElementById("pageno");

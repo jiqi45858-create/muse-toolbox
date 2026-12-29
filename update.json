@@ -1,13 +1,14 @@
 {
-  "version": "3.26",
-  "versionCode": 326,
+  "version": "3.27",
+  "versionCode": 327,
   "changelog": {
     "added": [
-      "首页常用工具按你的使用习惯动态排序：常用什么就显示什么，用得越多、最近用过排越靠前，长期不用的自动沉下去"
+      "苹果手机网页版：官网点开直接用，添加到主屏幕后全屏打开像 App（PWA 图标/名称/独立窗口）",
+      "官网宣传页上线：PPT式详细介绍+下载按钮，不开 VPN 能打开能下载"
     ],
     "removed": [],
     "fixed": [
-      "包含 v3.25 全部更新：不开 VPN 进首页快速弹窗提醒新版本、更新下载走国内镜像、头像大全11888张、聚合壁纸扩量提速不重复"
+      "包含 v3.26 全部更新：常用工具按使用习惯动态排序、更新弹窗国内镜像、头像11888张壁纸扩量不重复"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

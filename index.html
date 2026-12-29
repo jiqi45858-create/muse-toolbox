@@ -7,7 +7,13 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7FAF3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11150F">
 <script>try{var __t=JSON.parse(localStorage.getItem("jqtb_theme"));if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t}catch(e){}</script>
-<link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="暮色工具箱">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>暮色工具箱</title>
 <style>
 /* ===== Material Design 3 Expressive · 绿色种子色 #2E7D32 tonal palette ===== */
@@ -15798,8 +15804,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.26";
-const APP_VERSION_CODE=326;
+const APP_VERSION="3.27";
+const APP_VERSION_CODE=327;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
