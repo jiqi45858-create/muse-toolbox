@@ -15745,7 +15745,9 @@ initHome();
    网页走 navigator.share，没有则自动复制文案可粘贴发送。
    打包发布后如有固定下载页地址，填入 SHARE_DOWNLOAD_URL 即可优先带上。 */
 (function(){
-  var SHARE_DOWNLOAD_URL="https://is.gd/D1GiIf";
+  /* 分享链接占位常量（集中一处）：官网国内托管线路确定后只改这里；
+   下载计数不依赖此链接域名，靠官网点击/App更新/首次打开三渠道计数。 */
+  var SHARE_DOWNLOAD_URL="https://rawcdn.githack.com/jiqi45858-create/muse-toolbox/b1dc2eb3cace63acaf3647f6e21d0fa4e2c74f42/official.html";
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
