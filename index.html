@@ -12538,8 +12538,9 @@ function x33DemoWav(){
   return new Blob([buf],{type:"audio/wav"});
 }
 RENDER.music=body=>{
-  const prefs=store.get("musicPrefs",{mode:"seq",volume:.85,rate:1,lastName:"",lastPos:0});
+  const prefs=store.get("musicPrefs",{mode:"seq",volume:.85,rate:1,lastName:"",lastId:"",lastPos:0,autoplay:true});
   let tracks=[],cur=-1,mode=prefs.mode||"seq",loading=true;
+  let autoplay=prefs.autoplay!==false; /* 打开自动播放默认开 */
   const audio=new Audio();audio.preload="metadata";audio.volume=prefs.volume==null?.85:prefs.volume;
   audio.playbackRate=prefs.rate||1;
   onCleanup(()=>{try{audio.pause();audio.removeAttribute("src");audio.load()}catch(e){}
@@ -12559,7 +12560,9 @@ RENDER.music=body=>{
   const optRow=el("div","row");optRow.style.marginTop="10px";
   const modeB=el("button","btn small","顺序播放");
   const rateB=el("button","btn small",(prefs.rate||1)+"× 速度");
-  optRow.appendChild(modeB);optRow.appendChild(rateB);
+  const autoB=el("button","btn small","打开自动播放："+(autoplay?"开":"关"));
+  autoB.setAttribute("aria-label","打开自动播放开关");
+  optRow.appendChild(modeB);optRow.appendChild(rateB);optRow.appendChild(autoB);
   const volRow=el("div","row");volRow.style.marginTop="6px";
   const volLab=el("span","","音量");volLab.style.cssText="flex:none;font-size:13.5px;color:var(--sub);font-weight:750";
   const vol=el("input","x33-range");vol.type="range";vol.min=0;vol.max=100;vol.value=Math.round(audio.volume*100);vol.setAttribute("aria-label","音量");
@@ -12596,7 +12599,7 @@ RENDER.music=body=>{
     if(ok)toast("已永久保存 "+ok+" 首，关掉重开还在"+(skip?"，跳过重复 "+skip+" 首":"")+(fail?"，失败 "+fail+" 首（可能存储空间不足）":""));
     else if(skip&&!fail)toast("这 "+skip+" 首已经保存过了");
     else toast("保存失败，可能是存储空间不足或浏览器不支持");
-    if(cur<0&&tracks.length)playAt(tracks.findIndex(t=>!t.demo),false);
+    if(cur<0&&tracks.length)playAt(tracks.findIndex(t=>!t.demo),autoplay);
   });
   importBtn.style.marginBottom="10px";body.appendChild(importBtn);
   const demoB=el("button","btn block","试听内置小调（合成旋律）");
@@ -12606,7 +12609,7 @@ RENDER.music=body=>{
     playAt(tracks.indexOf(t),true);
   };
   body.appendChild(demoB);
-  body.appendChild(el("p","hint","导入的歌曲永久保存在本机（不上传），关掉重开歌单还在、点开就能听，不用重新导入。删除单曲点歌曲右侧移除，清空歌单在歌单下方。播放模式、音量、速度和上次曲目位置也会记住"+(prefs.lastName?"（上次听到《"+esc(prefs.lastName)+"》）":"")+"。"));
+  body.appendChild(el("p","hint","导入的歌曲永久保存在本机（不上传），关掉重开歌单还在、点开就能听，不用重新导入。删除单曲点歌曲右侧移除，清空歌单在歌单下方。打开音乐播放器会自动播放上次听的那首（可在上方关掉「打开自动播放」）；播放模式、音量、速度和上次曲目位置也会记住"+(prefs.lastName?"（上次听到《"+esc(prefs.lastName)+"》）":"")+"。"));
   let clearArm=false,clearTimer=0;
   clearB.onclick=async()=>{
     const saved=tracks.filter(t=>!t.demo);
@@ -12620,8 +12623,9 @@ RENDER.music=body=>{
     audio.pause();cur=-1;audio.removeAttribute("src");audio.load();
     renderList();paintCover();toast("歌单已清空");
   };
-  function savePrefs(){store.set("musicPrefs",{mode:mode,volume:audio.volume,rate:audio.playbackRate,
-    lastName:cur>=0?tracks[cur].name:(prefs.lastName||""),lastPos:Math.floor(audio.currentTime||0)})}
+  function savePrefs(){store.set("musicPrefs",{mode:mode,volume:audio.volume,rate:audio.playbackRate,autoplay:autoplay,
+    lastName:cur>=0?tracks[cur].name:(prefs.lastName||""),lastId:cur>=0?(tracks[cur].id||""):(prefs.lastId||""),
+    lastPos:cur>=0?Math.floor(audio.currentTime||0):(prefs.lastPos||0)})}
   function paintCover(){
     const t=tracks[cur];
     const hue=t?x33Hash(t.name)%360:140;
@@ -12696,6 +12700,8 @@ RENDER.music=body=>{
   }
   playB.onclick=toggle;prevB.onclick=()=>step(-1);nextB.onclick=()=>step(1);
   modeB.onclick=()=>{mode=mode==="seq"?"shuffle":mode==="shuffle"?"one":"seq";savePrefs();paintCover();toast(modeNames[mode])};
+  autoB.onclick=()=>{autoplay=!autoplay;autoB.textContent="打开自动播放："+(autoplay?"开":"关");savePrefs();
+    toast(autoplay?"已开启：点进音乐播放器自动播放":"已关闭打开自动播放")};
   rateB.onclick=()=>{const rates=[.75,1,1.25,1.5,2];let i=rates.indexOf(audio.playbackRate);i=(i+1)%rates.length;
     audio.playbackRate=rates[i];prefs.rate=rates[i];rateB.textContent=rates[i]+"× 速度";savePrefs()};
   vol.oninput=()=>{audio.volume=vol.value/100;savePrefs()};
@@ -12711,7 +12717,7 @@ RENDER.music=body=>{
     if(cur>=0&&!tracks[cur].dur)tracks[cur].dur=audio.duration||0;
     times.innerHTML="<span>"+fmt(audio.currentTime)+"</span><span>"+fmt(audio.duration)+"</span>";renderList();
   });
-  audio.addEventListener("play",()=>{paintCover();renderList()});
+  audio.addEventListener("play",()=>{paintCover();renderList();savePrefs()});
   audio.addEventListener("pause",()=>{paintCover();renderList();savePrefs()});
   audio.addEventListener("ended",()=>{savePrefs();if(mode==="one"){audio.currentTime=0;audio.play().catch(()=>{})}else step(1)});
   audio.addEventListener("error",()=>{if(cur>=0)toast("这首歌格式可能不受浏览器支持")});
@@ -12721,10 +12727,13 @@ RENDER.music=body=>{
     loading=false;
     tracks=metas.map(m=>Object.assign({},m,{url:""})).concat(tracks.filter(t=>t.demo));
     renderList();
-    if(prefs.lastName){
-      const i=tracks.findIndex(t=>t.name===prefs.lastName);
-      if(i>=0)playAt(i,false);
-    }
+    const savedTracks=tracks.filter(t=>!t.demo);
+    if(savedTracks.length){
+      let i=prefs.lastId?tracks.findIndex(t=>t.id===prefs.lastId):-1;
+      if(i<0&&prefs.lastName)i=tracks.findIndex(t=>t.name===prefs.lastName);
+      if(i<0)i=tracks.findIndex(t=>!t.demo);
+      if(i>=0)playAt(i,autoplay); /* 点开工具的手势内自动播放上次/第一首 */
+    } /* 歌单为空不报错，界面已提示导入 */
   }).catch(()=>{loading=false;renderList();
     toast("本机存储读取失败，导入的歌曲可能无法永久保存")});
 };
@@ -16843,7 +16852,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.45】LX 工作室出品，一个应用装下 99 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.46】LX 工作室出品，一个应用装下 99 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16901,8 +16910,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.45";
-const APP_VERSION_CODE=344;
+const APP_VERSION="3.46";
+const APP_VERSION_CODE=346;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
