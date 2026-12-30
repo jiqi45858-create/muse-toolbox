@@ -1109,7 +1109,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.44</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.45</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1179,13 +1179,13 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.44 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.45 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.44）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.45）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1212,7 +1212,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.44 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.45 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1290,7 +1290,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.44",code:344};
+  var CUR={version:"3.45",code:344};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -5649,7 +5649,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.44，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.45，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -12448,6 +12448,79 @@ function x33Streak(days){
 }
 
 /* ---- 音乐播放器 ---- */
+/* 导入歌曲本体存 IndexedDB（meta 元数据 + data 分片 Blob），关掉重开歌单还在 */
+const MU_DB="muse-music",MU_CHUNK=4*1024*1024;
+function muOpenDB(){
+  return new Promise((res,rej)=>{
+    if(!window.indexedDB){rej(new Error("no-idb"));return}
+    const rq=indexedDB.open(MU_DB,1);
+    rq.onupgradeneeded=()=>{const db=rq.result;
+      if(!db.objectStoreNames.contains("meta"))db.createObjectStore("meta",{keyPath:"id"});
+      if(!db.objectStoreNames.contains("data"))db.createObjectStore("data",{keyPath:"id"});};
+    rq.onsuccess=()=>res(rq.result);
+    rq.onerror=()=>rej(rq.error||new Error("idb-open-fail"));
+  });
+}
+function muTx(db,stores,mode,fn){
+  return new Promise((res,rej)=>{
+    const tx=db.transaction(stores,mode);
+    let out;try{out=fn(tx)}catch(e){rej(e);return}
+    tx.oncomplete=()=>res(out);
+    tx.onerror=()=>rej(tx.error||new Error("idb-tx-fail"));
+    tx.onabort=()=>rej(tx.error||new Error("idb-tx-abort"));
+  });
+}
+function muReq(rq){return new Promise((res,rej)=>{rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)})}
+async function muLoadMeta(){
+  const db=await muOpenDB();
+  try{const all=await muReq(db.transaction("meta").objectStore("meta").getAll());
+    return (all||[]).sort((a,b)=>(a.addedAt||0)-(b.addedAt||0));}
+  finally{db.close()}
+}
+async function muSaveTrack(file,dur){
+  const id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const chunks=Math.max(1,Math.ceil(file.size/MU_CHUNK));
+  const meta={id:id,name:file.name.replace(/\.[^.]+$/,""),file:file.name,size:file.size,
+    type:file.type||"audio/mpeg",dur:dur||0,addedAt:Date.now(),chunks:chunks};
+  const db=await muOpenDB();
+  try{
+    await muTx(db,["meta","data"],"readwrite",tx=>{
+      tx.objectStore("meta").put(meta);
+      const ds=tx.objectStore("data");
+      for(let i=0;i<chunks;i++)
+        ds.put({id:id+":"+i,blob:file.slice(i*MU_CHUNK,(i+1)*MU_CHUNK,file.type||"")});
+    });
+  }finally{db.close()}
+  return meta;
+}
+async function muLoadBlob(meta){
+  const db=await muOpenDB();
+  try{
+    const parts=[];
+    for(let i=0;i<(meta.chunks||1);i++){
+      const rec=await muReq(db.transaction("data").objectStore("data").get(meta.id+":"+i));
+      if(!rec||!rec.blob)throw new Error("chunk-missing");
+      parts.push(rec.blob);
+    }
+    return new Blob(parts,{type:meta.type||"audio/mpeg"});
+  }finally{db.close()}
+}
+async function muDeleteTrack(meta){
+  const db=await muOpenDB();
+  try{
+    await muTx(db,["meta","data"],"readwrite",tx=>{
+      tx.objectStore("meta").delete(meta.id);
+      const ds=tx.objectStore("data");
+      for(let i=0;i<(meta.chunks||1);i++)ds.delete(meta.id+":"+i);
+    });
+  }finally{db.close()}
+}
+async function muClearAll(){
+  const db=await muOpenDB();
+  try{await muTx(db,["meta","data"],"readwrite",tx=>{
+    tx.objectStore("meta").clear();tx.objectStore("data").clear();});}
+  finally{db.close()}
+}
 function x33DemoWav(){
   const sr=22050,notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,1046.5,783.99,659.25,587.33,523.25];
   const per=Math.floor(sr*.42),total=per*notes.length;
@@ -12466,8 +12539,9 @@ function x33DemoWav(){
 }
 RENDER.music=body=>{
   const prefs=store.get("musicPrefs",{mode:"seq",volume:.85,rate:1,lastName:"",lastPos:0});
-  let tracks=[],cur=-1,mode=prefs.mode||"seq";
+  let tracks=[],cur=-1,mode=prefs.mode||"seq",loading=true;
   const audio=new Audio();audio.preload="metadata";audio.volume=prefs.volume==null?.85:prefs.volume;
+  audio.playbackRate=prefs.rate||1;
   onCleanup(()=>{try{audio.pause();audio.removeAttribute("src");audio.load()}catch(e){}
     tracks.forEach(t=>{if(t.url)URL.revokeObjectURL(t.url)})});
   const cover=el("div","x33-cover");
@@ -12493,13 +12567,36 @@ RENDER.music=body=>{
   ctlCard.appendChild(prog);ctlCard.appendChild(times);ctlCard.appendChild(ctl);ctlCard.appendChild(optRow);ctlCard.appendChild(volRow);
   const listCard=card(body,'<h3 style="margin:0 0 6px;font-size:16.5px">歌单 <span id="muCount" style="color:var(--sub);font-size:13px"></span></h3>');
   const listBox=el("div");listCard.appendChild(listBox);
-  const importBtn=x33FileBtn("导入本地音频（可多选）","audio/*",true,fs=>{
-    const added=fs.map(f=>({name:f.name.replace(/\.[^.]+$/,""),file:f.name,url:URL.createObjectURL(f),size:f.size,dur:0}));
-    tracks=tracks.concat(added);
-    added.forEach(t=>{const probe=new Audio();probe.preload="metadata";probe.src=t.url;
-      probe.onloadedmetadata=()=>{t.dur=probe.duration||0;probe.removeAttribute("src");renderList()}});
-    toast("已导入 "+added.length+" 首");
-    if(cur<0)playAt(0,false);else renderList();
+  const clearRow=el("div","row");clearRow.style.marginTop="8px";
+  const clearB=el("button","btn small","清空歌单");
+  clearRow.appendChild(clearB);listCard.appendChild(clearRow);
+  const fmt=s=>{if(!isFinite(s)||s<0)s=0;const m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+(x<10?"0":"")+x};
+  const fmtSize=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+  const modeNames={seq:"顺序播放",shuffle:"随机播放",one:"单曲循环"};
+  function probeDur(file){
+    return new Promise(res=>{
+      const u=URL.createObjectURL(file),p=new Audio();p.preload="metadata";
+      const done=d=>{URL.revokeObjectURL(u);p.removeAttribute("src");res(d||0)};
+      p.onloadedmetadata=()=>done(p.duration);p.onerror=()=>done(0);
+      setTimeout(()=>done(0),4000);p.src=u;
+    });
+  }
+  const importBtn=x33FileBtn("导入本地音频（可多选）","audio/*",true,async fs=>{
+    let ok=0,skip=0,fail=0;
+    toast("正在保存 "+fs.length+" 首…");
+    for(const f of fs){
+      if(tracks.some(t=>!t.demo&&t.file===f.name&&t.size===f.size)){skip++;continue}
+      try{
+        const dur=await probeDur(f);
+        const meta=await muSaveTrack(f,dur);
+        tracks.push(Object.assign({},meta,{url:""}));ok++;
+      }catch(e){fail++}
+    }
+    renderList();
+    if(ok)toast("已永久保存 "+ok+" 首，关掉重开还在"+(skip?"，跳过重复 "+skip+" 首":"")+(fail?"，失败 "+fail+" 首（可能存储空间不足）":""));
+    else if(skip&&!fail)toast("这 "+skip+" 首已经保存过了");
+    else toast("保存失败，可能是存储空间不足或浏览器不支持");
+    if(cur<0&&tracks.length)playAt(tracks.findIndex(t=>!t.demo),false);
   });
   importBtn.style.marginBottom="10px";body.appendChild(importBtn);
   const demoB=el("button","btn block","试听内置小调（合成旋律）");
@@ -12509,9 +12606,20 @@ RENDER.music=body=>{
     playAt(tracks.indexOf(t),true);
   };
   body.appendChild(demoB);
-  body.appendChild(el("p","hint","歌曲只在本地播放、不上传。出于浏览器安全限制，刷新页面后需重新导入文件；播放模式、音量、速度和上次曲目位置会记住"+(prefs.lastName?"（上次听到《"+esc(prefs.lastName)+"》）":"")+"。"));
-  const fmt=s=>{if(!isFinite(s)||s<0)s=0;const m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+(x<10?"0":"")+x};
-  const modeNames={seq:"顺序播放",shuffle:"随机播放",one:"单曲循环"};
+  body.appendChild(el("p","hint","导入的歌曲永久保存在本机（不上传），关掉重开歌单还在、点开就能听，不用重新导入。删除单曲点歌曲右侧移除，清空歌单在歌单下方。播放模式、音量、速度和上次曲目位置也会记住"+(prefs.lastName?"（上次听到《"+esc(prefs.lastName)+"》）":"")+"。"));
+  let clearArm=false,clearTimer=0;
+  clearB.onclick=async()=>{
+    const saved=tracks.filter(t=>!t.demo);
+    if(!saved.length){toast("歌单里还没有保存的歌曲");return}
+    if(!clearArm){clearArm=true;clearB.textContent="再点一次确认清空 "+saved.length+" 首";
+      clearTimeout(clearTimer);clearTimer=setTimeout(()=>{clearArm=false;clearB.textContent="清空歌单"},3500);return}
+    clearArm=false;clearB.textContent="清空歌单";
+    try{await muClearAll()}catch(e){toast("清空失败，再试一次");return}
+    tracks.forEach(t=>{if(t.url)URL.revokeObjectURL(t.url)});
+    tracks=tracks.filter(t=>t.demo);
+    audio.pause();cur=-1;audio.removeAttribute("src");audio.load();
+    renderList();paintCover();toast("歌单已清空");
+  };
   function savePrefs(){store.set("musicPrefs",{mode:mode,volume:audio.volume,rate:audio.playbackRate,
     lastName:cur>=0?tracks[cur].name:(prefs.lastName||""),lastPos:Math.floor(audio.currentTime||0)})}
   function paintCover(){
@@ -12527,30 +12635,47 @@ RENDER.music=body=>{
     if("mediaSession" in navigator&&t){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.name,artist:"暮色工具箱 · 本地音乐"})}catch(e){}}
   }
   function renderList(){
-    listCard.querySelector("#muCount").textContent=tracks.length?"· "+tracks.length+" 首":"";
+    const saved=tracks.filter(t=>!t.demo);
+    const total=saved.reduce((a,t)=>a+(t.size||0),0);
+    listCard.querySelector("#muCount").textContent=loading?"· 读取已保存歌曲…":
+      saved.length?"· 已保存 "+saved.length+" 首 · 占用 "+fmtSize(total):"";
+    clearRow.style.display=saved.length?"":"none";
     listBox.innerHTML="";
-    if(!tracks.length){listBox.appendChild(el("div","empty","歌单是空的<br>点下方导入，或先试听内置小调"));paintCover();return}
+    if(loading){listBox.appendChild(el("div","empty","正在读取已保存的歌单…"));paintCover();return}
+    if(!tracks.length){listBox.appendChild(el("div","empty","歌单是空的<br>点下方导入，导入后永久保存，或先试听内置小调"));paintCover();return}
     tracks.forEach((t,i)=>{
       const row=el("button","x33-row"+(i===cur?" on":""),
         '<span class="x33-ic">'+(i===cur&&!audio.paused?"❚❚":"乐")+"</span>"+
-        '<span class="main"><b>'+esc(t.name)+"</b><span>"+esc(t.file||"")+(t.size?" · "+(t.size/1048576).toFixed(1)+" MB":"")+"</span></span>"+
+        '<span class="main"><b>'+esc(t.name)+"</b><span>"+esc(t.file||"")+(t.size?" · "+fmtSize(t.size):"")+(t.demo?"":" · 已保存")+"</span></span>"+
         '<span style="flex:none;color:var(--sub);font-size:13px">'+(t.dur?fmt(t.dur):"")+"</span>");
       row.onclick=()=>{if(i===cur)toggle();else playAt(i,true)};
-      const del=x33DelBtn("移除",()=>{
+      const del=x33DelBtn("移除",async()=>{
+        if(!t.demo){try{await muDeleteTrack(t)}catch(e){toast("删除失败，再试一次");return}}
         if(t.url)URL.revokeObjectURL(t.url);
         tracks.splice(i,1);
         if(i===cur){audio.pause();cur=-1;audio.removeAttribute("src");audio.load()}
         else if(i<cur)cur--;
-        renderList();paintCover();toast("已移除");
+        renderList();paintCover();toast("已删除");
       });
       const wrap=el("div","row");wrap.style.gap="6px";row.style.flex="1";wrap.appendChild(row);wrap.appendChild(del);
       listBox.appendChild(wrap);
     });
     paintCover();
   }
-  function playAt(i,autoplay){
+  async function ensureUrl(t){
+    if(t.url)return t.url;
+    const blob=await muLoadBlob(t);
+    t.url=URL.createObjectURL(blob);
+    return t.url;
+  }
+  async function playAt(i,autoplay){
     if(i<0||i>=tracks.length)return;
-    cur=i;audio.src=tracks[i].url;audio.playbackRate=prefs.rate||1;
+    cur=i;renderList();
+    let url;
+    try{url=await ensureUrl(tracks[i])}
+    catch(e){toast("这首歌读取失败，可能已被清理，重新导入试试");return}
+    if(cur!==i)return;
+    audio.src=url;audio.playbackRate=prefs.rate||1;
     if(tracks[i].name===prefs.lastName&&prefs.lastPos>3){
       audio.addEventListener("loadedmetadata",function once(){
         audio.removeEventListener("loadedmetadata",once);
@@ -12583,7 +12708,7 @@ RENDER.music=body=>{
     times.innerHTML="<span>"+fmt(audio.currentTime)+"</span><span>"+fmt(audio.duration)+"</span>";
   });
   audio.addEventListener("loadedmetadata",()=>{
-    if(cur>=0)tracks[cur].dur=audio.duration||tracks[cur].dur;
+    if(cur>=0&&!tracks[cur].dur)tracks[cur].dur=audio.duration||0;
     times.innerHTML="<span>"+fmt(audio.currentTime)+"</span><span>"+fmt(audio.duration)+"</span>";renderList();
   });
   audio.addEventListener("play",()=>{paintCover();renderList()});
@@ -12592,6 +12717,16 @@ RENDER.music=body=>{
   audio.addEventListener("error",()=>{if(cur>=0)toast("这首歌格式可能不受浏览器支持")});
   every(5000,()=>{if(cur>=0&&!audio.paused)savePrefs()});
   renderList();
+  muLoadMeta().then(metas=>{
+    loading=false;
+    tracks=metas.map(m=>Object.assign({},m,{url:""})).concat(tracks.filter(t=>t.demo));
+    renderList();
+    if(prefs.lastName){
+      const i=tracks.findIndex(t=>t.name===prefs.lastName);
+      if(i>=0)playAt(i,false);
+    }
+  }).catch(()=>{loading=false;renderList();
+    toast("本机存储读取失败，导入的歌曲可能无法永久保存")});
 };
 
 /* ---- 漫画阅读器 ---- */
@@ -16708,7 +16843,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.44】LX 工作室出品，一个应用装下 99 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.45】LX 工作室出品，一个应用装下 99 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16766,7 +16901,7 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.44";
+const APP_VERSION="3.45";
 const APP_VERSION_CODE=344;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];

@@ -1,19 +1,12 @@
 {
-  "version": "3.44",
-  "versionCode": 344,
+  "version": "3.45",
+  "versionCode": 345,
   "changelog": {
     "added": [
-      "素材处理：导入自己的图片/视频，模糊遮盖或裁掉边、加自己的水印，视频可导出和提取封面，全程本地处理",
-      "素材通道：豪车、漂亮饭、豪宅酒店、旅行、奢侈品、健身、宠物、夜景、咖啡、生日派对，照片视频随便挑，无水印可保存分享",
-      "首页跨年倒计时横幅：精确到时分秒，跨年后自动消失"
+      "音乐播放器导入永久保存：歌曲存本机，关掉重开歌单还在、点开就能听，不用重新导入；可删单曲、清空歌单，看得到已保存数量和占用大小"
     ],
-    "removed": [
-      "首页头部介绍文字"
-    ],
-    "fixed": [
-      "官网苹果版按钮改指新网页版地址，点了能打开",
-      "App 内导入本地音频/图片/视频没反应：接通系统文件选择器，支持多选"
-    ]
+    "removed": [],
+    "fixed": []
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [
