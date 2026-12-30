@@ -16,6 +16,8 @@
 <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
 <link rel="dns-prefetch" href="https://img5.adesk.com">
 <link rel="dns-prefetch" href="https://wsrv.nl">
+<link rel="dns-prefetch" href="https://i0.wp.com">
+<link rel="dns-prefetch" href="https://imagecdn.app">
 <link rel="dns-prefetch" href="https://txmov2.a.kwimgs.com">
 <link rel="dns-prefetch" href="https://alimov2.a.kwimgs.com">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -1095,7 +1097,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.40</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.41</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1154,13 +1156,13 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.40 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.41 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.40）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.41）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1187,7 +1189,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.40 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.41 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1265,7 +1267,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.40",code:340};
+  var CUR={version:"3.41",code:341};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -5231,7 +5233,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.40，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.41，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -7171,24 +7173,44 @@ function wpPicsumThumb(url,w,h){
   const m=String(url).match(/picsum\.photos\/(id\/[^/]+|seed\/[^/]+)\//);
   return m?"https://picsum.photos/"+m[1]+"/"+w+"/"+h:url;
 }
+function wpWallhavenUrls(item,w,h){
+  const thumb=wpWallhavenThumb(item,false);
+  const full=String(item.url||"");
+  const big=w>220;
+  const src=big?full:thumb;
+  const bare=src.replace(/^https?:\/\//,"");
+  const photon=n=>big
+    ?"https://i"+n+".wp.com/"+bare+"?w="+w+"&ssl=1"
+    :"https://i"+n+".wp.com/"+bare+"?resize="+w+","+h+"&ssl=1";
+  return [photon(0),photon(1),photon(2),
+    "https://imagecdn.app/v2/image/"+encodeURIComponent(src)+"?width="+w,
+    "https://s.aolcdn.com/dims-shared/dims3/GLOB/crop/"+w+"x"+h+"+0+0/resize/"+
+      w+"x"+h+"!/format/jpg/quality/85/"+src];
+}
 function wpImgUrls(item,w,h){
   const q=w<=220?55:82;
   const group=wpGroupOf(item);
-  if(group==="wallhaven")return []; /* 不给 fetch 读，走直连显示 */
+  if(group==="wallhaven")return wpWallhavenUrls(item,w,h);
   if(group==="wall360")return [wpQhimgThumb(item.url,w,h)];
   const weservUrls=src=>[
     "https://wsrv.nl/?url="+src+"&w="+w+"&h="+h+"&fit=cover&output=jpg&q="+q,
     "https://images.weserv.nl/?url="+src+"&w="+w+"&h="+h+"&fit=cover&output=jpg&q="+q];
+  const extraUrls=(src,bare)=>[
+    "https://i0.wp.com/"+bare+"?resize="+w+","+h+"&ssl="+(src.indexOf("https://")===0?1:0),
+    "https://imagecdn.app/v2/image/"+encodeURIComponent(src)+"?width="+w,
+    "https://s.aolcdn.com/dims-shared/dims3/GLOB/crop/"+w+"x"+h+"+0+0/resize/"+
+      w+"x"+h+"!/format/jpg/quality/85/"+src];
   if(item&&item.url){
     const bare=item.url.replace(/^https?:\/\//,"");
     const wes=encodeURIComponent((item.url.indexOf("https://")===0?"ssl:":"")+bare);
     if(group==="bing")return [wpBingThumb(item.url,w,h)].concat(weservUrls(wes));
     if(group==="unsplash")return [wpPicsumThumb(item.url,w,h)].concat(weservUrls(wes));
-    if(group==="zhefeng")return weservUrls(wes).concat([item.url]);
-    return weservUrls(wes);
+    if(group==="zhefeng")return [item.url].concat(weservUrls(wes),extraUrls(item.url,bare));
+    return weservUrls(wes).concat(extraUrls(item.url,bare));
   }
   const id=item&&item.id?item.id:item;
-  return weservUrls(encodeURIComponent("http://img5.adesk.com/"+id));
+  const orig="http://img5.adesk.com/"+id;
+  return weservUrls(encodeURIComponent(orig)).concat(extraUrls(orig,"img5.adesk.com/"+id));
 }
 let wpImgHook=null;
 function wpCacheKey(item,tier){
@@ -7199,6 +7221,7 @@ function wpImgFallbackUrls(item,w,h){
   if(group==="wallhaven"){
     const thumb=wpWallhavenThumb(item,w>220);
     return [thumb,
+      "https://sp-ao.shortpixel.ai/client/to_auto,q_lossless,ret_img,w_"+w+"/"+thumb,
       "https://external-content.duckduckgo.com/iu/?u="+encodeURIComponent(thumb)+"&f=1&nofb=1"];
   }
   if(group==="craft")
@@ -7246,7 +7269,7 @@ function wpImg(item,w,h,alt,onDone,tier){
   const img=el("img","av-im");img.decoding="async";img.referrerPolicy="no-referrer";img.alt="";
   tier=tier||"s";
   const chan=wpChanSpec(item);
-  const noFetch=wpGroupOf(item)==="wallhaven";
+  const noFetch=false;
   imgDisplay(img,{
     key:wpCacheKey(item,tier),
     fallbackKeys:["l","xl","s"].filter(x=>x!==tier).map(x=>wpCacheKey(item,x)),
@@ -7254,7 +7277,7 @@ function wpImg(item,w,h,alt,onDone,tier){
     imgFallbackUrls:wpImgFallbackUrls(item,w,h),
     getChan:chan.getChan,setChan:chan.setChan,
     priority:"normal",gate:true,
-    noFetch:noFetch,probeDelay:noFetch?0:350,stagger:250,
+    noFetch:noFetch,probeDelay:350,stagger:150,
     onDone:ok=>{if(wpImgHook)wpImgHook(ok);if(onDone)onDone(ok)},
     onFail:retry=>{
       img.classList.add("failed","on");img.onload=null;img.onerror=null;img.src=imgRetryTile();
@@ -7579,19 +7602,18 @@ RENDER.wallpaper=body=>{
     if(pvCtl)pvCtl.cancel();
     const seq=++pvSeq;
     const chan=wpChanSpec(it);
-    const pvNoFetch=wpGroupOf(it)==="wallhaven";
+    const pvNoFetch=false;
     /* 先垫已缓存的列表缩略图秒显，高清图好了再换，不再整屏等加载 */
     pvCtl=imgDisplay(pvImg,{
       key:wpCacheKey(it,"l"),
       fallbackKeys:[wpCacheKey(it,"xl")],
       underlayKeys:[wpCacheKey(it,"s")],
-      underlayUrl:pvNoFetch?wpWallhavenThumb(it,false):null,
+      underlayUrl:wpGroupOf(it)==="wallhaven"?wpWallhavenThumb(it,false):null,
       urls:wpImgUrls(it,720,1280),
-      imgFallbackUrls:pvNoFetch?[it.url,wpWallhavenThumb(it,true)]
-        :wpImgFallbackUrls(it,720,1280),
+      imgFallbackUrls:wpImgFallbackUrls(it,720,1280),
       getChan:chan.getChan,setChan:chan.setChan,
-      priority:"hi",gate:false,noFetch:pvNoFetch,
-      probeDelay:pvNoFetch?0:350,stagger:250,
+      priority:"hi",gate:false,noFetch:false,
+      probeDelay:350,stagger:150,
       onUnderlay:()=>{if(seq===pvSeq)pvLoad.classList.add("on")},
       onDone:()=>{if(seq===pvSeq){pvLoad.classList.remove("on");pvImg.onclick=null}},
       onFail:retry=>{
@@ -7603,7 +7625,7 @@ RENDER.wallpaper=body=>{
     });
     /* 下一张高清图低优先级预加载进缓存，翻页直接看（不和当前图抢通道） */
     const nxt=pvList[pvIdx+1];
-    if(nxt&&wpGroupOf(nxt)!=="wallhaven"){
+    if(nxt){
       const nchan=wpChanSpec(nxt);
       imgPreload([{
         key:wpCacheKey(nxt,"l"),fallbackKeys:[wpCacheKey(nxt,"xl"),wpCacheKey(nxt,"s")],
@@ -8636,9 +8658,9 @@ function avFetchJson(url){
    优先，成功后存进本机图片记忆缓存，下次零网络秒显；DuckDuckGo 代理不给
    fetch 读，只作 <img> 直连探活兜底。通道全挂且本机没存过才显示点按重试。 */
 let avImgChannel=0,avAdeskImgOk=0,avAdeskImgFail=0,avImgFailHook=null;
-try{const v=store.get("avImgChannel3",0);if(typeof v==="number"&&v>=0&&v<4)avImgChannel=v}catch(e){}
+try{const v=store.get("avImgChannel3",0);if(typeof v==="number"&&v>=0&&v<8)avImgChannel=v}catch(e){}
 let avProxyChannel=0;
-try{const v=store.get("avProxyChannel",0);if(typeof v==="number"&&v>=0&&v<4)avProxyChannel=v}catch(e){}
+try{const v=store.get("avProxyChannel",0);if(typeof v==="number"&&v>=0&&v<8)avProxyChannel=v}catch(e){}
 function avChanSpec(){
   return {
     getChan:()=>avImgChannel,
@@ -8673,7 +8695,9 @@ function avRemoteUrls(d,size){
   const out=(d.k==="robo"||d.k==="boring")?"png":"jpg";
   const proxied=[
     "https://wsrv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?82:70),
-    "https://images.weserv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?82:70)];
+    "https://images.weserv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?82:70),
+    "https://i0.wp.com/"+bare+"?resize="+px+","+px+"&ssl="+(direct.indexOf("https://")===0?1:0),
+    "https://imagecdn.app/v2/image/"+encodeURIComponent(direct)+"?width="+px];
   if(d.k==="dice"||d.k==="ui")return [direct].concat(proxied);
   return proxied;
 }
@@ -8682,7 +8706,11 @@ function avAdeskImgUrls(id,size){
   const q=s>400?82:62;
   const crop="?imageMogr2/thumbnail/!750x750r/gravity/Center/crop/750x750";
   const weserv=(host,px)=>"https://"+host+"/?url="+encodeURIComponent("http://img6.dl.ltimg.net/"+id)+"&w="+px+"&h="+px+"&fit=cover&output=jpg&q="+q;
-  return [weserv("wsrv.nl",s),weserv("images.weserv.nl",s)];
+  const orig="http://img6.dl.ltimg.net/"+id;
+  return [weserv("wsrv.nl",s),weserv("images.weserv.nl",s),
+    "https://i0.wp.com/img6.dl.ltimg.net/"+id+"?resize="+s+","+s+"&ssl=0",
+    "https://imagecdn.app/v2/image/"+encodeURIComponent(orig)+"?width="+s,
+    "https://s.aolcdn.com/dims-shared/dims3/GLOB/crop/"+s+"x"+s+"+0+0/resize/"+s+"x"+s+"!/format/jpg/quality/85/"+orig];
 }
 function avHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function avUrl(d,size){
@@ -16171,7 +16199,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.40】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.41】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16229,8 +16257,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.40";
-const APP_VERSION_CODE=340;
+const APP_VERSION="3.41";
+const APP_VERSION_CODE=341;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
