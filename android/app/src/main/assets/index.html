@@ -1109,7 +1109,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.48</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.49</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1179,13 +1179,13 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.48</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.49</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.48）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.49）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1212,7 +1212,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.48</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.49</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1290,7 +1290,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.48",code:348}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.49",code:349}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2629,6 +2629,7 @@ const TOOLS=[
  {id:"battery",name:"电池信息",cat:"device",glyph:"电",desc:"实时电量、预计充满与健康度估算"},
  {id:"meihua",name:"梅花易数",cat:"fun",glyph:"梅",desc:"时间数字起卦，体用解读"},
  {id:"music",name:"音乐播放器",cat:"media",glyph:"乐",desc:"导入本地歌曲，歌单播放"},
+ {id:"vocal",name:"音乐去伴奏",cat:"media",glyph:"唱",desc:"导入歌曲提取人声变清唱，本地处理不上传"},
  {id:"comic",name:"漫画阅读器",cat:"media",glyph:"漫",desc:"本地图片集，条漫翻页书签"},
  {id:"news",name:"新闻聚合",cat:"query",glyph:"闻",desc:"分类新闻，公开源阅读缓存"},
  {id:"bazi",name:"八字排盘",cat:"fun",glyph:"命",desc:"四柱五行，娱乐版"},
@@ -2674,6 +2675,7 @@ const TOOL_ICONS={
   flashlight:'<path d="M9 3h6l1 5H8z"/><path d="M10 8v13h4V8M12 3V1.8"/>',
   channel:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
   material:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 4"/><circle cx="8.5" cy="9" r="1.6"/>',
+  vocal:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
   movies:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>',
   level:'<rect x="3" y="9" width="18" height="6" rx="3"/><circle cx="12" cy="12" r="2.2"/>',
   nativecap:'<path d="M8 3v18M16 3v18M8 8h8M8 16h8"/><circle cx="12" cy="12" r="2.2"/>',
@@ -2782,7 +2784,7 @@ function initHome(){
   $("#toolCount").textContent=TOOLS.length;
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
-  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.48";
+  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.49";
   document.querySelectorAll("[data-app-ver]").forEach(el=>el.textContent="v"+_ver);
   const _au=$("#aboutUpdate"); if(_au)_au.textContent="检查更新（当前 v"+_ver+"）";
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
@@ -5652,7 +5654,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.48，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.49，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -12845,6 +12847,301 @@ RENDER.music=body=>{
   setTimeout(()=>window.__muStartGlobal(),350);
 })();
 
+
+/* ---- 音乐去伴奏（本地人声提取，清唱） ----
+   全程本机处理不上传：Web Audio 解码 → STFT 中置声道掩膜提取居中人声
+   → 人声频段聚焦 → 动态压缩 → 试听对比 / 导出 WAV。
+   效果因歌曲混音而异：人声越居中、伴奏越立体，分离越干净；单声道只能靠频段滤波。 */
+RENDER.vocal=body=>{
+  const head=card(body,
+    '<label class="fl">导入歌曲（本地处理，不上传服务器）</label>'+
+    '<input type="file" id="vcFile" accept="audio/*">'+
+    '<div class="row" style="margin-top:10px;align-items:center">'+
+      '<select class="input" id="vcSaved" style="flex:1;min-width:0"><option value="">从音乐播放器已保存歌单选一首…</option></select>'+
+      '<button class="btn small fix" id="vcUseSaved">使用这首</button></div>'+
+    '<p class="hint" id="vcHint" style="margin:10px 0 0">导入后选强度 → 试听清唱（可切回原曲对比）→ 导出清唱 WAV。效果因歌曲混音而异，不保证完全干净。</p>');
+  const ctl=card(body);ctl.style.display="none";
+  ctl.innerHTML=
+    '<b id="vcName" style="font-size:16px"></b>'+
+    '<p class="hint" id="vcMeta" style="margin:4px 0 12px"></p>'+
+    '<label class="fl">去伴奏强度</label>'+
+    '<div class="seg" id="vcStrength"><button data-s="light">轻</button><button data-s="medium" class="on">中</button><button data-s="strong">强</button></div>'+
+    '<label class="fl" style="margin-top:12px">试听对比</label>'+
+    '<div class="seg" id="vcMode"><button data-m="orig">原曲</button><button data-m="vocal" class="on">清唱</button></div>'+
+    '<div class="row" style="margin-top:14px;align-items:center">'+
+      '<button class="btn primary fix" id="vcPlay">▶ 播放</button>'+
+      '<input type="range" id="vcSeek" min="0" max="1000" value="0" style="flex:1" aria-label="播放进度">'+
+      '<span id="vcTime" style="flex:none;font-size:13px;font-weight:700">0:00 / 0:00</span></div>'+
+    '<div id="vcProgWrap" style="display:none;margin-top:12px">'+
+      '<div style="height:10px;border-radius:999px;background:var(--surface-low);overflow:hidden">'+
+      '<div id="vcProg" style="height:100%;width:0;background:var(--primary);border-radius:999px;transition:width .15s"></div></div>'+
+      '<p class="hint" id="vcProgTx" style="margin:6px 0 0"></p></div>';
+  const act=card(body);act.style.display="none";
+  const exportBtn=el("button","btn primary block","导出清唱 WAV");
+  act.appendChild(exportBtn);
+  act.appendChild(el("p","hint","导出的是当前强度处理后的清唱文件，保存在手机里。强度越强伴奏压得越狠，但人声也可能变薄、带水声，可换强度对比后再导出。"));
+
+  const $h=s=>head.querySelector(s),$c=s=>ctl.querySelector(s);
+  const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+  const PARAMS={
+    light:{a:.7,p:1,lo:70,hi:12000,label:"轻"},
+    medium:{a:1.2,p:1.6,lo:90,hi:10000,label:"中"},
+    strong:{a:2,p:2.4,lo:120,hi:8000,label:"强"}};
+  let actx=null,origBuf=null,vocalBuf=null,baseName="歌曲",strength="medium",mode="vocal";
+  let srcNode=null,playing=false,startedAt=0,offset=0,tickTimer=0,processing=false,gen=0,savedMetas=[];
+
+  function ensureCtx(){
+    if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume().catch(()=>{});
+    return actx;
+  }
+  function stopSrc(){
+    if(srcNode){try{srcNode.onended=null;srcNode.stop()}catch(e){}try{srcNode.disconnect()}catch(e){}srcNode=null}
+    playing=false;clearInterval(tickTimer);
+    $c("#vcPlay").textContent="▶ 播放";
+  }
+  function curPos(){
+    if(!origBuf)return 0;
+    const p=playing?offset+(actx.currentTime-startedAt):offset;
+    return Math.min(Math.max(0,p),origBuf.duration);
+  }
+  function paintTime(){
+    if(!origBuf)return;
+    const p=curPos();
+    $c("#vcSeek").value=origBuf.duration?Math.round(p/origBuf.duration*1000):0;
+    $c("#vcTime").textContent=fmtT(p)+" / "+fmtT(origBuf.duration);
+  }
+  function playFrom(pos){
+    const buf=mode==="vocal"?vocalBuf:origBuf;
+    if(!buf){toast("清唱还在处理，稍等一下");return}
+    ensureCtx();
+    if(window.__muStopGlobal)window.__muStopGlobal(); /* 别和打开自动播放叠声 */
+    stopSrc();
+    offset=Math.min(Math.max(0,pos||0),Math.max(0,buf.duration-.05));
+    srcNode=actx.createBufferSource();srcNode.buffer=buf;
+    srcNode.connect(actx.destination);
+    srcNode.onended=()=>{if(playing&&curPos()>=buf.duration-.15){offset=0;stopSrc();paintTime()}};
+    srcNode.start(0,offset);
+    startedAt=actx.currentTime;playing=true;
+    $c("#vcPlay").textContent="⏸ 暂停";
+    clearInterval(tickTimer);tickTimer=setInterval(paintTime,250);paintTime();
+  }
+
+  /* 迭代 FFT（基 2），re/im 原地变换 */
+  function fft(re,im,inverse){
+    const n=re.length;
+    for(let i=1,j=0;i<n;i++){
+      let bit=n>>1;
+      for(;j&bit;bit>>=1)j^=bit;
+      j^=bit;
+      if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}
+    }
+    for(let len=2;len<=n;len<<=1){
+      const ang=(inverse?2:-2)*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang);
+      for(let i=0;i<n;i+=len){
+        let cwr=1,cwi=0;
+        for(let k=0;k<len/2;k++){
+          const a=i+k,b=i+k+len/2;
+          const vr=re[b]*cwr-im[b]*cwi,vi=re[b]*cwi+im[b]*cwr;
+          re[b]=re[a]-vr;im[b]=im[a]-vi;re[a]+=vr;im[a]+=vi;
+          const nwr=cwr*wr-cwi*wi;cwi=cwr*wi+cwi*wr;cwr=nwr;
+        }
+      }
+    }
+    if(inverse)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}
+  }
+  const nextFrame=()=>new Promise(r=>setTimeout(r,0));
+
+  /* STFT 中置掩膜：mid=(L+R)/2 里人声居中，side=(L-R)/2 多是立体声伴奏；
+     掩膜按 mid/side 能量比压低伴奏主导的频点，再叠人声频段权重。 */
+  async function extractVocal(buf,prm,onProg,myGen){
+    const sr=buf.sampleRate,len=buf.length,stereo=buf.numberOfChannels>=2;
+    const L=buf.getChannelData(0),R=stereo?buf.getChannelData(1):L;
+    const N=4096,HOP=1024,frames=Math.max(1,Math.ceil(len/HOP));
+    const out=new Float32Array(len),wsum=new Float32Array(len);
+    const win=new Float32Array(N);
+    for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+    const lre=new Float32Array(N),lim=new Float32Array(N),
+          rre=new Float32Array(N),rim=new Float32Array(N);
+    for(let f=0;f<frames;f++){
+      if(myGen!==gen)return null;
+      const start=f*HOP-N/2;
+      for(let i=0;i<N;i++){
+        const idx=start+i,ok=idx>=0&&idx<len;
+        lre[i]=ok?L[idx]*win[i]:0;lim[i]=0;
+        rre[i]=ok?R[idx]*win[i]:0;rim[i]=0;
+      }
+      fft(lre,lim,false);if(stereo)fft(rre,rim,false);
+      for(let k=0;k<N;k++){
+        const freq=(k<=N/2?k:N-k)*sr/N;
+        /* 人声频段权重：低频轰鸣与高频镲片渐进压低 */
+        let w=1;
+        if(freq<prm.lo)w=Math.pow(freq/prm.lo,2);
+        else if(freq>prm.hi)w=Math.max(.06,Math.pow(prm.hi/freq,1.5));
+        let mr,mi;
+        if(stereo){
+          mr=(lre[k]+rre[k])/2;mi=(lim[k]+rim[k])/2;
+          const srr=(lre[k]-rre[k])/2,sii=(lim[k]-rim[k])/2;
+          const midMag=Math.hypot(mr,mi),sideMag=Math.hypot(srr,sii);
+          const mask=Math.pow(midMag/(midMag+prm.a*sideMag+1e-9),prm.p);
+          mr*=mask*w;mi*=mask*w;
+        }else{mr=lre[k]*w;mi=lim[k]*w}
+        lre[k]=mr;lim[k]=mi;
+      }
+      fft(lre,lim,true);
+      for(let i=0;i<N;i++){
+        const idx=start+i;
+        if(idx>=0&&idx<len){out[idx]+=lre[i]*win[i];wsum[idx]+=win[i]*win[i]}
+      }
+      if(f%160===159){onProg(Math.round((f+1)/frames*100));await nextFrame()}
+    }
+    for(let i=0;i<len;i++)if(wsum[i]>1e-6)out[i]/=wsum[i];
+    onProg(100);
+    return out;
+  }
+
+  /* 频段聚焦 + 动态压缩（OfflineAudioContext 渲染，试听与导出同一份） */
+  async function polish(samples,sr,prm){
+    const off=new OfflineAudioContext(1,samples.length,sr);
+    const b=off.createBuffer(1,samples.length,sr);
+    b.copyToChannel(samples,0);
+    const src=off.createBufferSource();src.buffer=b;
+    const hp=off.createBiquadFilter();hp.type="highpass";hp.frequency.value=prm.lo;hp.Q.value=.7;
+    const presence=off.createBiquadFilter();presence.type="peaking";
+    presence.frequency.value=3200;presence.Q.value=.8;presence.gain.value=2.5;
+    const lp=off.createBiquadFilter();lp.type="lowpass";lp.frequency.value=prm.hi;lp.Q.value=.7;
+    const comp=off.createDynamicsCompressor();
+    comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=4;
+    comp.attack.value=.004;comp.release.value=.18;
+    src.connect(hp);hp.connect(presence);presence.connect(lp);lp.connect(comp);comp.connect(off.destination);
+    src.start();
+    const rendered=await off.startRendering();
+    const d=rendered.getChannelData(0);
+    let peak=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>peak)peak=a}
+    if(peak>.01){const g=.89/peak;for(let i=0;i<d.length;i++)d[i]*=g}
+    return rendered;
+  }
+
+  async function process(){
+    if(!origBuf||processing)return;
+    processing=true;const myGen=++gen;
+    const wasPlaying=playing,pos=curPos();stopSrc();offset=pos;
+    const wrap=$c("#vcProgWrap"),bar=$c("#vcProg"),tx=$c("#vcProgTx");
+    wrap.style.display="";bar.style.width="0%";
+    tx.textContent="正在提取人声（"+PARAMS[strength].label+"强度）… 0%";
+    exportBtn.disabled=true;
+    try{
+      const samples=await extractVocal(origBuf,PARAMS[strength],p=>{
+        bar.style.width=p+"%";tx.textContent="正在提取人声（"+PARAMS[strength].label+"强度）… "+p+"%";
+      },myGen);
+      if(!samples||myGen!==gen)return;
+      vocalBuf=await polish(samples,origBuf.sampleRate,PARAMS[strength]);
+      tx.textContent="清唱处理完成，点播放试听，可切「原曲」对比。";
+      toast("清唱处理完成");
+      if(wasPlaying)playFrom(pos);
+    }catch(e){
+      tx.textContent="处理失败，这首歌可能太长或格式特殊，换一首试试。";
+      toast("去伴奏处理失败，换一首试试");
+    }finally{
+      processing=false;exportBtn.disabled=false;
+      setTimeout(()=>{if(!processing)wrap.style.display="none"},2600);
+      paintTime();
+    }
+  }
+
+  async function loadSong(blob,name){
+    stopSrc();offset=0;vocalBuf=null;gen++;
+    baseName=(name||"歌曲").replace(/\.[^.]+$/,"")||"歌曲";
+    $h("#vcHint").textContent="正在解码《"+baseName+"》…";
+    try{
+      ensureCtx();
+      const ab=await blob.arrayBuffer();
+      origBuf=await actx.decodeAudioData(ab);
+    }catch(e){
+      origBuf=null;
+      $h("#vcHint").textContent="这首歌解码失败，换 MP3 / WAV / M4A 格式试试。";
+      toast("歌曲解码失败，换个格式试试");return;
+    }
+    ctl.style.display="";act.style.display="";
+    $c("#vcName").textContent=baseName;
+    const mono=origBuf.numberOfChannels<2;
+    $c("#vcMeta").textContent=fmtT(origBuf.duration)+" · "+(mono?"单声道（效果有限，只能靠频段滤波压伴奏）":"立体声（中置人声提取）")+
+      " · 本地处理不上传，效果因混音而异";
+    $h("#vcHint").textContent="已导入《"+baseName+"》，选强度后试听清唱，满意了导出 WAV。";
+    paintTime();
+    process();
+  }
+
+  $h("#vcFile").addEventListener("change",e=>{
+    const f=e.target.files&&e.target.files[0];if(f)loadSong(f,f.name);
+    e.target.value="";
+  });
+  muLoadMeta().then(metas=>{
+    savedMetas=metas||[];
+    const sel=$h("#vcSaved");
+    savedMetas.forEach((m,i)=>{
+      const o=el("option","",esc(m.name||m.file||"未命名"));o.value=String(i);sel.appendChild(o);
+    });
+    if(!savedMetas.length)sel.options[0].textContent="音乐播放器歌单是空的，先导入一首";
+  }).catch(()=>{});
+  $h("#vcUseSaved").onclick=async()=>{
+    const i=$h("#vcSaved").value;
+    if(i===""||!savedMetas[+i]){toast("先从歌单里选一首，或直接导入歌曲");return}
+    try{
+      const blob=await muLoadBlob(savedMetas[+i]);
+      loadSong(blob,savedMetas[+i].file||savedMetas[+i].name);
+    }catch(e){toast("这首歌读取失败，重新导入试试")}
+  };
+
+  ctl.querySelectorAll("#vcStrength button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.s===strength)return;
+    strength=b.dataset.s;
+    ctl.querySelectorAll("#vcStrength button").forEach(x=>x.classList.toggle("on",x===b));
+    vocalBuf=null;process();
+  });
+  ctl.querySelectorAll("#vcMode button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.m===mode)return;
+    mode=b.dataset.m;
+    ctl.querySelectorAll("#vcMode button").forEach(x=>x.classList.toggle("on",x===b));
+    if(playing)playFrom(curPos()); /* 同位置无缝对比 */
+    else if(mode==="vocal"&&!vocalBuf&&!processing)process();
+  });
+  $c("#vcPlay").onclick=()=>{
+    if(!origBuf)return;
+    if(playing){offset=curPos();stopSrc();paintTime()}
+    else playFrom(offset>=origBuf.duration-.1?0:offset);
+  };
+  $c("#vcSeek").addEventListener("input",()=>{
+    if(!origBuf)return;
+    const pos=$c("#vcSeek").value/1000*origBuf.duration;
+    if(playing)playFrom(pos);else{offset=pos;paintTime()}
+  });
+
+  function wavBlob(buf){
+    const d=buf.getChannelData(0),sr=buf.sampleRate;
+    const ab=new ArrayBuffer(44+d.length*2),v=new DataView(ab);
+    const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+    ws(0,"RIFF");v.setUint32(4,36+d.length*2,true);ws(8,"WAVEfmt ");
+    v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);
+    v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,d.length*2,true);
+    for(let i=0;i<d.length;i++){
+      const s=Math.max(-1,Math.min(1,d[i]));
+      v.setInt16(44+i*2,Math.round(s<0?s*32768:s*32767),true);
+    }
+    return new Blob([ab],{type:"audio/wav"});
+  }
+  exportBtn.onclick=async()=>{
+    if(!origBuf)return;
+    if(!vocalBuf){if(!processing)await process();if(!vocalBuf){toast("清唱还没处理好，稍等一下");return}}
+    NB.saveBlob(wavBlob(vocalBuf),baseName+"-清唱.wav");
+    toast("正在保存清唱 WAV");
+  };
+
+  onCleanup(()=>{gen++;stopSrc();if(actx){try{actx.close()}catch(e){}actx=null}});
+};
+
+
 /* ---- 漫画阅读器 ---- */
 RENDER.comic=body=>{
   let pages=[],cur=0,viewMode="page",bookKey="",bookName="";
@@ -16959,7 +17256,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.48】LX 工作室出品，一个应用装下 99 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.49】LX 工作室出品，一个应用装下 100 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17017,8 +17314,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.48";
-const APP_VERSION_CODE=348;
+const APP_VERSION="3.49";
+const APP_VERSION_CODE=349;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);

@@ -1,12 +1,12 @@
 {
-  "version": "3.48",
-  "versionCode": 348,
+  "version": "3.49",
+  "versionCode": 349,
   "changelog": {
-    "added": [],
+    "added": [
+      "新增音乐去伴奏：导入歌曲或从已保存歌单选歌，本地提取人声变清唱，强度可调、原曲清唱对比试听、导出清唱 WAV"
+    ],
     "removed": [],
-    "fixed": [
-      "修复版本号显示停在旧版、装了新版还反复弹窗提示更新同一版本的问题"
-    ]
+    "fixed": []
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [
