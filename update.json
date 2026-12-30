@@ -1,13 +1,12 @@
 {
-  "version": "3.39",
-  "versionCode": 339,
+  "version": "3.40",
+  "versionCode": 340,
   "changelog": {
     "added": [],
-    "removed": [],
-    "fixed": [
-      "修复在线人数一直显示0：心跳连接确认没认出来导致心跳没发出去，现已修复",
-      "下载量已修正为真实设备数，一台设备只记一次"
-    ]
+    "removed": [
+      "使用说明里删掉版本更新信息，只保留用法说明"
+    ],
+    "fixed": []
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [
