@@ -1,12 +1,13 @@
 {
-  "version": "3.41",
-  "versionCode": 341,
+  "version": "3.42",
+  "versionCode": 342,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
       "图集与 Arst 壁纸图片通道修复：多通道竞速出图，不再整屏点按重试",
-      "壁纸与头像图片通道增加备用线路，首屏出图更快"
+      "壁纸与头像图片通道增加备用线路，首屏出图更快",
+      "Arst/图集 png 原图缩略图扩展名修复，不再个别图片打不开"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
