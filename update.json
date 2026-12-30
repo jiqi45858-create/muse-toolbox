@@ -1,12 +1,13 @@
 {
-  "version": "3.34",
-  "versionCode": 334,
+  "version": "3.35",
+  "versionCode": 335,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "下载量只统计每个设备第一次下载，重复下载与更新不计",
-      "在线人数实时统计五通道并发"
+      "全功能毫秒级响应：排行榜/芯片/电台列表分页渲染，详情点开才建",
+      "头像壁纸影视大图库改为打开时才解析，启动更快",
+      "暗房滤镜缩略图分帧生成，分贝仪首屏不卡，图片懒加载"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
