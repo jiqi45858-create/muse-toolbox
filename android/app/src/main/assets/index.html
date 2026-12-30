@@ -1095,7 +1095,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.38</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.39</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1154,19 +1154,19 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.38 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.39 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.38）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.39）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
       <h3 style="margin:0 0 4px;font-size:16.5px;font-weight:850">使用说明</h3>
       <ul class="about-guide">
-        <li>v3.38 下载量只按设备记一次：删了重装、重复下载、更新版本都不重复计数，网页版打开不再重复计数</li>
+        <li>v3.39 修复在线人数不显示；下载量只按设备记一次：删了重装、重复下载、更新版本都不重复计数，网页版打开不再重复计数</li>
         <li>v3.36 更新弹窗毫秒级：打开立刻查更新，有新版马上弹窗；全功能毫秒级提速，点开先出画面</li>
         <li>底部点「功能 / 工具」切换页面</li>
         <li>工具页左侧点分类找工具</li>
@@ -1188,7 +1188,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.38 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.39 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1266,7 +1266,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.38",code:338};
+  var CUR={version:"3.39",code:339};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -5232,7 +5232,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.38，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.39，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -16172,7 +16172,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.38】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.39】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16230,8 +16230,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.38";
-const APP_VERSION_CODE=338;
+const APP_VERSION="3.39";
+const APP_VERSION_CODE=339;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
@@ -16687,6 +16687,9 @@ const UPDATE_MIRRORS=[
       if(c.ws&&(c.ws.readyState===0||c.ws.readyState===1))return;
       var ws;
       try{ws=new WebSocket(c.url,"mqtt")}catch(e){retry(c);return}
+      /* 必须设 arraybuffer：默认 blob 时 new Uint8Array(ev.data) 为空，
+         CONNACK 永远认不出来、ready 永假、心跳从未发出（在线恒0根因） */
+      try{ws.binaryType="arraybuffer"}catch(e){}
       c.ws=ws;c.ready=false;
       var opened=false;
       var to=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}}},9000);
@@ -16694,10 +16697,20 @@ const UPDATE_MIRRORS=[
         opened=true;clearTimeout(to);
         var body=encStr("MQTT").concat([4,2,0,90],encStr("mstb-"+id+"-"+c.i));
         try{ws.send(pkt(0x10,body))}catch(e){}
+        /* 兜底：CONNACK 解析万一没认出来，1.5秒后连接还开着就直接发心跳
+           （CONNECT 已先发，broker 按序处理；被拒则 publish 被忽略） */
+        setTimeout(function(){if(c.ws===ws&&ws.readyState===1&&!c.ready){c.ready=true;publishOne(c)}},1500);
       };
       ws.onmessage=function(ev){
-        var b=new Uint8Array(ev.data);
-        if(b[0]===0x20&&b[3]===0){c.ready=true;c.tries=0;publishOne(c)}
+        var d=ev.data;
+        if(d&&typeof d!=="string"&&!(d instanceof ArrayBuffer)&&d.arrayBuffer){
+          d.arrayBuffer().then(function(ab){handle(ab)});return;
+        }
+        handle(d);
+        function handle(buf){
+          var b=new Uint8Array(buf||[]);
+          if(b[0]===0x20&&b[3]===0){c.ready=true;c.tries=0;publishOne(c)}
+        }
       };
       ws.onclose=function(){clearTimeout(to);if(c.ws===ws){c.ws=null;c.ready=false;retry(c)}};
       ws.onerror=function(){try{ws.close()}catch(e){}};
