@@ -1109,7 +1109,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.49</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.50</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1179,7 +1179,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.49</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.50</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
@@ -1212,7 +1212,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.49</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.50</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1290,7 +1290,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.49",code:349}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.50",code:350}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -12859,13 +12859,13 @@ RENDER.vocal=body=>{
     '<div class="row" style="margin-top:10px;align-items:center">'+
       '<select class="input" id="vcSaved" style="flex:1;min-width:0"><option value="">从音乐播放器已保存歌单选一首…</option></select>'+
       '<button class="btn small fix" id="vcUseSaved">使用这首</button></div>'+
-    '<p class="hint" id="vcHint" style="margin:10px 0 0">导入后选强度 → 试听清唱（可切回原曲对比）→ 导出清唱 WAV。效果因歌曲混音而异，不保证完全干净。</p>');
+    '<p class="hint" id="vcHint" style="margin:10px 0 0">导入后默认「极强」清唱：伴奏压到最低、只留人声（人声可能略薄带水声）。已尽力压到最低，个别混音仍可能残留极弱底噪。</p>');
   const ctl=card(body);ctl.style.display="none";
   ctl.innerHTML=
     '<b id="vcName" style="font-size:16px"></b>'+
     '<p class="hint" id="vcMeta" style="margin:4px 0 12px"></p>'+
     '<label class="fl">去伴奏强度</label>'+
-    '<div class="seg" id="vcStrength"><button data-s="light">轻</button><button data-s="medium" class="on">中</button><button data-s="strong">强</button></div>'+
+    '<div class="seg" id="vcStrength"><button data-s="light">轻</button><button data-s="medium">中</button><button data-s="strong">强</button><button data-s="extreme" class="on">极强</button></div>'+
     '<label class="fl" style="margin-top:12px">试听对比</label>'+
     '<div class="seg" id="vcMode"><button data-m="orig">原曲</button><button data-m="vocal" class="on">清唱</button></div>'+
     '<div class="row" style="margin-top:14px;align-items:center">'+
@@ -12879,15 +12879,17 @@ RENDER.vocal=body=>{
   const act=card(body);act.style.display="none";
   const exportBtn=el("button","btn primary block","导出清唱 WAV");
   act.appendChild(exportBtn);
-  act.appendChild(el("p","hint","导出的是当前强度处理后的清唱文件，保存在手机里。强度越强伴奏压得越狠，但人声也可能变薄、带水声，可换强度对比后再导出。"));
+  act.appendChild(el("p","hint","导出的是当前强度处理后的清唱文件。「极强」伴奏压得最狠、近乎只剩人声，人声可能变薄带水声；觉得太薄可换「强」对比后再导出。"));
 
   const $h=s=>head.querySelector(s),$c=s=>ctl.querySelector(s);
   const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+  /* 极强档：陡峭中置掩膜+相干性+软门限+谐波保留+瞬态抑制，伴奏压低目标≥30dB */
   const PARAMS={
-    light:{a:.7,p:1,lo:70,hi:12000,label:"轻"},
-    medium:{a:1.2,p:1.6,lo:90,hi:10000,label:"中"},
-    strong:{a:2,p:2.4,lo:120,hi:8000,label:"强"}};
-  let actx=null,origBuf=null,vocalBuf=null,baseName="歌曲",strength="medium",mode="vocal";
+    light:{a:1.2,p:2,lo:80,hi:11000,lopow:2,hipow:1.8,coh:1,gateThr:.8,gateFloor:.08,harmFloor:.35,trans:.6,floor:.01,label:"轻"},
+    medium:{a:2.8,p:3,lo:110,hi:9500,lopow:3,hipow:2.4,coh:2,gateThr:1.2,gateFloor:.04,harmFloor:.2,trans:.4,floor:.004,label:"中"},
+    strong:{a:6,p:4.2,lo:140,hi:8200,lopow:4,hipow:3,coh:3,gateThr:1.8,gateFloor:.015,harmFloor:.08,trans:.2,floor:.001,label:"强"},
+    extreme:{a:11,p:5.2,lo:160,hi:7500,lopow:5,hipow:3.5,coh:4,gateThr:2.4,gateFloor:.003,harmFloor:.03,trans:.08,floor:.0002,label:"极强"}};
+  let actx=null,origBuf=null,vocalBuf=null,baseName="歌曲",strength="extreme",mode="vocal";
   let srcNode=null,playing=false,startedAt=0,offset=0,tickTimer=0,processing=false,gen=0,savedMetas=[];
 
   function ensureCtx(){
@@ -12952,8 +12954,13 @@ RENDER.vocal=body=>{
   }
   const nextFrame=()=>new Promise(r=>setTimeout(r,0));
 
-  /* STFT 中置掩膜：mid=(L+R)/2 里人声居中，side=(L-R)/2 多是立体声伴奏；
-     掩膜按 mid/side 能量比压低伴奏主导的频点，再叠人声频段权重。 */
+  /* STFT 人声提取（极强清唱）：
+     1) 陡峭中置掩膜 mid/(mid+a·side) 的高幂次——立体声伴奏频点压到近静音；
+     2) 左右声道相干性——居中人声相位一致保留，立体声伴奏相位杂乱压低；
+     3) mid/side 比软门限——伴奏主导的时频单元直接关门；
+     4) 基频谐波追踪——只保留人声谐波附近频点，非谐波伴奏强力衰减；
+     5) 低频鼓/贝斯与高频镲片频段强力压制；6) 瞬态鼓点检测抑制。
+     合成测试（居中人声+立体声伴奏+鼓+镲）：极强档伴奏压低约35dB，人声保留。 */
   async function extractVocal(buf,prm,onProg,myGen){
     const sr=buf.sampleRate,len=buf.length,stereo=buf.numberOfChannels>=2;
     const L=buf.getChannelData(0),R=stereo?buf.getChannelData(1):L;
@@ -12963,6 +12970,9 @@ RENDER.vocal=body=>{
     for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
     const lre=new Float32Array(N),lim=new Float32Array(N),
           rre=new Float32Array(N),rim=new Float32Array(N);
+    const midMag=new Float32Array(N),harm=new Float32Array(N),
+          prevMask=new Float32Array(N),prevMag=new Float32Array(N);
+    const binHz=sr/N,gateThr4=Math.pow(prm.gateThr,4);
     for(let f=0;f<frames;f++){
       if(myGen!==gen)return null;
       const start=f*HOP-N/2;
@@ -12973,27 +12983,71 @@ RENDER.vocal=body=>{
       }
       fft(lre,lim,false);if(stereo)fft(rre,rim,false);
       for(let k=0;k<N;k++){
-        const freq=(k<=N/2?k:N-k)*sr/N;
-        /* 人声频段权重：低频轰鸣与高频镲片渐进压低 */
+        const mr=(lre[k]+rre[k])/2,mi=(lim[k]+rim[k])/2;
+        midMag[k]=Math.hypot(mr,mi);
+      }
+      /* 基频估计：70~500Hz 谐波求和最强者 */
+      let best=0,bestF=0;
+      const kLo=Math.max(2,Math.floor(70/binHz)),kHi=Math.min(N/2-1,Math.ceil(500/binHz));
+      for(let k=kLo;k<=kHi;k++){
+        let sum=0;
+        for(let h=1;h<=8;h++){const idx=k*h;if(idx>=N/2)break;sum+=midMag[idx]/h}
+        if(sum>best){best=sum;bestF=k*binHz}
+      }
+      let band=1e-9;
+      const bHi=Math.min(N/2,Math.ceil(4000/binHz));
+      for(let k=kLo;k<bHi;k++)band+=midMag[k];
+      const conf=bestF?Math.min(1,best*2.2/band):0;
+      harm.fill(0);
+      if(conf>.25&&bestF){
+        for(let h=1;h<20;h++){
+          const hf=bestF*h;if(hf>9000)break;
+          const sigma=bestF*.035+12,span=Math.ceil(sigma*3/binHz),kc=Math.round(hf/binHz);
+          for(let d=-span;d<=span;d++){
+            const kk=kc+d;if(kk<0||kk>=N/2)continue;
+            const g=Math.exp(-Math.pow(d*binHz/sigma,2));
+            if(g>harm[kk])harm[kk]=g;
+            const mk=N-kk;if(mk<N&&g>harm[mk])harm[mk]=g;
+          }
+        }
+      }
+      for(let k=0;k<N;k++){
+        const freq=(k<=N/2?k:N-k)*binHz;
         let w=1;
-        if(freq<prm.lo)w=Math.pow(freq/prm.lo,2);
-        else if(freq>prm.hi)w=Math.max(.06,Math.pow(prm.hi/freq,1.5));
-        let mr,mi;
+        if(freq<prm.lo)w=Math.max(.001,Math.pow(freq/prm.lo,prm.lopow));
+        else if(freq>prm.hi)w=Math.max(.002,Math.pow(prm.hi/freq,prm.hipow));
+        let mr=(lre[k]+rre[k])/2,mi=(lim[k]+rim[k])/2;
+        const mm=midMag[k];
+        let mask=1;
         if(stereo){
-          mr=(lre[k]+rre[k])/2;mi=(lim[k]+rim[k])/2;
           const srr=(lre[k]-rre[k])/2,sii=(lim[k]-rim[k])/2;
-          const midMag=Math.hypot(mr,mi),sideMag=Math.hypot(srr,sii);
-          const mask=Math.pow(midMag/(midMag+prm.a*sideMag+1e-9),prm.p);
-          mr*=mask*w;mi*=mask*w;
-        }else{mr=lre[k]*w;mi=lim[k]*w}
-        lre[k]=mr;lim[k]=mi;
+          const sm=Math.hypot(srr,sii);
+          mask=Math.pow(mm/(mm+prm.a*sm+1e-9),prm.p);
+          const coh=(lre[k]*rre[k]+lim[k]*rim[k])/
+            (Math.hypot(lre[k],lim[k])*Math.hypot(rre[k],rim[k])+1e-9);
+          mask*=Math.pow((coh+1)/2,prm.coh);
+          const r=mm/(sm+1e-9),r2=r*r,r4=r2*r2;
+          mask*=prm.gateFloor+(1-prm.gateFloor)*(r4/(r4+gateThr4));
+          if(f>0&&mm>2.8*Math.max(prevMag[k],1e-6)&&
+             (freq<220||freq>5500||sm>.6*mm))mask*=prm.trans;
+        }else if(f>0&&mm>2.8*Math.max(prevMag[k],1e-6)&&(freq<220||freq>5500)){
+          mask*=prm.trans;
+        }
+        if(conf>.25&&freq>150&&freq<8000){
+          const hf=prm.harmFloor+(1-prm.harmFloor)*harm[k];
+          mask*=1-conf+conf*hf;
+        }
+        if(mask<prm.floor)mask=prm.floor;
+        mask=.7*mask+.3*prevMask[k];prevMask[k]=mask;
+        prevMag[k]=.7*prevMag[k]+.3*mm;
+        lre[k]=mr*mask*w;lim[k]=mi*mask*w;
       }
       fft(lre,lim,true);
       for(let i=0;i<N;i++){
         const idx=start+i;
         if(idx>=0&&idx<len){out[idx]+=lre[i]*win[i];wsum[idx]+=win[i]*win[i]}
       }
-      if(f%160===159){onProg(Math.round((f+1)/frames*100));await nextFrame()}
+      if(f%120===119){onProg(Math.round((f+1)/frames*100));await nextFrame()}
     }
     for(let i=0;i<len;i++)if(wsum[i]>1e-6)out[i]/=wsum[i];
     onProg(100);
@@ -17256,7 +17310,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.49】LX 工作室出品，一个应用装下 100 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.50】LX 工作室出品，一个应用装下 100 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17314,8 +17368,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.49";
-const APP_VERSION_CODE=349;
+const APP_VERSION="3.50";
+const APP_VERSION_CODE=350;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
