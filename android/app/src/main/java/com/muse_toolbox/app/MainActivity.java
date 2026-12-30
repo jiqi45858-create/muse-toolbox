@@ -45,6 +45,7 @@ import android.media.MediaRecorder;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 import org.json.JSONArray;
@@ -70,6 +71,8 @@ public class MainActivity extends Activity {
     private volatile boolean stepDetector=false, sensorsStarted=false;
     private volatile float magX=0, magY=0, magZ=0; private volatile long magAt=0; private volatile int magAccuracy=-1;
     private PermissionRequest pendingWebPermission=null;
+    private ValueCallback<Uri[]> fileChooserCallback=null;
+    private static final int FILE_CHOOSER_REQ=44;
     private volatile boolean micRunning=false; private volatile double micDb=0; private Thread micThread=null; private AudioRecord micRecord=null;
 
     @Override protected void onCreate(Bundle s) {
@@ -83,8 +86,8 @@ public class MainActivity extends Activity {
         WebSettings ws = web.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
-        ws.setAllowFileAccess(false);
-        ws.setAllowContentAccess(false);
+        ws.setAllowFileAccess(true);
+        ws.setAllowContentAccess(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
         ws.setUseWideViewPort(true);
         ws.setLoadWithOverviewMode(true);
@@ -113,6 +116,44 @@ public class MainActivity extends Activity {
             }
             @Override public void onPermissionRequestCanceled(PermissionRequest request){
                 if(pendingWebPermission==request) pendingWebPermission=null;
+            }
+            // v3.44 文件选择：音乐导入音频/素材处理导入图片视频等 <input type=file>
+            // 在 WebView 里必须由原生 onShowFileChooser 拉起系统文件选择器，
+            // 之前没接所以点了没反应。支持多选与 accept 类型过滤。
+            @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,
+                    WebChromeClient.FileChooserParams params){
+                if(fileChooserCallback!=null){
+                    try{ fileChooserCallback.onReceiveValue(null); }catch(Exception ignored){}
+                }
+                fileChooserCallback=callback;
+                Intent intent=null;
+                try{ intent=params.createIntent(); }catch(Exception ignored){}
+                if(intent==null){
+                    intent=new Intent(Intent.ACTION_GET_CONTENT);
+                    intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    intent.setType("*/*");
+                }
+                try{
+                    String[] types=params.getAcceptTypes();
+                    if(types!=null&&types.length==1&&types[0]!=null&&!types[0].isEmpty())
+                        intent.setType(types[0]);
+                    else if(types!=null&&types.length>1){
+                        intent.setType("*/*");
+                        intent.putExtra(Intent.EXTRA_MIME_TYPES,types);
+                    }
+                    if(params.getMode()==WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE)
+                        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);
+                }catch(Exception ignored){}
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                try{
+                    startActivityForResult(Intent.createChooser(intent,"选择文件"),FILE_CHOOSER_REQ);
+                    return true;
+                }catch(Exception e){
+                    fileChooserCallback=null;
+                    try{ callback.onReceiveValue(null); }catch(Exception ignored){}
+                    Toast.makeText(MainActivity.this,"打不开文件选择器",Toast.LENGTH_SHORT).show();
+                    return false;
+                }
             }
         });
         Bridge bridge = new Bridge();
@@ -155,6 +196,24 @@ public class MainActivity extends Activity {
     @Override protected void onResume(){ super.onResume(); if(web!=null)web.onResume(); }
     @Override public void onBackPressed(){ if(web!=null&&web.canGoBack())web.goBack(); else super.onBackPressed(); }
 
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode!=FILE_CHOOSER_REQ||fileChooserCallback==null) return;
+        ValueCallback<Uri[]> cb=fileChooserCallback; fileChooserCallback=null;
+        Uri[] result=null;
+        if(resultCode==RESULT_OK&&data!=null){
+            try{
+                ClipData clip=data.getClipData();
+                if(clip!=null&&clip.getItemCount()>0){
+                    result=new Uri[clip.getItemCount()];
+                    for(int i=0;i<clip.getItemCount();i++) result[i]=clip.getItemAt(i).getUri();
+                }else if(data.getData()!=null){
+                    result=new Uri[]{data.getData()};
+                }
+            }catch(Exception ignored){}
+        }
+        try{ cb.onReceiveValue(result); }catch(Exception ignored){}
+    }
     @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){
         super.onRequestPermissionsResult(requestCode,permissions,grantResults);
         if(requestCode==43&&pendingWebPermission!=null){

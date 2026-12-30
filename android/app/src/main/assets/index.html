@@ -119,6 +119,18 @@ input,textarea,select{font-family:inherit;font-size:16px;color:var(--on-surface)
 .theme-btn:active{transform:scale(.94)}
 .hero .todayline{margin:12px 2px 0;color:var(--on-primary-container);opacity:.85;font-size:14px}
 .hero .todayline b{font-size:16px;opacity:1}
+/* 跨年倒计时横幅（2027-01-01 后短暂显示新年快乐，之后自动消失） */
+.ny-banner{position:relative;overflow:hidden;margin:14px 0 4px;padding:16px 14px 14px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(135deg,#7b1e2b,#b02a37 45%,#d97706 130%);box-shadow:0 8px 24px rgba(176,42,55,.35)}
+.ny-banner .ny-title{font-size:17px;font-weight:800;letter-spacing:2px}
+.ny-banner .ny-time{font-size:40px;font-weight:900;letter-spacing:2px;line-height:1.15;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ny-banner .ny-sub{font-size:13px;opacity:.92}
+.ny-lantern{position:absolute;top:-6px;width:26px;height:32px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffd98a,#f59e0b 55%,#dc2626);box-shadow:0 0 16px rgba(255,190,80,.85);transform-origin:50% -8px;animation:nySwing 2.6s ease-in-out infinite alternate}
+.ny-lantern::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:8px;background:#fbbf24;transform:translateX(-50%)}
+.ny-lantern::after{content:"福";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7f1d1d;font-size:14px;font-weight:900}
+.ny-star{position:absolute;color:#fde68a;animation:nyTwinkle 1.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes nySwing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes nyTwinkle{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .badge-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-low);color:var(--on-primary-container);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800}
 .badge-chip i{font-style:normal;color:var(--primary);font-weight:900}
@@ -1097,10 +1109,21 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.43</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.44</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
+      <div class="ny-banner" id="nyBanner" style="display:none">
+        <span class="ny-lantern" style="left:16px"></span>
+        <span class="ny-lantern" style="right:16px;animation-delay:.7s"></span>
+        <span class="ny-star" style="left:18%;top:10px">✦</span>
+        <span class="ny-star" style="right:20%;top:26px;animation-delay:.5s">✦</span>
+        <span class="ny-star" style="left:30%;bottom:8px;animation-delay:1s">✦</span>
+        <span class="ny-star" style="right:32%;bottom:12px;animation-delay:.3s">✦</span>
+        <div class="ny-title" id="nyTitle">🎆 距离 2027 跨年还有</div>
+        <div class="ny-time" id="nyTime">--:--:--</div>
+        <div class="ny-sub" id="nySub">时 · 分 · 秒</div>
+      </div>
       <div class="badges">
         <span class="badge-chip"><i>✓</i>绿色</span>
         <span class="badge-chip"><i>✓</i>免费</span>
@@ -1156,13 +1179,13 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.43 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.44 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.43）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.44）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1189,7 +1212,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.43 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.44 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1267,7 +1290,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.43",code:343};
+  var CUR={version:"3.44",code:344};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2568,6 +2591,8 @@ const TOOLS=[
  {id:"nine",name:"九宫格切图",cat:"media",glyph:"九",desc:"切成 9 张发朋友圈"},
  {id:"qr",name:"二维码生成",cat:"media",glyph:"二",desc:"生成可下载二维码"},
  {id:"watermark",name:"图片水印",cat:"media",glyph:"水",desc:"给图片加文字水印"},
+ {id:"material",name:"素材处理",cat:"media",glyph:"素",desc:"本地图片视频：模糊遮盖、裁边、加自己水印、提封面"},
+ {id:"channel",name:"素材通道",cat:"media",glyph:"圈",desc:"朋友圈素材：豪车漂亮饭豪宅旅行，照片视频随便挑"},
  {id:"avatars",name:"头像大全",cat:"media",glyph:"头",desc:"18 大类内置 11888 张 · 30张/页顺序续图不重复"},
  {id:"darkroom",name:"暗房滤镜",cat:"media",glyph:"胶",desc:"24 款胶片滤镜，本地处理"},
  {id:"wallpaper",name:"聚合壁纸",cat:"media",glyph:"壁",desc:"10 大壁纸源内置海量图库 · 顺序续图不重复 · 高清下载"},
@@ -2647,6 +2672,8 @@ const TOOL_ICONS={
   vibrator:'<rect x="8" y="5" width="8" height="14" rx="2"/><path d="M4.5 9v6M19.5 9v6M2 10.5v3M22 10.5v3"/>',
   decibel:'<path d="M4 10v4h3l5 4.5v-13L7 10H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
   flashlight:'<path d="M9 3h6l1 5H8z"/><path d="M10 8v13h4V8M12 3V1.8"/>',
+  channel:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  material:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 4"/><circle cx="8.5" cy="9" r="1.6"/>',
   movies:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>',
   level:'<rect x="3" y="9" width="18" height="6" rx="3"/><circle cx="12" cy="12" r="2.2"/>',
   nativecap:'<path d="M8 3v18M16 3v18M8 8h8M8 16h8"/><circle cx="12" cy="12" r="2.2"/>',
@@ -2756,7 +2783,32 @@ function initHome(){
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
-  $("#todayLine").innerHTML="<b>"+(now.getMonth()+1)+"月"+now.getDate()+"日 星期"+wk+"</b>　"+TOOLS.length+" 个工具，含设备测评 10 大排行榜；影视天气壁纸头像电台热搜 RSS 新闻联网、其余离线可用";
+  $("#todayLine").innerHTML="<b>"+(now.getMonth()+1)+"月"+now.getDate()+"日 星期"+wk+"</b>";
+  (function nyCountdown(){
+    const banner=$("#nyBanner");if(!banner)return;
+    const target=new Date("2027-01-01T00:00:00+08:00").getTime();
+    const hideAt=new Date("2027-01-02T00:00:00+08:00").getTime();
+    const timeEl=$("#nyTime"),titleEl=$("#nyTitle"),subEl=$("#nySub");
+    let last="";
+    function tick(){
+      const nowMs=Date.now();
+      if(nowMs>=hideAt){banner.style.display="none";clearInterval(timer);return}
+      banner.style.display="";
+      if(nowMs>=target){
+        titleEl.textContent="🎆 新年快乐！";
+        if(last!=="2027"){timeEl.textContent="2027";subEl.textContent="愿新的一年顺顺利利 🎉";last="2027"}
+        return;
+      }
+      let diff=Math.floor((target-nowMs)/1000);
+      const d=Math.floor(diff/86400);diff%=86400;
+      const h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),sec=diff%60;
+      const p=n=>String(n).padStart(2,"0");
+      const txt=(d>0?d+"天 ":"")+p(h)+":"+p(m)+":"+p(sec);
+      if(txt!==last){timeEl.textContent=txt;last=txt}
+    }
+    tick();
+    const timer=setInterval(tick,250);
+  })();
   document.querySelectorAll(".feat-card").forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
   const daySeed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
   $("#dailyQuote").textContent=QUOTES[daySeed%QUOTES.length];
@@ -4179,6 +4231,370 @@ RENDER.watermark=body=>{
   }
 };
 
+/* ============ 素材处理（本地图片/视频：模糊遮盖、裁边、加自己水印、提封面） ============
+   只处理用户从本机导入的自己的素材，全程本地 canvas，不上传、不解析任何平台链接。 */
+RENDER.material=body=>{
+  const c=card(body,
+    '<label class="fl">导入自己的图片或视频（本地处理，不上传）</label>'+
+    '<input type="file" id="mtFile" accept="image/*,video/*">'+
+    '<p class="hint" id="mtHint" style="margin:8px 0 0">导入后：选要遮盖的角 → 模糊或裁边 → 可加自己的水印 → 保存。视频还能提取封面。</p>');
+  const pv=card(body);pv.style.display="none";
+  const cv=el("canvas");cv.style.cssText="width:100%;height:auto;border-radius:14px;display:block;background:#000";
+  pv.appendChild(cv);
+  const vbar=el("div","row");vbar.style.cssText="margin-top:10px;display:none;align-items:center";
+  const playBtn=el("button","btn fix","▶ 播放");
+  const seek=el("input");seek.type="range";seek.min=0;seek.max=1000;seek.value=0;seek.style.flex="1";
+  const timeLab=el("span","", "0:00 / 0:00");timeLab.style.cssText="font-size:13px;font-weight:700;white-space:nowrap";
+  vbar.append(playBtn,seek,timeLab);pv.appendChild(vbar);
+
+  const ctl=card(body);ctl.style.display="none";
+  ctl.innerHTML=
+    '<label class="fl">遮盖位置（可多选）</label>'+
+    '<div class="chips" id="mtCorners">'+
+      '<button class="chip" data-k="tl">左上</button><button class="chip" data-k="tr">右上</button>'+
+      '<button class="chip" data-k="bl">左下</button><button class="chip on" data-k="br">右下</button></div>'+
+    '<label class="fl" style="margin-top:12px">处理方式</label>'+
+    '<div class="seg" id="mtMode"><button data-m="blur" class="on">模糊遮盖</button><button data-m="crop">裁掉边</button></div>'+
+    '<label class="fl" style="margin-top:12px">遮盖宽度：<b id="mtWVal">30</b>%</label><input type="range" id="mtW" min="10" max="55" value="30">'+
+    '<label class="fl">遮盖高度：<b id="mtHVal">10</b>%</label><input type="range" id="mtH" min="4" max="32" value="10">'+
+    '<label class="fl" style="margin-top:6px">加自己的水印（可留空）</label>'+
+    '<input class="input" id="mtText" placeholder="输入你的水印文字" maxlength="30" style="margin-bottom:10px">'+
+    '<div class="row"><div><label class="fl">水印位置</label><select class="input" id="mtPos">'+
+    '<option value="br">右下角</option><option value="bl">左下角</option><option value="tr">右上角</option><option value="tl">左上角</option><option value="center">正中间</option></select></div>'+
+    '<div><label class="fl">不透明度：<b id="mtOpVal">60</b>%</label><input type="range" id="mtOp" min="10" max="100" value="60"></div></div>';
+  const act=card(body);act.style.display="none";
+  const saveBtn=el("button","btn primary block","保存处理后图片");
+  const coverBtn=el("button","btn block","提取当前帧做封面保存");coverBtn.style.cssText="margin-top:10px;display:none";
+  const progWrap=el("div");progWrap.style.cssText="display:none;margin-top:12px";
+  progWrap.innerHTML='<div style="height:10px;border-radius:999px;background:var(--surface-low);overflow:hidden"><div id="mtProg" style="height:100%;width:0;background:var(--primary);border-radius:999px;transition:width .2s"></div></div><p class="hint" id="mtProgTx" style="margin:6px 0 0"></p>';
+  act.append(saveBtn,coverBtn,progWrap);
+
+  let kind=null,img=null,video=null,objUrl=null,raf=0,recording=false,baseName="素材";
+  const $q=s=>ctl.querySelector(s);
+  const corners=()=>[...ctl.querySelectorAll("#mtCorners .chip.on")].map(b=>b.dataset.k);
+  const mode=()=>ctl.querySelector("#mtMode button.on").dataset.m;
+  const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+
+  function srcSize(){
+    if(kind==="image")return{w:img.naturalWidth,h:img.naturalHeight};
+    return{w:video.videoWidth,h:video.videoHeight};
+  }
+  /* 输出尺寸：图片上限 2560、视频上限 1280（长边），保证处理流畅 */
+  function outSize(){
+    const s=srcSize(),cap=kind==="image"?2560:1280;
+    let w=s.w,h=s.h;const m=Math.max(w,h);
+    if(m>cap){w=Math.round(w*cap/m);h=Math.round(h*cap/m)}
+    if(mode()==="crop"){
+      const cs=corners(),wp=+$q("#mtW").value/100,hp=+$q("#mtH").value/100;
+      if(cs.some(k=>k[1]==="l"))w-=Math.round(s.w*wp*(cap/Math.max(s.w,s.h)>1?1:cap/Math.max(s.w,s.h)));
+      if(cs.some(k=>k[1]==="r"))w-=Math.round(s.w*wp*(cap/Math.max(s.w,s.h)>1?1:cap/Math.max(s.w,s.h)));
+      if(cs.some(k=>k[0]==="t"))h-=Math.round(s.h*hp*(cap/Math.max(s.w,s.h)>1?1:cap/Math.max(s.w,s.h)));
+      if(cs.some(k=>k[0]==="b"))h-=Math.round(s.h*hp*(cap/Math.max(s.w,s.h)>1?1:cap/Math.max(s.w,s.h)));
+    }
+    return{w:Math.max(16,w),h:Math.max(16,h)};
+  }
+  function cropRect(){
+    const s=srcSize();
+    if(mode()!=="crop")return{x:0,y:0,w:s.w,h:s.h};
+    const cs=corners(),wp=+$q("#mtW").value/100,hp=+$q("#mtH").value/100;
+    let x=0,y=0,w=s.w,h=s.h;
+    if(cs.some(k=>k[1]==="l")){x=Math.round(s.w*wp);w-=x}
+    if(cs.some(k=>k[1]==="r"))w-=Math.round(s.w*wp);
+    if(cs.some(k=>k[0]==="t")){y=Math.round(s.h*hp);h-=y}
+    if(cs.some(k=>k[0]==="b"))h-=Math.round(s.h*hp);
+    return{x:x,y:y,w:Math.max(16,w),h:Math.max(16,h)};
+  }
+  function blurBox(ctx,x,y,w,h){
+    /* 缩小再放大 = 高斯模糊近似，WebView 也稳 */
+    const t=el("canvas");t.width=Math.max(2,Math.round(w/14));t.height=Math.max(2,Math.round(h/14));
+    const tc=t.getContext("2d");tc.drawImage(cv,x,y,w,h,0,0,t.width,t.height);
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+    try{ctx.filter="blur("+Math.max(4,Math.round(w/28))+"px)"}catch(e){}
+    ctx.drawImage(t,0,0,t.width,t.height,x,y,w,h);
+    ctx.drawImage(t,0,0,t.width,t.height,x,y,w,h);
+    ctx.restore();
+  }
+  function draw(){
+    if(!kind)return;
+    const o=outSize(),r=cropRect();
+    if(cv.width!==o.w||cv.height!==o.h){cv.width=o.w;cv.height=o.h}
+    const ctx=cv.getContext("2d");
+    ctx.drawImage(kind==="image"?img:video,r.x,r.y,r.w,r.h,0,0,o.w,o.h);
+    if(mode()==="blur"){
+      const bw=o.w*+$q("#mtW").value/100,bh=o.h*+$q("#mtH").value/100;
+      corners().forEach(k=>{
+        const x=k[1]==="l"?0:o.w-bw,y=k[0]==="t"?0:o.h-bh;
+        blurBox(ctx,x,y,bw,bh);
+      });
+    }
+    const text=$q("#mtText").value.trim();
+    if(text){
+      const fs=Math.max(16,o.w*0.045),pos=$q("#mtPos").value;
+      ctx.save();ctx.font="700 "+fs+"px sans-serif";
+      ctx.globalAlpha=+$q("#mtOp").value/100;ctx.fillStyle="#fff";
+      ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=fs/7;
+      const pad=fs*.7,tw=ctx.measureText(text).width;
+      const x=pos.endsWith("r")?o.w-tw-pad:pos==="center"?(o.w-tw)/2:pad;
+      const y=pos.startsWith("b")?o.h-pad:pos==="center"?o.h/2+fs/3:pad+fs;
+      ctx.fillText(text,x,y);ctx.restore();
+    }
+  }
+  function loop(){
+    cancelAnimationFrame(raf);
+    const step=()=>{
+      if(!video||video.paused||video.ended){draw();playBtn.textContent="▶ 播放";return}
+      draw();
+      if(video.duration){seek.value=Math.round(video.currentTime/video.duration*1000);
+        timeLab.textContent=fmtT(video.currentTime)+" / "+fmtT(video.duration)}
+      raf=requestAnimationFrame(step);
+    };
+    raf=requestAnimationFrame(step);
+  }
+  function reset(){
+    cancelAnimationFrame(raf);
+    if(video){try{video.pause();video.removeAttribute("src");video.load()}catch(e){}video=null}
+    if(objUrl){URL.revokeObjectURL(objUrl);objUrl=null}
+    img=null;kind=null;recording=false;
+  }
+  onCleanup(reset);
+
+  c.querySelector("#mtFile").addEventListener("change",e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    reset();
+    baseName=(f.name||"素材").replace(/\.[^.]+$/,"")||"素材";
+    objUrl=URL.createObjectURL(f);
+    if(f.type.startsWith("image/")){
+      const im=new Image();
+      im.onload=()=>{img=im;kind="image";
+        pv.style.display="";ctl.style.display="";act.style.display="";
+        vbar.style.display="none";coverBtn.style.display="none";
+        saveBtn.textContent="保存处理后图片";
+        c.querySelector("#mtHint").textContent="图片已导入（"+im.naturalWidth+"×"+im.naturalHeight+"），选好遮盖角和方式后保存。";
+        draw();};
+      im.onerror=()=>toast("图片读取失败，换一张试试");
+      im.src=objUrl;
+    }else if(f.type.startsWith("video/")){
+      video=el("video");video.src=objUrl;video.playsInline=true;video.preload="auto";
+      video.addEventListener("loadeddata",()=>{
+        kind="video";
+        pv.style.display="";ctl.style.display="";act.style.display="";
+        vbar.style.display="flex";coverBtn.style.display="";
+        saveBtn.textContent="导出处理后视频";
+        timeLab.textContent="0:00 / "+fmtT(video.duration);
+        c.querySelector("#mtHint").textContent="视频已导入（"+video.videoWidth+"×"+video.videoHeight+"，"+fmtT(video.duration)+"）。导出是实时录制，时长和原视频一样，导出时别切后台。";
+        draw();
+      });
+      video.addEventListener("seeked",()=>{if(video.paused)draw()});
+      video.addEventListener("ended",()=>{if(!recording){playBtn.textContent="▶ 播放";draw()}});
+      video.onerror=()=>toast("视频读取失败，换一段试试（建议 MP4）");
+    }else toast("请选择图片或视频文件");
+  });
+
+  ctl.querySelectorAll("#mtCorners .chip").forEach(b=>b.onclick=()=>{b.classList.toggle("on");draw()});
+  ctl.querySelectorAll("#mtMode button").forEach(b=>b.onclick=()=>{
+    ctl.querySelectorAll("#mtMode button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+  [["#mtW","#mtWVal"],["#mtH","#mtHVal"],["#mtOp","#mtOpVal"]].forEach(([a,b])=>{
+    $q(a).addEventListener("input",()=>{$q(b).textContent=$q(a).value;draw()})});
+  $q("#mtText").addEventListener("input",draw);
+  $q("#mtPos").addEventListener("input",draw);
+
+  playBtn.onclick=()=>{
+    if(!video||recording)return;
+    if(video.paused){video.play().then(()=>{playBtn.textContent="⏸ 暂停";loop()}).catch(()=>toast("播放失败"))}
+    else{video.pause();playBtn.textContent="▶ 播放";draw()}
+  };
+  seek.addEventListener("input",()=>{
+    if(!video||!video.duration||recording)return;
+    video.currentTime=seek.value/1000*video.duration;
+    timeLab.textContent=fmtT(video.currentTime)+" / "+fmtT(video.duration);
+  });
+
+  function saveCanvas(name){
+    draw();
+    cv.toBlob(b=>{if(b)NB.saveBlob(b,name);else toast("保存失败，换个素材试试")},"image/jpeg",.92);
+  }
+  coverBtn.onclick=()=>{if(kind==="video")saveCanvas(baseName+"-封面.jpg")};
+
+  saveBtn.onclick=()=>{
+    if(kind==="image"){saveCanvas(baseName+"-处理后.jpg");return}
+    if(kind!=="video"||recording)return;
+    if(!cv.captureStream||typeof MediaRecorder==="undefined"){
+      toast("这台设备不支持导出视频，可先提取封面保存");return;
+    }
+    const mimes=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+    const mime=mimes.find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+    if(!mime){toast("这台设备不支持导出视频，可先提取封面保存");return}
+    const ext=mime.indexOf("mp4")>=0?"mp4":"webm";
+    let stream;
+    try{stream=cv.captureStream(30)}catch(e){toast("导出失败，可先提取封面保存");return}
+    let hasAudio=false;
+    try{
+      const vs=video.captureStream?video.captureStream():null;
+      if(vs)vs.getAudioTracks().forEach(t=>{stream.addTrack(t);hasAudio=true});
+    }catch(e){}
+    let rec;
+    try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000})}
+    catch(e){toast("导出失败，可先提取封面保存");return}
+    const chunks=[];recording=true;
+    saveBtn.disabled=true;coverBtn.disabled=true;playBtn.disabled=true;
+    progWrap.style.display="";
+    const prog=progWrap.querySelector("#mtProg"),progTx=progWrap.querySelector("#mtProgTx");
+    prog.style.width="0%";progTx.textContent="正在导出… 0%（实时录制，请保持页面打开）";
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{
+      recording=false;saveBtn.disabled=false;coverBtn.disabled=false;playBtn.disabled=false;
+      progWrap.style.display="none";playBtn.textContent="▶ 播放";
+      const blob=new Blob(chunks,{type:mime.split(";")[0]});
+      if(!blob.size){toast("导出失败，可先提取封面保存");return}
+      NB.saveBlob(blob,baseName+"-处理后."+ext);
+      if(!hasAudio)toast("已导出（此设备不支持带声音导出，视频为无声）");
+    };
+    const tick=()=>{
+      if(!recording)return;
+      draw();
+      const p=video.duration?Math.min(100,Math.round(video.currentTime/video.duration*100)):0;
+      prog.style.width=p+"%";progTx.textContent="正在导出… "+p+"%（实时录制，请保持页面打开）";
+      if(video.ended){try{rec.stop()}catch(e){}return}
+      raf=requestAnimationFrame(tick);
+    };
+    video.pause();video.currentTime=0;
+    const start=()=>{rec.start(250);video.play().then(()=>{raf=requestAnimationFrame(tick)})
+      .catch(()=>{recording=false;saveBtn.disabled=false;toast("导出失败，可先提取封面保存")})};
+    if(video.readyState>=2&&video.currentTime===0)start();
+    else video.addEventListener("seeked",function h(){video.removeEventListener("seeked",h);start()});
+  };
+};
+
+/* ============ 素材通道（朋友圈素材：照片+视频，Pexels 免费可商用图库） ============
+   内嵌索引为 Pexels 照片/视频 ID（免费授权、无水印），缩略图多通道竞速，
+   已看去重存本机，下拉续图不重复；点开大图/页内播放，可保存分享。 */
+const MC_CATS=[
+ ["car","豪车"],["food","漂亮饭"],["hotel","豪宅酒店"],["travel","旅行风景"],
+ ["lux","奢侈品"],["gym","健身"],["pet","宠物"],["night","夜景城市"],
+ ["coffee","咖啡下午茶"],["party","生日派对"]];
+const MC_POOL={"car":{"photo":[30474034,12351553,39121920,30644938,33474013,40135881,29892186,30821414,4143642,9322193,12265986,36110131,38600961,35508366,4940931,14217531,36283512,30034715,6152809,30644999,30163778,30685317,30706116,30674495,30513642,31396370,30092960,30869719,30474023,6152808,34244340,17145731,20296997,32366887,30674527,20855646,31779519,17339307,36646942,29566884,19223070,32164500,39004462,31145367,35231963,14165486,29603041,18262241,29779228,36886777,193999,9139594,14843592,15097792,17377372,15859465,4635341,27982156,20855645,29038664,7931426,8664335,35113546,3752194,20855653,18238512,11880928,9825869,3954418,10889191,11876181,12522900,4651251,9784191,5066561,28758261,18433994,12964228,7933470,10392325,14171603,2922142,30527787],"video":[[3066463,"https://videos.pexels.com/video-files/3066463/3066463-hd_1366_720_24fps.mp4"],[5309345,"https://videos.pexels.com/video-files/5309345/5309345-hd_1920_1080_25fps.mp4"],[5309351,"https://videos.pexels.com/video-files/5309351/5309351-hd_1920_1080_25fps.mp4"],[5309378,"https://videos.pexels.com/video-files/5309378/5309378-hd_1920_1080_25fps.mp4"],[5309379,"https://videos.pexels.com/video-files/5309379/5309379-hd_1920_1080_25fps.mp4"],[5309381,"https://videos.pexels.com/video-files/5309381/5309381-hd_1920_1080_25fps.mp4"],[5309435,"https://videos.pexels.com/video-files/5309435/5309435-hd_1920_1080_25fps.mp4"],[6872069,"https://videos.pexels.com/video-files/6872069/6872069-hd_1080_1920_25fps.mp4"],[7727416,"https://videos.pexels.com/video-files/7727416/7727416-hd_1920_1080_25fps.mp4"],[8443781,"https://videos.pexels.com/video-files/8443781/8443781-hd_1920_1080_30fps.mp4"],[14052023,"https://videos.pexels.com/video-files/14052023/14052023-hd_1920_1080_25fps.mp4"],[14052141,"https://videos.pexels.com/video-files/14052141/14052141-hd_1920_1080_25fps.mp4"],[14052197,"https://videos.pexels.com/video-files/14052197/14052197-hd_1920_1080_25fps.mp4"],[14924784,"https://videos.pexels.com/video-files/14924784/14924784-hd_1920_1080_25fps.mp4"],[14924785,"https://videos.pexels.com/video-files/14924785/14924785-hd_1920_1080_25fps.mp4"],[16976173,"https://videos.pexels.com/video-files/16976173/16976173-hd_1920_1080_24fps.mp4"],[17051328,"https://videos.pexels.com/video-files/17051328/17051328-hd_1920_1080_24fps.mp4"]]},"food":{"photo":[30469692,299348,32080132,32754759,35093309,35420081,33033799,6879452,21562981,32525175,30729160,35452284,36701488,33033794,33097101,29122098,36702871,6127270,20522408,39452707,37322905,32793299,36701472,14459158,30754468,30729161,36701439,33432667,33414288,28792825,32149254,34178525,28705619,29283879,32399764,30748772,31729340,31918529,29978687,32134450,37400030,11687423,970104,25524082,36430091,36430153,36430090,35452287,33732004,30308532,5491036,31235443,25205263,32083440,31652926,32738697,36734910,8743917,28701157,5878433,29885686,32967530,33706705,28701156,36097869,8743919,28701155,28442541,17308464,858496],"video":[[3296470,"https://videos.pexels.com/video-files/3296470/3296470-sd_960_506_25fps.mp4"],[3298020,"https://videos.pexels.com/video-files/3298020/3298020-hd_720_1366_25fps.mp4"],[3768808,"https://videos.pexels.com/video-files/3768808/3768808-hd_1920_1080_25fps.mp4"],[3768984,"https://videos.pexels.com/video-files/3768984/3768984-hd_1920_1080_25fps.mp4"],[3769032,"https://videos.pexels.com/video-files/3769032/3769032-hd_1920_1080_25fps.mp4"],[3769033,"https://videos.pexels.com/video-files/3769033/3769033-hd_1920_1080_25fps.mp4"],[3780201,"https://videos.pexels.com/video-files/3780201/3780201-hd_1920_1080_25fps.mp4"],[5101165,"https://videos.pexels.com/video-files/5101165/5101165-hd_1920_1080_25fps.mp4"],[5101338,"https://videos.pexels.com/video-files/5101338/5101338-hd_1920_1080_25fps.mp4"],[5765842,"https://videos.pexels.com/video-files/5765842/5765842-hd_1920_1080_30fps.mp4"],[5821373,"https://videos.pexels.com/video-files/5821373/5821373-hd_1920_1080_30fps.mp4"],[5845753,"https://videos.pexels.com/video-files/5845753/5845753-hd_1366_720_24fps.mp4"],[7008582,"https://videos.pexels.com/video-files/7008582/7008582-hd_1080_1920_25fps.mp4"],[7244292,"https://videos.pexels.com/video-files/7244292/7244292-hd_1366_720_25fps.mp4"],[8871286,"https://videos.pexels.com/video-files/8871286/8871286-hd_1080_1920_25fps.mp4"],[10582083,"https://videos.pexels.com/video-files/10582083/10582083-hd_1080_1920_30fps.mp4"]]},"hotel":{"photo":[39726113,38406370,17520813,18971223,13221389,7974836,14024043,31090089,5746250,14024797,29000013,15531226,9400828,37569476,14036446,35215979,18273251,31360094,17158645,26859062,33529498,37736542,36676879,24807128,26886911,7031604,41281080,33898269,30781823,12805883,40756961,15974645,15130294,37252309,33400871,6814580,37748242,34618647,34645131,6876832,8082235,14025022,14021928,5774037,6394574,29420332,40495065,14426182,36199038,14036249,26729545,29870240,13369915,40495066,41295214,29649756,19689235,33778904,23319064,29058903,34519521,31817150,6129987,14630857,37526145,33605105,12431670,4566712],"video":[[2253719,"https://videos.pexels.com/video-files/2253719/2253719-sd_960_506_30fps.mp4"],[2776558,"https://videos.pexels.com/video-files/2776558/2776558-hd_1920_1080_25fps.mp4"],[4022224,"https://videos.pexels.com/video-files/4022224/4022224-hd_1920_1080_25fps.mp4"],[4185240,"https://videos.pexels.com/video-files/4185240/4185240-hd_1920_1080_25fps.mp4"],[5167964,"https://videos.pexels.com/video-files/5167964/5167964-hd_1080_1920_30fps.mp4"],[5393521,"https://videos.pexels.com/video-files/5393521/5393521-hd_1920_1080_30fps.mp4"],[5744343,"https://videos.pexels.com/video-files/5744343/5744343-sd_960_506_30fps.mp4"],[6005169,"https://videos.pexels.com/video-files/6005169/6005169-hd_1080_1920_30fps.mp4"],[8045182,"https://videos.pexels.com/video-files/8045182/8045182-hd_1920_1080_25fps.mp4"],[8045185,"https://videos.pexels.com/video-files/8045185/8045185-hd_1080_1920_25fps.mp4"],[8974141,"https://videos.pexels.com/video-files/8974141/8974141-sd_640_360_30fps.mp4"],[9349603,"https://videos.pexels.com/video-files/9349603/9349603-hd_1920_1080_30fps.mp4"],[9531187,"https://videos.pexels.com/video-files/9531187/9531187-hd_1920_1080_30fps.mp4"],[9531194,"https://videos.pexels.com/video-files/9531194/9531194-hd_1920_1080_30fps.mp4"],[10165855,"https://videos.pexels.com/video-files/10165855/10165855-hd_1080_1920_30fps.mp4"],[10211984,"https://videos.pexels.com/video-files/10211984/10211984-hd_1080_1920_30fps.mp4"],[10748337,"https://videos.pexels.com/video-files/10748337/10748337-hd_1080_1920_30fps.mp4"],[11748292,"https://videos.pexels.com/video-files/11748292/11748292-sd_360_640_30fps.mp4"],[11996578,"https://videos.pexels.com/video-files/11996578/11996578-hd_1080_1920_30fps.mp4"],[12203907,"https://videos.pexels.com/video-files/12203907/12203907-sd_640_360_30fps.mp4"],[16580831,"https://videos.pexels.com/video-files/16580831/16580831-hd_1920_1080_30fps.mp4"],[17109359,"https://videos.pexels.com/video-files/17109359/17109359-hd_1920_1080_30fps.mp4"],[18680351,"https://videos.pexels.com/video-files/18680351/18680351-hd_1080_1920_30fps.mp4"],[20057396,"https://videos.pexels.com/video-files/20057396/20057396-hd_1920_1080_24fps.mp4"]]},"travel":{"photo":[15374846,5511009,14337483,41301739,5085126,3814406,32990768,34410178,35588039,33383115,32262464,36621509,11885978,39579359,11294738,27869485,41319522,38219742,18210811,41319521,41319532,41319537,23812886,41303917,35747444,41319524,41303920,32706967,41303912,31635553,41301839,41282870,9456353,9750277,5272937,12982417,37031487,15104655,4317780,31859403,733829,35853181,5007629,20786537,37470617,33732034,32315982,9739234,36216405,14923408,16472457,12720667,36528046,14923423,32398184,1130221,7498689,12315178,19676932,14896137,41288466,41286086,5748343,9996260,5793935,18877670,27830914,6136330,30144941],"video":[[4185341,"https://videos.pexels.com/video-files/4185341/4185341-hd_1366_720_24fps.mp4"],[4446384,"https://videos.pexels.com/video-files/4446384/4446384-hd_1920_1080_25fps.mp4"],[5392012,"https://videos.pexels.com/video-files/5392012/5392012-hd_1920_1080_24fps.mp4"],[6630032,"https://videos.pexels.com/video-files/6630032/6630032-hd_1920_1080_25fps.mp4"],[7640241,"https://videos.pexels.com/video-files/7640241/7640241-sd_640_360_30fps.mp4"],[8366003,"https://videos.pexels.com/video-files/8366003/8366003-hd_1080_1920_25fps.mp4"],[8379282,"https://videos.pexels.com/video-files/8379282/8379282-hd_1920_1080_25fps.mp4"],[8435860,"https://videos.pexels.com/video-files/8435860/8435860-hd_1366_720_25fps.mp4"],[8519153,"https://videos.pexels.com/video-files/8519153/8519153-hd_1920_1080_30fps.mp4"],[9372706,"https://videos.pexels.com/video-files/9372706/9372706-hd_1920_1080_24fps.mp4"],[9539007,"https://videos.pexels.com/video-files/9539007/9539007-hd_1920_1080_24fps.mp4"],[9624098,"https://videos.pexels.com/video-files/9624098/9624098-hd_1920_1080_25fps.mp4"],[9951618,"https://videos.pexels.com/video-files/9951618/9951618-hd_1920_1080_30fps.mp4"],[10989309,"https://videos.pexels.com/video-files/10989309/10989309-hd_1920_1080_25fps.mp4"],[13868211,"https://videos.pexels.com/video-files/13868211/13868211-hd_1920_1080_30fps.mp4"],[14461280,"https://videos.pexels.com/video-files/14461280/14461280-hd_1920_1080_30fps.mp4"],[16690350,"https://videos.pexels.com/video-files/16690350/16690350-hd_1920_1080_30fps.mp4"],[16690352,"https://videos.pexels.com/video-files/16690352/16690352-hd_1920_1080_30fps.mp4"],[20450614,"https://videos.pexels.com/video-files/20450614/20450614-sd_640_360_25fps.mp4"]]},"lux":{"photo":[35463240,8892886,39640613,29627443,15649330,31879957,31643523,35423164,9261533,36660369,31401951,32887169,3434532,38827925,21357588,33058090,11544157,33475810,30975839,16297802,18116160,12428342,26903899,6045693,27835298,31525074,4276653,28606334,28881154,17053667,28606335,21357584,12194934,26292251,34660877,28288584,3788293,34660878,11564950,4072698,4132482,33806932,17567999,36755057,19457024,29068687,30592270,32154960,13885369,7598170,29761958],"video":[[855854,"https://videos.pexels.com/video-files/855854/855854-hd_1920_1080_24fps.mp4"],[5106444,"https://videos.pexels.com/video-files/5106444/5106444-hd_1920_1080_25fps.mp4"],[5327642,"https://videos.pexels.com/video-files/5327642/5327642-sd_640_360_30fps.mp4"],[6262752,"https://videos.pexels.com/video-files/6262752/6262752-hd_1920_1080_25fps.mp4"],[6262753,"https://videos.pexels.com/video-files/6262753/6262753-hd_1920_1080_25fps.mp4"],[6263177,"https://videos.pexels.com/video-files/6263177/6263177-hd_1920_1080_25fps.mp4"],[6263489,"https://videos.pexels.com/video-files/6263489/6263489-hd_1080_1920_25fps.mp4"],[6826958,"https://videos.pexels.com/video-files/6826958/6826958-hd_1920_1080_25fps.mp4"],[7545832,"https://videos.pexels.com/video-files/7545832/7545832-hd_1920_1080_25fps.mp4"],[7815734,"https://videos.pexels.com/video-files/7815734/7815734-hd_1920_1080_25fps.mp4"],[7815884,"https://videos.pexels.com/video-files/7815884/7815884-hd_1080_1920_25fps.mp4"],[7815967,"https://videos.pexels.com/video-files/7815967/7815967-hd_1080_1920_25fps.mp4"],[8447650,"https://videos.pexels.com/video-files/8447650/8447650-hd_1366_720_25fps.mp4"],[8447664,"https://videos.pexels.com/video-files/8447664/8447664-hd_1366_720_25fps.mp4"],[8447672,"https://videos.pexels.com/video-files/8447672/8447672-hd_720_1366_25fps.mp4"],[8971894,"https://videos.pexels.com/video-files/8971894/8971894-hd_1920_1080_25fps.mp4"],[9180784,"https://videos.pexels.com/video-files/9180784/9180784-hd_1920_1080_25fps.mp4"],[10322273,"https://videos.pexels.com/video-files/10322273/10322273-hd_1080_1920_30fps.mp4"],[13736230,"https://videos.pexels.com/video-files/13736230/13736230-hd_1920_1080_30fps.mp4"],[13736232,"https://videos.pexels.com/video-files/13736232/13736232-hd_1920_1080_30fps.mp4"],[17197593,"https://videos.pexels.com/video-files/17197593/17197593-hd_1920_1080_30fps.mp4"]]},"gym":{"photo":[371050,4162578,2294361,9649708,18060056,6455933,9288130,3930989,10873745,6740088,8520625,6455851,3930994,13122472,5327471,14591736,38576479,5327571,17782875,5327476,3769015,17898145,15917308,16996376,7289245,18060118,10937034,4720760,11246416,3838699,14085139,6456126,6550837,18060149,3836878,3931301,6539842,6516221,9602285,348489,5473897,8038573,10042914,8033004,33360215,8846269,8846104,6285246,4587660,11191177,6285211,4842735],"video":[[4159063,"https://videos.pexels.com/video-files/4159063/4159063-hd_1080_1920_24fps.mp4"],[4742628,"https://videos.pexels.com/video-files/4742628/4742628-hd_1920_1080_25fps.mp4"],[5319426,"https://videos.pexels.com/video-files/5319426/5319426-hd_1080_1920_25fps.mp4"],[6388421,"https://videos.pexels.com/video-files/6388421/6388421-hd_1920_1080_25fps.mp4"],[6390389,"https://videos.pexels.com/video-files/6390389/6390389-hd_1080_1920_25fps.mp4"],[6525493,"https://videos.pexels.com/video-files/6525493/6525493-hd_1080_1920_30fps.mp4"],[8027709,"https://videos.pexels.com/video-files/8027709/8027709-hd_720_1366_25fps.mp4"],[8233062,"https://videos.pexels.com/video-files/8233062/8233062-hd_1366_720_25fps.mp4"],[8401341,"https://videos.pexels.com/video-files/8401341/8401341-hd_1920_1080_30fps.mp4"],[18941351,"https://videos.pexels.com/video-files/18941351/18941351-sd_360_640_25fps.mp4"],[20559800,"https://videos.pexels.com/video-files/20559800/20559800-sd_360_640_30fps.mp4"]]},"pet":{"photo":[37636440,18418975,19597174,30947866,33641712,141496,10672060,9324023,35928781,34440134,34642338,18809172,37193765,8482497,32599843,7725990,28144102,18418972,38578530,35764081,10354996,11740844,35764002,33535905,5047564,38440739,3860312,29144979,10361775,1750378,35276104,1933464,36953726,5952006,29694627,33334452,4587987,32113856,9859511,36312001,6853286,28443969,21302492,17203489,35447901,16821498,9375834,16597602,34793812,18390210,6131542,18968724,7288642,250575,26926406,27505368],"video":[[1481903,"https://videos.pexels.com/video-files/1481903/1481903-hd_1920_1080_25fps.mp4"],[1722593,"https://videos.pexels.com/video-files/1722593/1722593-hd_1920_1080_30fps.mp4"],[3042473,"https://videos.pexels.com/video-files/3042473/3042473-hd_1920_1080_30fps.mp4"],[3144446,"https://videos.pexels.com/video-files/3144446/3144446-hd_1920_1080_25fps.mp4"],[4519676,"https://videos.pexels.com/video-files/4519676/4519676-hd_1920_1080_25fps.mp4"],[5672304,"https://videos.pexels.com/video-files/5672304/5672304-hd_1920_1080_30fps.mp4"],[5728456,"https://videos.pexels.com/video-files/5728456/5728456-hd_1080_1920_24fps.mp4"],[5877808,"https://videos.pexels.com/video-files/5877808/5877808-hd_1080_1920_30fps.mp4"],[6200674,"https://videos.pexels.com/video-files/6200674/6200674-hd_1920_1080_24fps.mp4"],[7197970,"https://videos.pexels.com/video-files/7197970/7197970-hd_1080_1920_25fps.mp4"],[9252775,"https://videos.pexels.com/video-files/9252775/9252775-hd_1920_1080_30fps.mp4"],[9314159,"https://videos.pexels.com/video-files/9314159/9314159-hd_1080_1920_25fps.mp4"],[9341647,"https://videos.pexels.com/video-files/9341647/9341647-hd_1920_1080_24fps.mp4"],[9833255,"https://videos.pexels.com/video-files/9833255/9833255-hd_1920_1080_30fps.mp4"],[10002418,"https://videos.pexels.com/video-files/10002418/10002418-hd_1920_1080_30fps.mp4"],[10050402,"https://videos.pexels.com/video-files/10050402/10050402-hd_1080_1920_24fps.mp4"],[11622180,"https://videos.pexels.com/video-files/11622180/11622180-hd_1920_1080_30fps.mp4"],[12109326,"https://videos.pexels.com/video-files/12109326/12109326-hd_1080_1920_25fps.mp4"],[13675635,"https://videos.pexels.com/video-files/13675635/13675635-hd_1080_1920_30fps.mp4"],[13925467,"https://videos.pexels.com/video-files/13925467/13925467-hd_1920_1080_30fps.mp4"],[14562775,"https://videos.pexels.com/video-files/14562775/14562775-hd_1080_1920_30fps.mp4"],[14863636,"https://videos.pexels.com/video-files/14863636/14863636-hd_1920_1080_24fps.mp4"],[14997878,"https://videos.pexels.com/video-files/14997878/14997878-sd_360_640_30fps.mp4"],[17592108,"https://videos.pexels.com/video-files/17592108/17592108-hd_1080_1920_25fps.mp4"],[17662369,"https://videos.pexels.com/video-files/17662369/17662369-hd_1080_1920_25fps.mp4"],[18432483,"https://videos.pexels.com/video-files/18432483/18432483-hd_1080_1920_30fps.mp4"],[19887614,"https://videos.pexels.com/video-files/19887614/19887614-hd_1920_1080_24fps.mp4"],[20303880,"https://videos.pexels.com/video-files/20303880/20303880-hd_1920_1080_24fps.mp4"],[20628289,"https://videos.pexels.com/video-files/20628289/20628289-hd_1080_1920_30fps.mp4"],[20736699,"https://videos.pexels.com/video-files/20736699/20736699-hd_1920_1080_24fps.mp4"],[20750166,"https://videos.pexels.com/video-files/20750166/20750166-hd_1080_1920_30fps.mp4"]]},"night":{"photo":[40292452,32467111,38720916,38886299,5962574,35120555,30532250,2989727,30063501,32630833,32630843,32660201,3654874,28946796,19179843,35010150,4197027,15641539,36835761,18867525,31338406,12268033,40084419,36937402,5020809,36898814,14264215,8692830,30961784,10591995,31405878,31130303,36770138,4132321,20779994,5952242,36840705,20413691,34169024,28614058,35030856,30315843,18096185,18715485,18068723,33162753,1838002,14337952,29879592,36782813,35072457,36092385,41299183,33116129,29326301,39600399,16781774,19758432,36566628],"video":[[4062991,"https://videos.pexels.com/video-files/4062991/4062991-hd_1920_1080_30fps.mp4"],[4114946,"https://videos.pexels.com/video-files/4114946/4114946-hd_1920_1080_30fps.mp4"],[5086695,"https://videos.pexels.com/video-files/5086695/5086695-hd_1920_1080_30fps.mp4"],[5564944,"https://videos.pexels.com/video-files/5564944/5564944-hd_1920_1080_30fps.mp4"],[5845751,"https://videos.pexels.com/video-files/5845751/5845751-hd_1366_720_24fps.mp4"],[9935089,"https://videos.pexels.com/video-files/9935089/9935089-hd_1920_1080_30fps.mp4"],[10093263,"https://videos.pexels.com/video-files/10093263/10093263-hd_1920_1080_24fps.mp4"],[10297623,"https://videos.pexels.com/video-files/10297623/10297623-hd_1080_1920_30fps.mp4"],[10346343,"https://videos.pexels.com/video-files/10346343/10346343-hd_1080_1920_30fps.mp4"],[11372918,"https://videos.pexels.com/video-files/11372918/11372918-sd_360_640_30fps.mp4"],[13567267,"https://videos.pexels.com/video-files/13567267/13567267-sd_360_640_30fps.mp4"],[15060253,"https://videos.pexels.com/video-files/15060253/15060253-hd_1080_1920_30fps.mp4"]]},"coffee":{"photo":[38591651,37450379,31857063,29326553,35904089,2956954,36557575,11239893,34517065,34163980,34902478,18858735,30853595,30226603,31376138,3077374,17506063,30612387,21278196,15379279,4732107,9395560,27304362,34269386,34269381,19873653,8677175,9976628,7491884,15561915,9783961,30427442,15561919,963755,28893065,19050689,36643346,41297168,186857,8952568,21815130,36004863,28191268,11150433,19172468,20065972,18389086,713707,18714960,23224076,20772164,24609534],"video":[[4052732,"https://videos.pexels.com/video-files/4052732/4052732-hd_1920_1080_25fps.mp4"],[4374277,"https://videos.pexels.com/video-files/4374277/4374277-hd_1920_1080_25fps.mp4"],[5642998,"https://videos.pexels.com/video-files/5642998/5642998-hd_1920_1080_30fps.mp4"],[5928818,"https://videos.pexels.com/video-files/5928818/5928818-hd_1920_1080_25fps.mp4"],[5928828,"https://videos.pexels.com/video-files/5928828/5928828-hd_1920_1080_25fps.mp4"],[5929440,"https://videos.pexels.com/video-files/5929440/5929440-hd_1080_1920_25fps.mp4"],[6278953,"https://videos.pexels.com/video-files/6278953/6278953-hd_1080_1920_30fps.mp4"],[6683374,"https://videos.pexels.com/video-files/6683374/6683374-hd_1920_1080_25fps.mp4"],[6683380,"https://videos.pexels.com/video-files/6683380/6683380-hd_1920_1080_25fps.mp4"],[6755235,"https://videos.pexels.com/video-files/6755235/6755235-hd_1080_1920_30fps.mp4"],[6758573,"https://videos.pexels.com/video-files/6758573/6758573-hd_1920_1080_24fps.mp4"],[7279911,"https://videos.pexels.com/video-files/7279911/7279911-hd_1366_720_24fps.mp4"],[7487669,"https://videos.pexels.com/video-files/7487669/7487669-hd_1920_1080_24fps.mp4"],[7583215,"https://videos.pexels.com/video-files/7583215/7583215-hd_1920_1080_25fps.mp4"],[8381102,"https://videos.pexels.com/video-files/8381102/8381102-hd_1920_1080_25fps.mp4"],[9784047,"https://videos.pexels.com/video-files/9784047/9784047-hd_1366_720_25fps.mp4"],[9784049,"https://videos.pexels.com/video-files/9784049/9784049-hd_1366_720_25fps.mp4"],[9784050,"https://videos.pexels.com/video-files/9784050/9784050-hd_1366_720_25fps.mp4"],[9784057,"https://videos.pexels.com/video-files/9784057/9784057-hd_720_1366_25fps.mp4"],[9798086,"https://videos.pexels.com/video-files/9798086/9798086-hd_1366_720_25fps.mp4"],[10907636,"https://videos.pexels.com/video-files/10907636/10907636-hd_1080_1920_30fps.mp4"],[13662155,"https://videos.pexels.com/video-files/13662155/13662155-hd_1920_1080_25fps.mp4"],[13736548,"https://videos.pexels.com/video-files/13736548/13736548-hd_1080_1920_24fps.mp4"]]},"party":{"photo":[7600382,30464441,41298784,7328586,33759172,19976279,7155975,20448691,34530719,30682922,37296137,6818627,13397654,7600385,32333372,7180617,32333361,12844889,19458712,5804907,35446455,7976511,8015160,17823866,5805034,27351710,33309073,30877408,33038785,7810980,7921923,3831785,41394396,7254246,7600425,3831788,19410830,33930868,7826349,7180612,8101710,20598638,8014761,19563047,8476785,16470652,28253000,2851594,5729113,30682893,5729107,7337029,36713418,30870953,30692852,27176845,5729105],"video":[[4115314,"https://videos.pexels.com/video-files/4115314/4115314-sd_960_506_25fps.mp4"],[4684324,"https://videos.pexels.com/video-files/4684324/4684324-sd_960_506_25fps.mp4"],[4920223,"https://videos.pexels.com/video-files/4920223/4920223-hd_1920_1080_30fps.mp4"],[5804940,"https://videos.pexels.com/video-files/5804940/5804940-hd_1080_1920_25fps.mp4"],[5804949,"https://videos.pexels.com/video-files/5804949/5804949-hd_1080_1920_25fps.mp4"],[5805062,"https://videos.pexels.com/video-files/5805062/5805062-hd_1080_1920_25fps.mp4"],[5805076,"https://videos.pexels.com/video-files/5805076/5805076-hd_1080_1920_25fps.mp4"],[6299129,"https://videos.pexels.com/video-files/6299129/6299129-hd_1920_1080_25fps.mp4"],[6305185,"https://videos.pexels.com/video-files/6305185/6305185-hd_1920_1080_25fps.mp4"],[6305348,"https://videos.pexels.com/video-files/6305348/6305348-hd_1920_1080_25fps.mp4"],[7100816,"https://videos.pexels.com/video-files/7100816/7100816-hd_1920_1080_30fps.mp4"],[7119580,"https://videos.pexels.com/video-files/7119580/7119580-hd_1920_1080_25fps.mp4"],[7119794,"https://videos.pexels.com/video-files/7119794/7119794-hd_1920_1080_25fps.mp4"],[7119804,"https://videos.pexels.com/video-files/7119804/7119804-hd_1920_1080_25fps.mp4"],[7119897,"https://videos.pexels.com/video-files/7119897/7119897-hd_1920_1080_25fps.mp4"],[7119899,"https://videos.pexels.com/video-files/7119899/7119899-hd_1080_1920_25fps.mp4"],[7150219,"https://videos.pexels.com/video-files/7150219/7150219-hd_1920_1080_30fps.mp4"],[7150226,"https://videos.pexels.com/video-files/7150226/7150226-hd_1920_1080_30fps.mp4"],[7150229,"https://videos.pexels.com/video-files/7150229/7150229-hd_1080_1920_25fps.mp4"],[7151289,"https://videos.pexels.com/video-files/7151289/7151289-hd_1920_1080_30fps.mp4"],[7157156,"https://videos.pexels.com/video-files/7157156/7157156-hd_1920_1080_25fps.mp4"],[7331019,"https://videos.pexels.com/video-files/7331019/7331019-hd_1920_1080_25fps.mp4"],[7337241,"https://videos.pexels.com/video-files/7337241/7337241-hd_1920_1080_25fps.mp4"],[7418262,"https://videos.pexels.com/video-files/7418262/7418262-hd_1920_1080_25fps.mp4"],[7418264,"https://videos.pexels.com/video-files/7418264/7418264-hd_1920_1080_25fps.mp4"],[7418464,"https://videos.pexels.com/video-files/7418464/7418464-hd_1920_1080_25fps.mp4"],[7419675,"https://videos.pexels.com/video-files/7419675/7419675-hd_1920_1080_25fps.mp4"],[7424510,"https://videos.pexels.com/video-files/7424510/7424510-hd_1080_1920_30fps.mp4"],[7583207,"https://videos.pexels.com/video-files/7583207/7583207-hd_1080_1920_25fps.mp4"],[7583317,"https://videos.pexels.com/video-files/7583317/7583317-hd_1920_1080_25fps.mp4"],[7583358,"https://videos.pexels.com/video-files/7583358/7583358-hd_1920_1080_25fps.mp4"],[7583364,"https://videos.pexels.com/video-files/7583364/7583364-hd_1080_1920_25fps.mp4"],[7600590,"https://videos.pexels.com/video-files/7600590/7600590-hd_1080_1920_25fps.mp4"],[7803829,"https://videos.pexels.com/video-files/7803829/7803829-hd_1920_1080_25fps.mp4"],[7826160,"https://videos.pexels.com/video-files/7826160/7826160-hd_1080_1920_30fps.mp4"],[7866922,"https://videos.pexels.com/video-files/7866922/7866922-hd_1080_1920_30fps.mp4"],[7866975,"https://videos.pexels.com/video-files/7866975/7866975-hd_1080_1920_30fps.mp4"],[8015052,"https://videos.pexels.com/video-files/8015052/8015052-hd_1920_1080_25fps.mp4"],[8015068,"https://videos.pexels.com/video-files/8015068/8015068-hd_1080_1920_25fps.mp4"],[8015071,"https://videos.pexels.com/video-files/8015071/8015071-hd_1920_1080_25fps.mp4"],[8015087,"https://videos.pexels.com/video-files/8015087/8015087-hd_1920_1080_25fps.mp4"],[8015399,"https://videos.pexels.com/video-files/8015399/8015399-hd_1080_1920_25fps.mp4"],[8088076,"https://videos.pexels.com/video-files/8088076/8088076-hd_1366_720_24fps.mp4"],[8100602,"https://videos.pexels.com/video-files/8100602/8100602-hd_1920_1080_25fps.mp4"],[8100921,"https://videos.pexels.com/video-files/8100921/8100921-hd_1920_1080_25fps.mp4"],[8100923,"https://videos.pexels.com/video-files/8100923/8100923-hd_1920_1080_25fps.mp4"],[8100924,"https://videos.pexels.com/video-files/8100924/8100924-hd_1920_1080_25fps.mp4"],[8100929,"https://videos.pexels.com/video-files/8100929/8100929-hd_1080_1920_25fps.mp4"],[8860145,"https://videos.pexels.com/video-files/8860145/8860145-hd_1366_720_25fps.mp4"],[8860147,"https://videos.pexels.com/video-files/8860147/8860147-hd_720_1366_25fps.mp4"],[8877943,"https://videos.pexels.com/video-files/8877943/8877943-hd_1920_1080_25fps.mp4"],[8899821,"https://videos.pexels.com/video-files/8899821/8899821-hd_1920_1080_25fps.mp4"],[8901128,"https://videos.pexels.com/video-files/8901128/8901128-hd_1080_1920_25fps.mp4"],[8901487,"https://videos.pexels.com/video-files/8901487/8901487-hd_1080_1920_25fps.mp4"],[9599013,"https://videos.pexels.com/video-files/9599013/9599013-hd_1080_1920_30fps.mp4"]]}};
+RENDER.channel=body=>{
+  let cat="car",kind="photo";
+  const seen=new Set(store.get("mcSeen",[]));
+  let queue=[],shown=0,loading=false;
+  const head=card(body,
+    '<div class="chips" id="mcCats">'+MC_CATS.map(c=>'<button class="chip'+(c[0]==="car"?" on":"")+'" data-k="'+c[0]+'">'+c[1]+'</button>').join("")+'</div>'+
+    '<div class="seg" id="mcKind" style="margin-top:12px"><button data-m="photo" class="on">照片</button><button data-m="video">视频</button></div>'+
+    '<p class="hint" style="margin:10px 0 0">朋友圈素材随便挑：点开看大图/播放，可保存分享。素材来自免费图库，无水印。</p>');
+  const gridWrap=card(body);
+  const grid=el("div");grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
+  const moreBtn=el("button","btn block","加载更多");moreBtn.style.marginTop="12px";
+  const endTip=el("p","hint","");endTip.style.cssText="text-align:center;margin:10px 0 0;display:none";
+  gridWrap.append(grid,moreBtn,endTip);
+  /* 大图/播放层 */
+  const pv=el("div");pv.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);display:none;flex-direction:column";
+  pv.innerHTML='<div style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden" id="mcPvBox"></div>'+
+    '<div style="display:flex;gap:10px;padding:14px"><button class="btn" id="mcPvClose" style="flex:1">关闭</button>'+
+    '<button class="btn" id="mcPvShare" style="flex:1">分享</button>'+
+    '<button class="btn primary" id="mcPvSave" style="flex:1.4">保存到手机</button></div>';
+  document.body.appendChild(pv);
+  let cur=null;
+  onCleanup(()=>{pv.remove()});
+  const thumbUrl=id=>"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=400";
+  const fullUrl=id=>"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1600";
+  const coverUrl=id=>"https://images.pexels.com/videos/"+id+"/pictures/preview-0.jpg";
+  /* 多通道竞速：直连 + Photon + wsrv，首个成功即显示 */
+  function raceImg(img,url){
+    const chans=[url,
+      "https://i0.wp.com/"+url.replace("https://",""),
+      "https://images.weserv.nl/?url="+encodeURIComponent(url.replace("https://",""))];
+    let i=0;img.onerror=()=>{i++;if(i<chans.length)img.src=chans[i];else img.style.opacity=".25"};
+    img.src=chans[0];
+  }
+  function saveSeen(){
+    const a=[...seen].slice(-4000);store.set("mcSeen",a);
+  }
+  function buildQueue(){
+    const pool=(MC_POOL[cat]&&MC_POOL[cat][kind])||[];
+    const fresh=pool.filter(x=>!seen.has(kind+":"+(Array.isArray(x)?x[0]:x)));
+    queue=shuffle(fresh.length>=12?fresh:pool.slice());
+    shown=0;grid.innerHTML="";endTip.style.display="none";moreBtn.style.display="";
+  }
+  function cell(item){
+    const id=Array.isArray(item)?item[0]:item;
+    const b=el("button");b.style.cssText="position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--surface-low);aspect-ratio:3/4;cursor:pointer";
+    const img=el("img");img.alt="素材";img.loading="lazy";img.decoding="async";
+    img.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
+    raceImg(img,kind==="photo"?thumbUrl(id):coverUrl(id));
+    b.appendChild(img);
+    if(kind==="video"){
+      const tag=el("span","","▶ 视频");
+      tag.style.cssText="position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px";
+      b.appendChild(tag);
+    }
+    b.onclick=()=>openPv(item);
+    return b;
+  }
+  function loadMore(){
+    if(loading)return;loading=true;
+    const batch=queue.slice(shown,shown+24);
+    const frag=document.createDocumentFragment();
+    batch.forEach(it=>{frag.appendChild(cell(it));
+      seen.add(kind+":"+(Array.isArray(it)?it[0]:it))});
+    grid.appendChild(frag);shown+=batch.length;saveSeen();
+    if(shown>=queue.length){moreBtn.style.display="none";
+      endTip.textContent="这一类先看完啦，换个分类或切照片/视频继续挑";endTip.style.display=""}
+    loading=false;
+  }
+  function openPv(item){
+    cur=item;const id=Array.isArray(item)?item[0]:item;
+    const box=pv.querySelector("#mcPvBox");box.innerHTML="";
+    if(kind==="photo"){
+      const img=el("img");img.alt="素材大图";
+      img.style.cssText="max-width:100%;max-height:100%;object-fit:contain";
+      raceImg(img,fullUrl(id));box.appendChild(img);
+    }else{
+      const v=el("video");v.controls=true;v.autoplay=true;v.loop=true;v.playsInline=true;
+      v.poster=coverUrl(id);v.src=item[1];
+      v.style.cssText="max-width:100%;max-height:100%";
+      v.onerror=()=>toast("视频加载失败，换一个试试");
+      box.appendChild(v);
+    }
+    pv.style.display="flex";
+  }
+  function closePv(){
+    const v=pv.querySelector("video");if(v){try{v.pause();v.removeAttribute("src");v.load()}catch(e){}}
+    pv.style.display="none";cur=null;
+  }
+  pv.querySelector("#mcPvClose").onclick=closePv;
+  async function fetchBlob(url){
+    const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.blob();
+  }
+  pv.querySelector("#mcPvSave").onclick=async()=>{
+    if(cur==null)return;const id=Array.isArray(cur)?cur[0]:cur;
+    toast("正在保存…");
+    try{
+      if(kind==="photo")await NB.saveBlob(await fetchBlob(fullUrl(id)),"素材-"+id+".jpg");
+      else await NB.saveBlob(await fetchBlob(cur[1]),"素材视频-"+id+".mp4");
+    }catch(e){toast("保存失败，检查网络再试")}
+  };
+  pv.querySelector("#mcPvShare").onclick=async()=>{
+    if(cur==null)return;const id=Array.isArray(cur)?cur[0]:cur;
+    try{
+      if(kind==="photo")await NB.shareBlob(await fetchBlob(fullUrl(id)),"素材-"+id+".jpg","朋友圈素材");
+      else await NB.shareBlob(await fetchBlob(cur[1]),"素材视频-"+id+".mp4","朋友圈素材");
+    }catch(e){toast("分享失败，可先保存再发")}
+  };
+  head.querySelectorAll("#mcCats .chip").forEach(b=>b.onclick=()=>{
+    head.querySelectorAll("#mcCats .chip").forEach(x=>x.classList.toggle("on",x===b));
+    cat=b.dataset.k;buildQueue();loadMore();});
+  head.querySelectorAll("#mcKind button").forEach(b=>b.onclick=()=>{
+    head.querySelectorAll("#mcKind button").forEach(x=>x.classList.toggle("on",x===b));
+    kind=b.dataset.m;buildQueue();loadMore();});
+  moreBtn.onclick=loadMore;
+  /* 无限下拉：滚动接近底部自动续 */
+  const scroller=body;
+  const onScroll=()=>{if(scroller.scrollTop+scroller.clientHeight>scroller.scrollHeight-900)loadMore()};
+  scroller.addEventListener("scroll",onScroll,{passive:true});
+  onCleanup(()=>{scroller.removeEventListener("scroll",onScroll);closePv()});
+  buildQueue();loadMore();
+};
+
 /* ============ 查询工具 ============ */
 const HOLIDAYS={"1-1":"元旦","2-14":"情人节","3-8":"妇女节","3-12":"植树节","4-1":"愚人节","5-1":"劳动节","5-4":"青年节",
  "6-1":"儿童节","7-1":"建党节","8-1":"建军节","9-10":"教师节","10-1":"国庆节","11-11":"双十一","12-24":"平安夜","12-25":"圣诞节"};
@@ -5233,7 +5649,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.43，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.44，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -16292,7 +16708,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.43】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.44】LX 工作室出品，一个应用装下 99 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16350,8 +16766,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.43";
-const APP_VERSION_CODE=343;
+const APP_VERSION="3.44";
+const APP_VERSION_CODE=344;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
