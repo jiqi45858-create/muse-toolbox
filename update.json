@@ -1,13 +1,12 @@
 {
-  "version": "3.42",
-  "versionCode": 342,
+  "version": "3.43",
+  "versionCode": 343,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "图集与 Arst 壁纸图片通道修复：多通道竞速出图，不再整屏点按重试",
-      "壁纸与头像图片通道增加备用线路，首屏出图更快",
-      "Arst/图集 png 原图缩略图扩展名修复，不再个别图片打不开"
+      "分贝仪修复：App 内点开始测量弹系统麦克风权限，允许后直接出数值；被拒可一键去系统设置开启",
+      "金属探测器修复：改读原生磁力计真实磁场（µT），自动采集环境基线，转动手机不再误报金属"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

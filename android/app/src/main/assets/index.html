@@ -1097,7 +1097,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.42</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.43</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1156,13 +1156,13 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.42 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.43 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.42）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.43）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
@@ -1189,7 +1189,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.42 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.43 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1267,7 +1267,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.42",code:342};
+  var CUR={version:"3.43",code:343};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -5233,7 +5233,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.42，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.43，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -13652,7 +13652,7 @@ RENDER.metal=body=>{
   const alertRow=el("div","row");alertRow.style.marginTop="10px";
   const alertBtn=el("button","btn","靠近金属时震动提醒：关");
   alertRow.appendChild(alertBtn);c.appendChild(alertRow);
-  body.appendChild(el("p","hint","原理：优先读手机磁力计（电子罗盘传感器）的磁场强度；当前环境读不到磁力计时，自动改用方向传感器的航向扰动探测——靠近金属、磁铁、音箱、电机等磁性物体会让罗盘航向偏移，偏移越大越可能有磁性物体（航向偏移是相对估算，不是 µT）。用航向模式时保持手机朝向和姿势不变，慢慢移动靠近要探测的位置，先在远离金属处点「校准基线」。铝、铜等非磁性金属扰动很弱，厚墙、深埋金属测不到，结果只作相对参考。"));
+  body.appendChild(el("p","hint","原理：App 里直接读手机磁力计的真实磁场强度（µT），正常地磁约 25–65 µT，数值与手机朝向无关，转动手机不会误报；开始时自动采集环境基线，只有明显偏离基线才提示靠近金属/磁铁。网页版读不到磁力计时才用航向扰动兜底（转动与姿势变化会自动重校准，不报警）。铝、铜等非磁性金属扰动很弱，厚墙、深埋金属测不到，结果只作相对参考。"));
   const num=c.querySelector("#mtNum"),state=c.querySelector("#mtState"),bar=c.querySelector("#mtBar");
   const nowEl=c.querySelector("#mtNow"),baseEl=c.querySelector("#mtBase"),deltaEl=c.querySelector("#mtDelta");
   const nowLab=c.querySelector("#mtNowLab"),baseLab=c.querySelector("#mtBaseLab"),deltaLab=c.querySelector("#mtDeltaLab");
@@ -13660,12 +13660,13 @@ RENDER.metal=body=>{
   let sensor=null,mode=null,running=false,starting=false;
   let base=null,lastVal=null,alertOn=false,lastBuzz=0;
   let smoothHeading=null,gotAbsolute=false,orientHandler=null,orientAbsHandler=null;
+  let pollTimer=null,smoothMag=null,baseSamples=[],baseBeta=null,baseGamma=null,deltaSince=0,prevHeading=null,prevHeadingAt=0;
   alertBtn.onclick=()=>{alertOn=!alertOn;alertBtn.textContent="靠近金属时震动提醒："+(alertOn?"开":"关");alertBtn.classList.toggle("primary",alertOn)};
   calibBtn.onclick=()=>{
     if(lastVal==null)return;
-    base=lastVal;
-    baseEl.textContent=mode==="orient"?Math.round(base)+"°":base.toFixed(1)+" µT";
-    toast(mode==="orient"?"基线航向已校准："+Math.round(base)+"°":"基线已校准："+base.toFixed(1)+" µT");
+    if(mode==="orient"){base=lastVal;baseBeta=null;deltaSince=0;
+      baseEl.textContent=Math.round(base)+"°";toast("基线航向已校准："+Math.round(base)+"°");}
+    else{base=null;baseSamples=[];baseEl.textContent="采集中…";toast("正在重新采集环境基线，保持远离金属约 1 秒");}
   };
   function setLabels(){
     if(mode==="orient"){
@@ -13673,7 +13674,7 @@ RENDER.metal=body=>{
       modeEl.textContent="方向传感器 · 航向扰动估算";
     }else{
       nowLab.textContent="当前磁场";baseLab.textContent="环境基线";deltaLab.textContent="相对变化";
-      modeEl.textContent="磁力计直读";
+      modeEl.textContent=mode==="native"?"原生磁力计直读（µT 真值）":"磁力计直读";
     }
   }
   function buzz(delta,strongAt){
@@ -13681,20 +13682,28 @@ RENDER.metal=body=>{
       lastBuzz=Date.now();navigator.vibrate(delta>=strongAt*2.2?[90,60,90]:60);
     }
   }
-  function onMagReading(){
-    const x=sensor.x||0,y=sensor.y||0,z=sensor.z||0;
-    const mag=Math.sqrt(x*x+y*y+z*z);
+  function onMagReading(x,y,z){
+    const raw=Math.sqrt(x*x+y*y+z*z);
+    smoothMag=smoothMag==null?raw:smoothMag+(raw-smoothMag)*0.35;
+    const mag=smoothMag;
     lastVal=mag;
-    if(base==null){base=mag;baseEl.textContent=base.toFixed(1)+" µT"}
-    const delta=Math.abs(mag-base);
+    if(base==null){
+      baseSamples.push(mag);
+      if(baseSamples.length>=12){
+        base=baseSamples.reduce((a,b)=>a+b,0)/baseSamples.length;
+        baseEl.textContent=base.toFixed(1)+" µT";
+      }else baseEl.textContent="采集中…";
+    }
+    const delta=base==null?0:Math.abs(mag-base);
     num.innerHTML=mag.toFixed(1)+"<small>µT</small>";
     nowEl.textContent=mag.toFixed(1)+" µT（X "+x.toFixed(1)+" / Y "+y.toFixed(1)+" / Z "+z.toFixed(1)+"）";
-    deltaEl.textContent="±"+delta.toFixed(1)+" µT";
-    bar.style.width=Math.min(100,delta/60*100)+"%";
-    state.textContent=delta<5?"环境正常，附近没有明显金属/磁场干扰":
-      delta<15?"有轻微磁场变化，附近可能有小金属件":
-      delta<35?"磁场变化明显，靠近金属或磁性物体了":"磁场变化很大！紧贴金属、磁铁或电机";
-    buzz(delta,15);
+    deltaEl.textContent=base==null?"基线采集中":"±"+delta.toFixed(1)+" µT";
+    bar.style.width=Math.min(100,delta/80*100)+"%";
+    state.textContent=base==null?"正在采集环境基线（远离金属保持约 1 秒）…":
+      delta<8?"环境正常，附近没有明显金属/磁场干扰":
+      delta<20?"有轻微磁场变化，附近可能有小金属件":
+      delta<50?"磁场变化明显，靠近金属或磁性物体了":"磁场变化很大！紧贴金属、磁铁或电机";
+    if(base!=null)buzz(delta,20);
   }
   function headingOf(e){
     if(typeof e.webkitCompassHeading==="number"&&isFinite(e.webkitCompassHeading))
@@ -13723,18 +13732,39 @@ RENDER.metal=body=>{
       smoothHeading=((smoothHeading+d*0.35)%360+360)%360;
     }
     lastVal=smoothHeading;
-    if(base==null){base=smoothHeading;baseEl.textContent=Math.round(base)+"°"}
-    const delta=angleDiff(smoothHeading,base);
+    const nowMs=Date.now();
+    /* 防误报：快速转动（航向变化率大）或姿势明显改变时自动重校准基线，
+       转动手机本身绝不报金属；基线还会缓慢跟随环境漂移 */
+    const rate=prevHeading!=null&&nowMs>prevHeadingAt
+      ?angleDiff(smoothHeading,prevHeading)/((nowMs-prevHeadingAt)/1000):0;
+    prevHeading=smoothHeading;prevHeadingAt=nowMs;
+    if(base==null){base=smoothHeading;baseBeta=e.beta;baseGamma=e.gamma;baseEl.textContent=Math.round(base)+"°"}
+    const postureMoved=(baseBeta!=null&&e.beta!=null&&Math.abs(e.beta-baseBeta)>12)||
+      (baseGamma!=null&&e.gamma!=null&&Math.abs(e.gamma-baseGamma)>12);
+    if(rate>45||postureMoved){base=smoothHeading;baseBeta=e.beta;baseGamma=e.gamma;deltaSince=0;
+      baseEl.textContent=Math.round(base)+"°"}
+    let delta=angleDiff(smoothHeading,base);
+    if(delta>=8){
+      if(!deltaSince)deltaSince=nowMs;
+      else if(nowMs-deltaSince>4000){ /* 持续偏移多半是换了朝向，自动重校准清报警 */
+        base=smoothHeading;baseBeta=e.beta;baseGamma=e.gamma;deltaSince=0;delta=0;
+        baseEl.textContent=Math.round(base)+"°";
+      }
+    }else deltaSince=0;
+    /* 基线缓慢跟随，避免慢慢转身累积出大偏移误报 */
+    {let d=smoothHeading-base;if(d>180)d-=360;if(d<-180)d+=360;
+     base=((base+d*0.008)%360+360)%360;}
     num.innerHTML=delta.toFixed(1)+"<small>°偏移</small>";
     nowEl.textContent=Math.round(smoothHeading)+"°";
     deltaEl.textContent="±"+delta.toFixed(1)+"°";
     bar.style.width=Math.min(100,delta/30*100)+"%";
-    state.textContent=delta<3?"航向稳定，附近没有明显磁性干扰（保持手机朝向不变慢慢移动）":
-      delta<8?"航向有轻微偏移，附近可能有小金属件":
-      delta<18?"航向偏移明显，靠近金属或磁性物体了":"航向偏移很大！紧贴磁铁、电机或大块磁性金属";
-    buzz(delta,8);
+    state.textContent=delta<8?"航向稳定，附近没有明显磁性干扰（保持手机朝向不变慢慢移动）":
+      delta<18?"航向有偏移，附近可能有磁性物体（转动手机会自动重校准）":
+      "航向偏移明显，可能紧贴磁铁/音箱（若刚转过身会自动重校准）";
+    buzz(delta,14);
   }
   function stopAll(){
+    if(pollTimer){clearInterval(pollTimer);pollTimer=null}
     try{sensor&&sensor.stop()}catch(e){}
     sensor=null;
     if(orientHandler)window.removeEventListener("deviceorientation",orientHandler);
@@ -13751,12 +13781,12 @@ RENDER.metal=body=>{
   }
   function begin(m){
     mode=m;running=true;starting=false;
-    base=null;lastVal=null;smoothHeading=null;gotAbsolute=false;
+    base=null;lastVal=null;smoothHeading=null;gotAbsolute=false;smoothMag=null;baseSamples=[];baseBeta=null;baseGamma=null;deltaSince=0;prevHeading=null;
     setLabels();
     startBtn.textContent="停止检测";startBtn.disabled=false;calibBtn.disabled=false;
     state.textContent=m==="orient"
-      ?"航向扰动探测中：保持手机朝向不变，慢慢靠近要探测的位置；先在远离金属处校准基线"
-      :"检测中…把手机慢慢靠近要探测的位置";
+      ?"航向扰动探测中：保持手机朝向不变，慢慢靠近要探测的位置；转动会自动重校准"
+      :"检测中…正在采集环境基线，随后把手机慢慢靠近要探测的位置";
   }
   function tryMagnetometer(){
     return new Promise(resolve=>{
@@ -13768,12 +13798,30 @@ RENDER.metal=body=>{
         sensor=new window.Magnetometer({frequency:20});
         sensor.addEventListener("reading",()=>{
           if(!settled){done(true);begin("mag")}
-          if(running&&mode==="mag")onMagReading();
+          if(running&&mode==="mag")onMagReading(sensor.x||0,sensor.y||0,sensor.z||0);
         });
         sensor.addEventListener("error",()=>done(false));
         sensor.start();
       }catch(e){done(false)}
     });
+  }
+  async function tryNativeMag(){
+    if(!NB.has("getMagnetometer"))return false;
+    for(let i=0;i<15;i++){
+      const r=await NB.call("getMagnetometer");
+      if(r&&r.available&&typeof r.magnitude==="number"){
+        begin("native");
+        const tick=async()=>{
+          if(!running||mode!=="native")return;
+          const v=await NB.call("getMagnetometer");
+          if(v&&v.available)onMagReading(v.x||0,v.y||0,v.z||0);
+        };
+        tick();pollTimer=setInterval(tick,100);
+        return true;
+      }
+      await new Promise(res=>setTimeout(res,100));
+    }
+    return false;
   }
   async function tryOrientation(){
     if(typeof window.DeviceOrientationEvent==="undefined")return false;
@@ -13811,6 +13859,7 @@ RENDER.metal=body=>{
     starting=true;
     startBtn.disabled=true;startBtn.textContent="正在启动传感器…";
     state.textContent="正在连接传感器…";
+    if(await tryNativeMag())return;
     if(await tryMagnetometer())return;
     try{sensor&&sensor.stop()}catch(e){}sensor=null;
     if(await tryOrientation())return;
@@ -13887,6 +13936,10 @@ RENDER.decibel=body=>{
   const startBtn=el("button","btn primary","开始测量");
   const resetBtn=el("button","btn","重置峰值/平均");resetBtn.disabled=true;
   ops.appendChild(startBtn);ops.appendChild(resetBtn);c.appendChild(ops);
+  const setRow=el("div","row");setRow.style.marginTop="10px";setRow.style.display="none";
+  const setBtn=el("button","btn block","去系统设置开启麦克风权限");
+  setBtn.onclick=()=>NB.openSettings("app");
+  setRow.appendChild(setBtn);c.appendChild(setRow);
   const calib=card(body,'<label class="fl">校准偏移：<b id="dbCalLab">0</b> dB（觉得读数偏高就往左调，偏低往右调）</label>'+
     '<input type="range" id="dbCal" min="-25" max="25" step="1" value="0">');
   const refs=[[30,"安静图书馆 / 深夜卧室"],[40,"安静的室内"],[50,"轻声交谈 / 办公室背景"],
@@ -13900,7 +13953,7 @@ RENDER.decibel=body=>{
   const gauge=c.querySelector("#dbGauge"),wave=c.querySelector("#dbWave");
   const cal=calib.querySelector("#dbCal");
   cal.addEventListener("input",()=>calib.querySelector("#dbCalLab").textContent=cal.value);
-  let stream=null,ctx=null,analyser=null,raf=0,running=false;
+  let stream=null,ctx=null,analyser=null,raf=0,running=false,nativeTimer=null;
   let peak=-Infinity,sum=0,count=0,history=[];
   function levelText(db){
     return db<35?"很安静":db<50?"安静":db<65?"正常交谈水平":db<80?"有点吵":db<95?"很嘈杂，注意保护听力":"非常吵！尽快远离或佩戴耳塞";
@@ -13951,8 +14004,39 @@ RENDER.decibel=body=>{
     g.fillText("最近音量走势（柱状）",8,15);
   }
   requestAnimationFrame(()=>{drawGauge(null);drawWave()});
+  function updateDb(db){
+    db=Math.max(15,Math.min(125,db+(+cal.value)));
+    peak=Math.max(peak,db);sum+=db;count++;
+    history.push(db);if(history.length>240)history.shift();
+    const r1=v=>Math.round(v*10)/10;
+    num.innerHTML=r1(db)+"<small>dB</small>";
+    nowEl.textContent=r1(db);peakEl.textContent=r1(peak);avgEl.textContent=r1(sum/count);
+    state.textContent=levelText(db)+"（相对估算，未校准）";
+    drawGauge(db);drawWave();
+    refCard.querySelectorAll(".db-ref").forEach(el2=>{
+      el2.classList.toggle("on",Math.abs(db-(+el2.dataset.db))<5);
+    });
+  }
+  function startNativeMeter(){
+    if(!NB.has("startMicMeter"))return false;
+    return NB.call("startMicMeter").then(ok=>{
+      if(ok!==true)return false;
+      running=true;peak=-Infinity;sum=0;count=0;history=[];
+      startBtn.disabled=false;startBtn.textContent="停止测量";resetBtn.disabled=false;
+      setRow.style.display="none";
+      state.textContent="测量中…对着手机说话或靠近声源试试";
+      nativeTimer=setInterval(async()=>{
+        if(!running)return;
+        const db=await NB.call("getMicLevelDb");
+        if(typeof db==="number"&&db>0)updateDb(db);
+      },120);
+      return true;
+    }).catch(()=>false);
+  }
   function stop(msg){
     running=false;cancelAnimationFrame(raf);
+    if(nativeTimer){clearInterval(nativeTimer);nativeTimer=null}
+    if(NB.has("stopMicMeter"))NB.call("stopMicMeter");
     if(stream)stream.getTracks().forEach(t=>t.stop());
     if(ctx)ctx.close().catch(()=>{});
     stream=null;ctx=null;analyser=null;
@@ -13963,18 +14047,36 @@ RENDER.decibel=body=>{
   startBtn.onclick=async()=>{
     if(running){stop("已停止测量");return}
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      if(NB.has("startMicMeter")){
+        startBtn.disabled=true;state.textContent="正在请求麦克风权限…";
+        const granted=NB.has("hasMicrophonePermission")?await NB.call("hasMicrophonePermission"):false;
+        if(granted&&await startNativeMeter())return;
+        if(!granted&&NB.has("requestMicrophonePermission"))await NB.call("requestMicrophonePermission");
+        startBtn.disabled=false;
+        state.textContent="请在系统弹窗里允许麦克风权限，允许后再点一次开始测量；若没弹窗，点下方按钮去系统设置开启。";
+        setRow.style.display="";return;
+      }
       state.textContent="这台设备的浏览器不支持麦克风接口，无法测量。请用安卓 Chrome 打开本页重试。";return;
     }
     startBtn.disabled=true;state.textContent="正在请求麦克风权限…";
     try{
       stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     }catch(e){
+      /* App 内兜底：已授权但 WebView 仍失败时走原生 AudioRecord 直读 */
+      const granted=NB.has("hasMicrophonePermission")?await NB.call("hasMicrophonePermission"):false;
+      if(granted&&await startNativeMeter())return;
       startBtn.disabled=false;
-      state.textContent=e&&e.name==="NotAllowedError"
-        ?"未获得麦克风权限：请在浏览器地址栏/设置里允许本页使用麦克风，再点开始测量。"
-        :"麦克风打开失败："+(e&&e.name?e.name:"未知错误")+"，请检查麦克风是否被其他应用占用。";
+      if(NB.bridge()||NB.isWebView){
+        state.textContent="未获得麦克风权限：点开始测量后请在系统弹窗里点「允许」；若不再弹窗，点下方按钮去系统设置→权限→麦克风里开启，再回来测量。";
+        setRow.style.display="";
+      }else{
+        state.textContent=e&&e.name==="NotAllowedError"
+          ?"未获得麦克风权限：请在浏览器地址栏/设置里允许本页使用麦克风，再点开始测量。"
+          :"麦克风打开失败："+(e&&e.name?e.name:"未知错误")+"，请检查麦克风是否被其他应用占用。";
+      }
       return;
     }
+    setRow.style.display="none";
     startBtn.disabled=false;
     ctx=new (window.AudioContext||window.webkitAudioContext)();
     if(ctx.state==="suspended")await ctx.resume();
@@ -13993,20 +14095,10 @@ RENDER.decibel=body=>{
       let s2=0;for(let i=0;i<buf.length;i++)s2+=buf[i]*buf[i];
       const rms=Math.sqrt(s2/buf.length);
       /* dBFS 换算为近似声压级：未校准的相对估算，偏移量可由用户校准 */
-      let db=20*Math.log10(rms||1e-7)+100+(+cal.value);
-      db=Math.max(15,Math.min(125,db));
+      const db=20*Math.log10(rms||1e-7)+100;
       if(ts-lastUi<90)return;
       lastUi=ts;
-      peak=Math.max(peak,db);sum+=db;count++;
-      history.push(db);if(history.length>240)history.shift();
-      const r1=v=>Math.round(v*10)/10;
-      num.innerHTML=r1(db)+"<small>dB</small>";
-      nowEl.textContent=r1(db);peakEl.textContent=r1(peak);avgEl.textContent=r1(sum/count);
-      state.textContent=levelText(db)+"（相对估算，未校准）";
-      drawGauge(db);drawWave();
-      refCard.querySelectorAll(".db-ref").forEach(el2=>{
-        el2.classList.toggle("on",Math.abs(db-(+el2.dataset.db))<5);
-      });
+      updateDb(db);
     };
     raf=requestAnimationFrame(loop);
   };
@@ -16200,7 +16292,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.42】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.43】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16258,8 +16350,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.42";
-const APP_VERSION_CODE=342;
+const APP_VERSION="3.43";
+const APP_VERSION_CODE=343;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);

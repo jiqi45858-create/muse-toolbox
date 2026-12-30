@@ -38,6 +38,10 @@ import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.media.AudioFormat;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -64,6 +68,9 @@ public class MainActivity extends Activity {
     private volatile float lightLux=-1, pressureHpa=-1, proximity=-1, stepCount=-1, beta=0, gamma=0;
     private volatile String magnetometer="", gravity="", rotationVector="";
     private volatile boolean stepDetector=false, sensorsStarted=false;
+    private volatile float magX=0, magY=0, magZ=0; private volatile long magAt=0; private volatile int magAccuracy=-1;
+    private PermissionRequest pendingWebPermission=null;
+    private volatile boolean micRunning=false; private volatile double micDb=0; private Thread micThread=null; private AudioRecord micRecord=null;
 
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
@@ -87,7 +94,27 @@ public class MainActivity extends Activity {
         ws.setDisplayZoomControls(false);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
         web.setWebViewClient(new WebViewClient());
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient(){
+            @Override public void onPermissionRequest(final PermissionRequest request){
+                // v3.43 分贝仪：网页 getUserMedia 的音频捕获请求转发到系统运行时权限。
+                // 已授权直接放行；未授权先弹系统权限框，用户点允许后自动 grant，
+                // JS 的 getUserMedia Promise 随即 resolve 并直接开始测量（不用再点一次）。
+                boolean audio=false;
+                for(String r:request.getResources())
+                    if(PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) audio=true;
+                if(!audio){ request.deny(); return; }
+                if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED){
+                    request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                }else{
+                    if(pendingWebPermission!=null){ try{pendingWebPermission.deny();}catch(Exception ignored){} }
+                    pendingWebPermission=request;
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},43);
+                }
+            }
+            @Override public void onPermissionRequestCanceled(PermissionRequest request){
+                if(pendingWebPermission==request) pendingWebPermission=null;
+            }
+        });
         Bridge bridge = new Bridge();
         web.addJavascriptInterface(bridge, "MuseNative");
         setContentView(web);
@@ -108,24 +135,43 @@ public class MainActivity extends Activity {
                         case Sensor.TYPE_PROXIMITY: proximity=v[0]; break;
                         case Sensor.TYPE_STEP_COUNTER: stepCount=v[0]; break;
                         case Sensor.TYPE_STEP_DETECTOR: stepDetector=true; break;
-                        case Sensor.TYPE_MAGNETIC_FIELD: magnetometer=v[0]+","+v[1]+","+v[2]; break;
+                        case Sensor.TYPE_MAGNETIC_FIELD: magnetometer=v[0]+","+v[1]+","+v[2]; magX=v[0]; magY=v[1]; magZ=v[2]; magAt=System.currentTimeMillis(); break;
                         case Sensor.TYPE_GRAVITY: gravity=v[0]+","+v[1]+","+v[2]; break;
                         case Sensor.TYPE_ROTATION_VECTOR: rotationVector=v[0]+","+v[1]+","+v[2]; break;
                         case Sensor.TYPE_ORIENTATION: beta=v[1]; gamma=v[2]; break;
                     }
                 }
-                public void onAccuracyChanged(Sensor s,int a){}
+                public void onAccuracyChanged(Sensor s,int a){ if(s.getType()==Sensor.TYPE_MAGNETIC_FIELD)magAccuracy=a; }
             };
             int[] types={Sensor.TYPE_LIGHT,Sensor.TYPE_PRESSURE,Sensor.TYPE_PROXIMITY,
                 Sensor.TYPE_STEP_COUNTER,Sensor.TYPE_STEP_DETECTOR,Sensor.TYPE_MAGNETIC_FIELD,
                 Sensor.TYPE_GRAVITY,Sensor.TYPE_ROTATION_VECTOR,Sensor.TYPE_ORIENTATION};
             for(int t:types){ Sensor sen=sm.getDefaultSensor(t);
-                if(sen!=null) sm.registerListener(l,sen,SensorManager.SENSOR_DELAY_NORMAL); }
+                if(sen!=null) sm.registerListener(l,sen,
+                    t==Sensor.TYPE_MAGNETIC_FIELD?SensorManager.SENSOR_DELAY_GAME:SensorManager.SENSOR_DELAY_NORMAL); }
         }catch(Exception ignored){}
     }
     @Override protected void onPause(){ super.onPause(); if(web!=null)web.onPause(); }
     @Override protected void onResume(){ super.onResume(); if(web!=null)web.onResume(); }
     @Override public void onBackPressed(){ if(web!=null&&web.canGoBack())web.goBack(); else super.onBackPressed(); }
+
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){
+        super.onRequestPermissionsResult(requestCode,permissions,grantResults);
+        if(requestCode==43&&pendingWebPermission!=null){
+            PermissionRequest req=pendingWebPermission; pendingWebPermission=null;
+            boolean ok=grantResults.length>0&&grantResults[0]==PackageManager.PERMISSION_GRANTED;
+            try{
+                if(ok) req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                else req.deny();
+            }catch(Exception ignored){}
+        }
+    }
+    private void stopMicMeterInternal(){
+        micRunning=false;
+        try{ if(micRecord!=null){ micRecord.stop(); micRecord.release(); } }catch(Exception ignored){}
+        micRecord=null; micThread=null;
+    }
+    @Override protected void onDestroy(){ stopMicMeterInternal(); super.onDestroy(); }
 
     public class Bridge {
         private JSONObject obj(){ return new JSONObject(); }
@@ -292,6 +338,57 @@ public class MainActivity extends Activity {
             put(o,"stepDetector",stepDetector);
             return o.toString();
         }
+        @JavascriptInterface public String getMagnetometer(){
+            // v3.43 金属探测器原生磁力计真值（µT）：模长与手机朝向无关，转动不误报
+            JSONObject o=obj();
+            boolean avail=magAt>0&&(System.currentTimeMillis()-magAt)<5000;
+            put(o,"available",avail);
+            if(avail){
+                double m=Math.sqrt((double)magX*magX+(double)magY*magY+(double)magZ*magZ);
+                put(o,"x",(double)magX); put(o,"y",(double)magY); put(o,"z",(double)magZ);
+                put(o,"magnitude",m); put(o,"accuracy",magAccuracy); put(o,"timestamp",magAt);
+            }
+            return o.toString();
+        }
+        @JavascriptInterface public boolean hasMicrophonePermission(){
+            return checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED;
+        }
+        @JavascriptInterface public String requestMicrophonePermission(){
+            if(hasMicrophonePermission())return "granted";
+            runOnUiThread(()->requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},44));
+            return "denied";
+        }
+        @JavascriptInterface public boolean startMicMeter(){
+            // v3.43 分贝仪原生兜底：WebView getUserMedia 万一仍失败时，AudioRecord 直读电平
+            if(!hasMicrophonePermission())return false;
+            if(micRunning)return true;
+            try{
+                int sr=44100;
+                int min=AudioRecord.getMinBufferSize(sr,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT);
+                if(min<=0)return false;
+                final AudioRecord rec=new AudioRecord(MediaRecorder.AudioSource.MIC,sr,
+                    AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(min,sr/2));
+                if(rec.getState()!=AudioRecord.STATE_INITIALIZED){ rec.release(); return false; }
+                micRecord=rec; micRunning=true; micDb=0;
+                micThread=new Thread(()->{
+                    short[] buf=new short[2048];
+                    try{
+                        rec.startRecording();
+                        while(micRunning){
+                            int n=rec.read(buf,0,buf.length);
+                            if(n<=0)continue;
+                            double sum=0; for(int i=0;i<n;i++){ double v=buf[i]/32768.0; sum+=v*v; }
+                            double rms=Math.sqrt(sum/n);
+                            micDb=20*Math.log10(Math.max(rms,1e-7))+100;
+                        }
+                    }catch(Exception ignored){}
+                });
+                micThread.setDaemon(true); micThread.start();
+                return true;
+            }catch(Exception e){ stopMicMeterInternal(); return false; }
+        }
+        @JavascriptInterface public double getMicLevelDb(){ return micRunning?micDb:-1; }
+        @JavascriptInterface public boolean stopMicMeter(){ stopMicMeterInternal(); return true; }
         @JavascriptInterface public boolean setTorch(boolean on){
             try{ CameraManager cm=(CameraManager)getSystemService(CAMERA_SERVICE);
                 for(String id:cm.getCameraIdList()){
