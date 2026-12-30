@@ -1,13 +1,14 @@
 {
-  "version": "3.35",
-  "versionCode": 335,
+  "version": "3.36",
+  "versionCode": 336,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "全功能毫秒级响应：排行榜/芯片/电台列表分页渲染，详情点开才建",
-      "头像壁纸影视大图库改为打开时才解析，启动更快",
-      "暗房滤镜缩略图分帧生成，分贝仪首屏不卡，图片懒加载"
+      "更新弹窗毫秒级显示：一打开立即六源并行检查，有新版马上弹窗",
+      "本地缓存最新版本，下次打开先弹窗再后台核对",
+      "点稍后本版本不再反复弹，新版本再弹",
+      "全功能毫秒级响应优化（排行榜/暗房/头像壁纸点开先出首屏）"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
