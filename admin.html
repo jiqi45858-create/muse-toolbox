@@ -4,123 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>暮色工具箱 · 数据看板</title>
+<title>LX 数据看板 · 暮色工具箱</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef5ee;color:#17301c;min-height:100vh;padding:20px 16px 40px}
 .wrap{max-width:640px;margin:0 auto}
 h1{font-size:24px;font-weight:900}
 .sub{color:#5a7260;font-size:13px;margin:6px 0 18px}
-.card{background:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 4px 18px rgba(30,80,40,.08)}
-.big{font-size:64px;font-weight:900;color:#1e7a34;line-height:1.05}
-.label{font-size:14px;color:#5a7260;font-weight:700}
+.card{background:#fff;border-radius:24px;padding:22px;margin-bottom:14px;box-shadow:0 4px 18px rgba(30,80,40,.08)}
+.big{font-size:76px;font-weight:900;color:#1e7a34;line-height:1.05}
+.label{font-size:15px;color:#5a7260;font-weight:700}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-right:6px;vertical-align:1px}
 .dot.on{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.num{font-size:38px;font-weight:900;color:#17301c;line-height:1.15}
-.note{font-size:12px;color:#7d927f;margin-top:6px;line-height:1.6}
-canvas{width:100%;height:110px;display:block;margin-top:10px}
-.lock{text-align:center;padding:70px 20px}
-.lock .big{font-size:52px}
+.num{font-size:44px;font-weight:900;color:#17301c;line-height:1.15}
+.note{font-size:12px;color:#7d927f;margin-top:8px;line-height:1.7}
 .foot{font-size:12px;color:#7d927f;line-height:1.8;margin-top:6px}
-button{background:#1e7a34;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:800}
+button{background:#1e7a34;color:#fff;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:800}
 </style>
 </head>
 <body>
-<div class="wrap" id="lock" style="display:none">
-  <div class="card lock"><div class="big">🔒</div>
-  <h1 style="margin:12px 0 8px">数据看板</h1>
-  <p class="sub">这个链接需要带口令打开。<br>请使用完整的专属链接访问。</p></div>
-</div>
-<div class="wrap" id="main" style="display:none">
-  <h1>暮色工具箱 · 数据看板</h1>
-  <p class="sub">LX 工作室专属 · <span id="clock"></span> · <button id="refresh" type="button">刷新</button></p>
+<div class="wrap">
+  <h1>LX 数据看板</h1>
+  <p class="sub">暮色工具箱 · LX 工作室专属 · <span id="clock"></span> · <button id="refresh" type="button">刷新</button></p>
 
   <div class="card">
     <div class="label"><span class="dot" id="liveDot"></span>当前在线人数（实时）</div>
     <div class="big" id="online">–</div>
     <div class="note" id="onlineNote">正在连接实时通道…</div>
-    <canvas id="curve" width="600" height="110"></canvas>
-    <div class="note">在线曲线（最近 30 分钟，每 10 秒一个点）· 口径：v3.28+ 打开 App/网页版且页面可见、90 秒内发过匿名心跳的设备数；老版本不计入。</div>
   </div>
 
   <div class="grid">
-    <div class="card"><div class="label">累计下载</div><div class="num" id="dlTotal">–</div>
-      <div class="note">官网下载按钮点击计数（自 v3.28 起）</div></div>
-    <div class="card"><div class="label">今日下载</div><div class="num" id="dlToday">–</div>
-      <div class="note">官网按钮今日点击</div></div>
-    <div class="card"><div class="label">累计打开</div><div class="num" id="openTotal">–</div>
-      <div class="note">App/网页版打开次数（自 v3.28 起，每次会话记 1）</div></div>
-    <div class="card"><div class="label">今日打开</div><div class="num" id="openToday">–</div>
-      <div class="note">今日打开次数</div></div>
+    <div class="card"><div class="label">累计下载</div><div class="num" id="dlTotal">–</div></div>
+    <div class="card"><div class="label">今日下载</div><div class="num" id="dlToday">–</div></div>
   </div>
 
-  <div class="card">
-    <div class="label">GitHub Release 下载数（对照）</div>
-    <div class="num" id="ghDl">–</div>
-    <div class="note" id="ghNote">读取中…</div>
-  </div>
-
+  <p class="note">下载量口径：官网下载点击 + App 内更新下载 + 新设备首次打开（附件、朋友转发安装包、分享链接装上打开都算），三渠道合并计数；同一人官网下载后装 App 首次打开，跨设备时可能记 2 次。老版本不计入在线，更新到 v3.29 后计入。</p>
   <p class="foot" id="foot"></p>
 </div>
 <script>
 (function(){
 "use strict";
-var HASH="c61c635cc7115c431c37a43004674c240252e83b109660cb972b8643cc56dd2c";
-var k=new URLSearchParams(location.search).get("k")||"";
-function sha256(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){
-  return [].slice.call(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
-sha256(k).then(function(h){
-  if(h!==HASH){document.getElementById("lock").style.display="block";return}
-  document.getElementById("main").style.display="block";start();
-}).catch(function(){document.getElementById("lock").style.display="block"});
-
+document.addEventListener("DOMContentLoaded",function(){start()});
 function dayKey(){var d=new Date(Date.now()+8*3600*1000);
   return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")}
 function set(id,v){document.getElementById(id).textContent=v}
 function fmt(n){return (n==null||n<0)?"0":Number(n).toLocaleString("zh-CN")}
-
-/* ===== 计数（abacus 免注册计数服务）+ GitHub 下载数 ===== */
 function counter(key){
-  return fetch("https://abacus.jasoncameron.dev/info/muse-toolbox-lx/"+key)
+  return fetch("https://abacus.jasoncameron.dev/info/muse-toolbox-lx2-8c41/"+key+"?t="+Date.now())
     .then(function(r){return r.json()}).then(function(j){return j&&j.exists?j.value:0});
-}
-function ghDownloads(){
-  var api="https://api.github.com/repos/jiqi45858-create/muse-toolbox/releases/tags/apk-latest";
-  var urls=["https://gh-proxy.com/"+api,"https://gh-proxy.org/"+api,api];
-  function tryOne(i){
-    if(i>=urls.length)return Promise.reject(new Error("all fail"));
-    return fetch(urls[i]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-      .then(function(j){var a=(j.assets||[]).filter(function(x){return x.name==="Muse-Toolbox.apk"})[0];
-        if(!a)throw new Error("no asset");return a.download_count})
-      .catch(function(){return tryOne(i+1)});
-  }
-  return tryOne(0);
 }
 function loadCounters(){
   var day=dayKey();
   counter("downloads").then(function(v){set("dlTotal",fmt(v))}).catch(function(){set("dlTotal","读取失败")});
   counter("dl-"+day).then(function(v){set("dlToday",fmt(v))}).catch(function(){set("dlToday","读取失败")});
-  counter("opens").then(function(v){set("openTotal",fmt(v))}).catch(function(){set("openTotal","读取失败")});
-  counter("open-"+day).then(function(v){set("openToday",fmt(v))}).catch(function(){set("openToday","读取失败")});
-  ghDownloads().then(function(v){
-    set("ghDl",fmt(v));
-    var prev=null;try{prev=JSON.parse(localStorage.getItem("mstb_ghBase")||"null")}catch(e){}
-    var todayNew="";
-    if(prev&&prev.day===day&&typeof prev.v==="number")todayNew=" · 本机记录今日新增约 "+Math.max(0,v-prev.v);
-    else{try{localStorage.setItem("mstb_ghBase",JSON.stringify({day:day,v:v}))}catch(e){}}
-    document.getElementById("ghNote").textContent=
-      "GitHub 官方统计当前安装包资产下载次数。注意：经国内镜像下载不一定计入，且每次发版换包后该数会清零重计，所以只作对照"+todayNew+"。";
-  }).catch(function(){set("ghDl","读取失败");
-    document.getElementById("ghNote").textContent="GitHub 接口暂时读不到，稍后自动重试。"});
   document.getElementById("foot").textContent="最后刷新："+new Date().toLocaleTimeString("zh-CN")+
-    " · 计数每 60 秒自动刷新，在线人数实时更新。数据均为匿名统计，不含任何个人信息。";
+    " · 下载量每 20 秒自动刷新，在线人数实时更新。数据均为匿名统计，不含任何个人信息。";
 }
-
-/* ===== 在线人数（公共 MQTT 通道匿名心跳） ===== */
+/* 在线人数：三 broker 并发订阅，任一通即可达，按匿名 ID 去重 */
 var TOPIC="mstb-lx-8c41/presence";
 var BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
-var seen={},samples=[],bi=0,ws=null;
+var seen={},live=0;
 function encLen(n){var o=[];do{var b=n%128;n=Math.floor(n/128);if(n)b|=128;o.push(b)}while(n);return o}
 function encStr(s){var b=new TextEncoder().encode(s);return [b.length>>8,b.length&255].concat([].slice.call(b))}
 function pkt(type,body){return new Uint8Array([type].concat(encLen(body.length),body))}
@@ -129,57 +73,47 @@ function onlineCount(){
   for(var id in seen){if(now-seen[id]<=90000)c++;else delete seen[id]}
   return c;
 }
-function drawCurve(){
-  var cv=document.getElementById("curve"),ctx=cv.getContext("2d");
-  var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
-  if(samples.length<2)return;
-  var max=Math.max.apply(null,samples.concat([2]));
-  ctx.beginPath();
-  samples.forEach(function(v,i){
-    var x=i/(179)*W,y=H-6-(v/max)*(H-16);
-    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
-  });
-  ctx.strokeStyle="#1e7a34";ctx.lineWidth=2.5;ctx.stroke();
-  ctx.lineTo((samples.length-1)/179*W,H);ctx.lineTo(0,H);ctx.closePath();
-  ctx.fillStyle="rgba(34,197,94,.15)";ctx.fill();
-}
 function tick(){
-  var c=onlineCount();set("online",c);
+  set("online",onlineCount());
   document.getElementById("clock").textContent=new Date().toLocaleTimeString("zh-CN");
+  document.getElementById("liveDot").className="dot"+(live>0?" on":"");
+  document.getElementById("onlineNote").textContent=live>0?
+    "实时通道已连接（"+live+"/3 条），有人打开工具箱这里立刻变。":
+    "实时通道连接中，正在自动重连…";
 }
-function connect(){
-  try{ws=new WebSocket(BROKERS[bi%BROKERS.length],"mqtt")}catch(e){retry();return}
-  ws.binaryType="arraybuffer";
-  var opened=false,to=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}}},9000);
-  ws.onopen=function(){opened=true;clearTimeout(to);
-    ws.send(pkt(0x10,encStr("MQTT").concat([4,2,0,90],encStr("mstb-admin-"+Math.random().toString(36).slice(2,8)))))};
-  ws.onmessage=function(ev){
-    var b=new Uint8Array(ev.data);
-    if(b[0]===0x20&&b[3]===0){
-      ws.send(pkt(0x82,[0,1].concat(encStr(TOPIC),[0])));
-      document.getElementById("liveDot").className="dot on";
-      document.getElementById("onlineNote").textContent="实时通道已连接，有人打开工具箱这里立刻变。";
-      setInterval(function(){if(ws&&ws.readyState===1)ws.send(new Uint8Array([0xC0,0]))},50000);
-    }else if((b[0]&0xF0)===0x30){
-      /* PUBLISH：解析剩余长度与 topic，取 payload */
-      var i=1,mult=1,len=0;
-      do{len+=(b[i]&127)*mult;mult*=128}while(b[i++]&128);
-      var tl=(b[i]<<8)|b[i+1];var payload=b.slice(i+2+tl);
-      try{var j=JSON.parse(new TextDecoder().decode(payload));
-        if(j&&j.id){seen[j.id]=Date.now();tick()}}catch(e){}
-    }
-  };
-  ws.onclose=function(){document.getElementById("liveDot").className="dot";
-    document.getElementById("onlineNote").textContent="实时通道断开，正在自动重连…";retry()};
-  ws.onerror=function(){try{ws.close()}catch(e){}};
+function connect(url,i){
+  var ws=null,tries=0;
+  function open(){
+    try{ws=new WebSocket(url,"mqtt")}catch(e){retry();return}
+    ws.binaryType="arraybuffer";
+    var opened=false,ready=false;
+    var to=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}}},9000);
+    ws.onopen=function(){opened=true;clearTimeout(to);
+      ws.send(pkt(0x10,encStr("MQTT").concat([4,2,0,90],encStr("mstb-admin-"+i+"-"+Math.random().toString(36).slice(2,8)))))};
+    ws.onmessage=function(ev){
+      var b=new Uint8Array(ev.data);
+      if(b[0]===0x20&&b[3]===0){
+        ready=true;tries=0;live++;tick();
+        ws.send(pkt(0x82,[0,1].concat(encStr(TOPIC),[0])));
+      }else if((b[0]&0xF0)===0x30){
+        var j=1,mult=1,len=0;
+        do{len+=(b[j]&127)*mult;mult*=128}while(b[j++]&128);
+        var tl=(b[j]<<8)|b[j+1];var payload=b.slice(j+2+tl);
+        try{var m=JSON.parse(new TextDecoder().decode(payload));
+          if(m&&m.id){seen[m.id]=Date.now();tick()}}catch(e){}
+      }
+    };
+    ws.onclose=function(){if(ready){live--;ready=false}tick();retry()};
+    ws.onerror=function(){try{ws.close()}catch(e){}};
+  }
+  function retry(){tries++;setTimeout(open,Math.min(30000,3000*tries))}
+  open();
+  setInterval(function(){if(ws&&ws.readyState===1){try{ws.send(new Uint8Array([0xC0,0]))}catch(e){}}},50000);
 }
-function retry(){bi++;setTimeout(connect,Math.min(30000,4000*bi))}
-
 function start(){
-  loadCounters();setInterval(loadCounters,60000);
+  loadCounters();setInterval(loadCounters,20000);
   document.getElementById("refresh").addEventListener("click",loadCounters);
-  connect();tick();setInterval(tick,5000);
-  setInterval(function(){samples.push(onlineCount());if(samples.length>180)samples.shift();drawCurve()},10000);
+  BROKERS.forEach(connect);tick();setInterval(tick,5000);
 }
 })();
 </script>

@@ -1166,7 +1166,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card">
       <h3 style="margin:0 0 4px;font-size:16.5px;font-weight:850">使用说明</h3>
       <ul class="about-guide">
-        <li>v3.38 下载量只按设备记一次，网页版打开不再重复计数</li>
+        <li>v3.38 下载量只按设备记一次：删了重装、重复下载、更新版本都不重复计数，网页版打开不再重复计数</li>
         <li>v3.36 更新弹窗毫秒级：打开立刻查更新，有新版马上弹窗；全功能毫秒级提速，点开先出画面</li>
         <li>底部点「功能 / 工具」切换页面</li>
         <li>工具页左侧点分类找工具</li>
@@ -1216,7 +1216,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <li>你的收藏、设置、缓存图片等数据只保存在你自己的设备本地，不上传至 LX 工作室的服务器；卸载应用或清除缓存后，本地数据将被删除。</li>
         <li>部分功能（影视、壁纸、头像、电台、天气等）会联网请求第三方公开接口以获取内容；该请求可能向对应服务方暴露你的 IP 地址、设备型号等常规网络信息，其处理规则以对应服务方的隐私政策为准。</li>
         <li>安装包版在你使用闪光灯、通知提醒、保存/分享文件等功能时，才会调用相应系统权限；你可随时在系统设置中关闭这些权限，关闭后仅影响对应功能。</li>
-        <li>为统计下载量与在线人数，本应用会发送匿名使用统计：一个随机生成的匿名编号与应用版本号（页面可见时每约 30 秒一次心跳、每次打开记一次计数），不包含姓名、手机号、设备标识、位置等任何个人信息，也无法据此识别到你本人。</li>
+        <li>为统计下载量与在线人数，本应用会发送匿名使用统计：随机生成的匿名编号与应用版本号（前台每约 15 秒一次在线心跳），安装包版首次打开另发送一个由设备标识单向哈希得到的匿名编号、仅用于同一台设备下载量只记一次（原始设备标识不出手机、无法反推）；不包含姓名、手机号、位置等个人信息，也无法据此识别到你本人。</li>
         <li>LX 工作室不会出售你的个人信息。</li>
       </ol>
 
@@ -1266,7 +1266,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.37",code:337};
+  var CUR={version:"3.38",code:338};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -16231,7 +16231,7 @@ initHome();
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
 const APP_VERSION="3.38";
-const APP_VERSION_CODE=337;
+const APP_VERSION_CODE=338;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
@@ -16454,19 +16454,24 @@ const UPDATE_MIRRORS=[
 })();
 </script>
 <script>
-/* ===== 匿名使用统计（在线心跳 + 下载计数，v3.38 修判重）=====
+/* ===== v3.38 匿名使用统计（在线心跳 + 下载计数）=====
    只发匿名设备哈希/随机匿名 ID 与版本号，不收集个人信息/位置；
    原始 ANDROID_ID 不出手机，页面只拿到原生桥回的哈希。
-   下载量口径：累计下载与今日下载只记每台设备的第一次下载，
-   只认 App 原生桥 getDeviceHash 回的设备哈希（ANDROID_ID 哈希，
-   卸载重装不变）：有哈希才向计数端登记 dl-dev-<哈希> 并计数；
-   网页版/无原生桥/哈希为空时不计下载、不登记（在线心跳照常），
-   避免同一台手机先开网页版再装 App、或清浏览器数据再开被记两次。
+   下载量口径：累计下载与今日下载只记每台设备的第一次下载。
    删了又下、重复下载、覆盖安装、版本更新下载一律不算；
-   App 内更新点下载不再计数。
-   登记前先查 info 是否已登记——已登记不再 +1，
-   未登记才计累计 downloads + 今日 dl-<日期> 并登记。
-   已按旧口径计过的老用户只补登记、不重复 +1（同样只在有哈希时）。
+   App 内更新点下载不再计数，网页版打开不计下载量（只报在线），
+   免得同一台手机先开网页再装 App 被记两次。
+   首次打开用原生桥 getDeviceHash（ANDROID_ID 哈希，卸载重装不变）
+   向计数端登记 dl-dev-<哈希>：登记前先查 info 是否已登记——
+   已登记不再 +1，未登记才计累计 downloads + 今日 dl-<日期>。
+   登记腿排在计数腿之前且任一腿失败整单留队重试：计数 +1 之前
+   设备必已登记在案，之后删了重装查到登记绝不再 +1（宁可极端
+   情况下登记后未及计数就卸载而漏记一次，也绝不重复记）。
+   已按旧口径计过的老用户只补登记、不重复 +1。
+   v3.38 换新计数空间 muse-toolbox-lx2-8c41：旧空间被旧口径
+   （网页版匿名 ID 打开、更新下载等）重复计数污染到 7 且计数端
+   无法改值，新空间已按真实情况预置累计 1 / 今日 1（唯一真实
+   设备），老设备升级后只在新空间补登记、绝不重复 +1。
    计数走持久化重试队列：失败存本机，下次打开/联网/回前台自动补发，
    确认成功才销账，离线首开也不漏计；查不到登记状态时不盲目计数。
    在线心跳经公共 MQTT 多 broker 并发（任一通即可达看板，不用 VPN）；
@@ -16503,9 +16508,7 @@ const UPDATE_MIRRORS=[
          误判已登记、跳过还没补上的计数腿。
        {kind:"register",dev,devDone}
          老用户补登记/登记续期：只登记 dl-dev-<dev>，不计下载量。
-       无 kind 的是旧版遗留任务。v3.38 起队列只保留带原生设备哈希
-       （24 位十六进制）的任务：网页版匿名 ID 排的旧任务直接丢弃，
-       不再补发计数/登记。 */
+       无 kind 的是旧版遗留任务（旧口径已决定计数的下载），照旧补发。 */
     var JOBS_KEY="jqtb_pendingDlJobs";
     var COUNT_NS="muse-toolbox-lx2-8c41"; /* v3.38 迁移：旧键被旧口径重复计数污染且无法改值，新键预置真实值1 */
     function isDevHash(v){return /^[0-9a-f]{24}$/.test(String(v||""))}
@@ -16514,6 +16517,14 @@ const UPDATE_MIRRORS=[
       /* 只留原生设备哈希的任务；网页版匿名 ID 的旧任务丢弃不补发 */
       return j.filter(function(x){return x&&isDevHash(x.dev)})}catch(e){return[]}}
     function saveJobs(j){try{localStorage.setItem(JOBS_KEY,JSON.stringify(j.slice(-20)))}catch(e){}}
+    /* 计数空间切换（v3.38）：旧空间排队的任务一律作废，绝不补发进
+       新空间重复 +1；已计过的设备由下方补登记逻辑在新空间登记。 */
+    try{
+      if(localStorage.getItem("jqtb_dlNs")!==COUNT_NS){
+        saveJobs([]);
+        localStorage.setItem("jqtb_dlNs",COUNT_NS);
+      }
+    }catch(e){}
     function saveJob(job){
       var cur=loadJobs();
       for(var i=0;i<cur.length;i++)if(cur[i].id===job.id)cur[i]=job;
@@ -16545,18 +16556,21 @@ const UPDATE_MIRRORS=[
       }
       return chain.then(function(){
         if(job.kind==="count"&&job.wasReg)return true; /* 已登记过，不再计数 */
+        /* 登记腿必须最先成功，计数腿才许 +1；任一腿失败整单停下
+           留队重试，不许跳过登记先计数——否则计数后登记前卸载，
+           重装查不到登记会被重复 +1。 */
         var legs=[];
+        if(job.dev&&!job.devDone)legs.push(["dl-dev-"+job.dev,"devDone"]);
         if(job.kind!=="register"){
           if(!job.total)legs.push(["downloads","total"]);
           if(!job.dayDone)legs.push(["dl-"+job.day,"dayDone"]);
         }
-        if(job.dev&&!job.devDone)legs.push(["dl-dev-"+job.dev,"devDone"]);
         var c=Promise.resolve();
         legs.forEach(function(leg){
           c=c.then(function(){
             return hitKey(leg[0]).then(function(){
               job[leg[1]]=1;saveJob(job);
-            }).catch(function(){/* 留在队列里，下次触发再补发 */});
+            });
           });
         });
         return c.then(function(){
@@ -16587,7 +16601,6 @@ const UPDATE_MIRRORS=[
       saveJobs(jobs);
       flushJobs();
     }
-    saveJobs(loadJobs()); /* 落盘清掉网页版匿名 ID 的旧队列任务 */
     /* 旧调用点兼容：更新下载等重复下载不再计数，调用了也不 +1 */
     window.__lxCountDownload=function(){};
 
@@ -16597,11 +16610,11 @@ const UPDATE_MIRRORS=[
       return String(v==null?"":v).trim().replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
     }
     function deviceId(){
-      /* 只认 App 原生桥 getDeviceHash 回的设备哈希（删了重装不变）。
-         网页版/旧壳无此方法、桥没回值或报错时回空：这次不计下载、
-         不登记，绝不退回本机匿名 ID 计数——匿名 ID 清数据就变、
-         且与 App 哈希不是同一标识，会让同一台设备被记两次。
-         在线心跳仍用匿名 ID，不受影响。 */
+      /* 只认原生桥 getDeviceHash 回的 ANDROID_ID 哈希（删了重装不变）：
+         网页版/旧壳没有此方法就不计下载（只报在线），免得同一台手机
+         网页记一次、装 App 再记一次；桥在但没回值/报错也宁可这次不
+         登记、下次打开再试，绝不退回本机匿名 ID 抢先计数——匿名 ID
+         卸载即变，拿它计数重装必被重复 +1。 */
       try{
         if(typeof NB!=="undefined"&&NB.has&&NB.has("getDeviceHash")){
           return Promise.resolve(NB.call("getDeviceHash")).then(function(v){
@@ -16622,7 +16635,7 @@ const UPDATE_MIRRORS=[
         !!localStorage.getItem("jqtb_installCountedVer")||
         !!localStorage.getItem("jqtb_updateCounted")||
         !!localStorage.getItem("jqtb_officialDlAt")||
-        !!localStorage.getItem("jqtb_dlDevId2")||
+        !!localStorage.getItem("jqtb_dlDevId")||
         loadJobs().length>0;
       deviceId().then(function(dev){
         try{
@@ -16631,9 +16644,8 @@ const UPDATE_MIRRORS=[
           var regAt=Number(localStorage.getItem("jqtb_dlDevAt")||0);
           if(regId===dev&&Date.now()-regAt<90*24*3600*1000)return; /* 已登记且未到期 */
           if(countedBefore){
-            /* 老用户补登记 / 登记续期：只登记不计数（此处 dev 必为
-               原生哈希，无哈希已在上方 return，网页版不会走到这里）。
-               计数端登记键约 168 天过期，90 天续一次保住去重。 */
+            /* 老用户补登记 / 标识变更（旧壳匿名 ID 换原生哈希）/ 登记续期：
+               只登记不计数。计数端登记键约 168 天过期，90 天续一次保住去重。 */
             enqueueJob({kind:"register",dev:dev,devDone:0});
           }else{
             /* 全新设备首次打开：队列里先查 info，已登记不计数，
