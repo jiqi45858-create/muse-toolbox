@@ -1095,7 +1095,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver">v3.36</span></h1>
+        <h1>暮色工具箱<span class="ver">v3.37</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1154,18 +1154,19 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.36 · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 v3.37 · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
         <button class="btn" id="aboutAgreement" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>用户协议</button>
       </div>
-      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.36）</button>
+      <button class="btn about-update" id="aboutUpdate" type="button">检查更新（当前 v3.37）</button>
       <p style="margin:12px 0 0;color:var(--sub);font-size:13px;line-height:1.6">点「分享给朋友」，一键把暮色工具箱发给朋友下载体验</p>
     </div>
     <div class="card">
       <h3 style="margin:0 0 4px;font-size:16.5px;font-weight:850">使用说明</h3>
       <ul class="about-guide">
+        <li>v3.37 下载量只按设备记一次，网页版打开不再重复计数</li>
         <li>v3.36 更新弹窗毫秒级：打开立刻查更新，有新版马上弹窗；全功能毫秒级提速，点开先出画面</li>
         <li>底部点「功能 / 工具」切换页面</li>
         <li>工具页左侧点分类找工具</li>
@@ -1187,7 +1188,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.36 · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 v3.37 · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1265,7 +1266,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.36",code:336};
+  var CUR={version:"3.37",code:337};
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -5231,7 +5232,7 @@ RENDER.device=body=>{
     toast("已重新读取设备数据");
   };
   $id("dvCopy").onclick=()=>{
-    const lines=["设备信息（暮色工具箱 v3.36，"+new Date().toLocaleString("zh-CN")+" 读取）",
+    const lines=["设备信息（暮色工具箱 v3.37，"+new Date().toLocaleString("zh-CN")+" 读取）",
       "机型："+$id("dvHeroModel").textContent,"实时帧率："+fpsEl.textContent+" FPS，"+hzEl.textContent,""];
     wrap.querySelectorAll(".dv-group").forEach(g=>{
       lines.push("【"+g.querySelector("h3").textContent+"】");
@@ -16171,7 +16172,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.36】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.37】LX 工作室出品，一个应用装下 97 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -16229,8 +16230,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.36";
-const APP_VERSION_CODE=336;
+const APP_VERSION="3.37";
+const APP_VERSION_CODE=337;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
@@ -16453,17 +16454,19 @@ const UPDATE_MIRRORS=[
 })();
 </script>
 <script>
-/* ===== v3.34 匿名使用统计（在线心跳 + 下载计数）=====
+/* ===== 匿名使用统计（在线心跳 + 下载计数，v3.37 修判重）=====
    只发匿名设备哈希/随机匿名 ID 与版本号，不收集个人信息/位置；
    原始 ANDROID_ID 不出手机，页面只拿到原生桥回的哈希。
-   下载量口径：累计下载与今日下载只记每台设备/用户的第一次下载。
+   下载量口径：累计下载与今日下载只记每台设备的第一次下载，
+   只认 App 原生桥 getDeviceHash 回的设备哈希（ANDROID_ID 哈希，
+   卸载重装不变）：有哈希才向计数端登记 dl-dev-<哈希> 并计数；
+   网页版/无原生桥/哈希为空时不计下载、不登记（在线心跳照常），
+   避免同一台手机先开网页版再装 App、或清浏览器数据再开被记两次。
    删了又下、重复下载、覆盖安装、版本更新下载一律不算；
    App 内更新点下载不再计数。
-   首次打开用持久匿名设备标识向计数端登记 dl-dev-<标识>：
-   App 走原生桥 getDeviceHash（ANDROID_ID 哈希，卸载重装不变），
-   网页版用本机匿名 ID。登记前先查 info 是否已登记——已登记不再 +1，
+   登记前先查 info 是否已登记——已登记不再 +1，
    未登记才计累计 downloads + 今日 dl-<日期> 并登记。
-   已按旧口径计过的老用户只补登记、不重复 +1。
+   已按旧口径计过的老用户只补登记、不重复 +1（同样只在有哈希时）。
    计数走持久化重试队列：失败存本机，下次打开/联网/回前台自动补发，
    确认成功才销账，离线首开也不漏计；查不到登记状态时不盲目计数。
    在线心跳经公共 MQTT 多 broker 并发（任一通即可达看板，不用 VPN）；
@@ -16500,10 +16503,16 @@ const UPDATE_MIRRORS=[
          误判已登记、跳过还没补上的计数腿。
        {kind:"register",dev,devDone}
          老用户补登记/登记续期：只登记 dl-dev-<dev>，不计下载量。
-       无 kind 的是旧版遗留任务（旧口径已决定计数的下载），照旧补发。 */
+       无 kind 的是旧版遗留任务。v3.37 起队列只保留带原生设备哈希
+       （24 位十六进制）的任务：网页版匿名 ID 排的旧任务直接丢弃，
+       不再补发计数/登记。 */
     var JOBS_KEY="jqtb_pendingDlJobs";
     var COUNT_NS="muse-toolbox-lx";
-    function loadJobs(){try{var j=JSON.parse(localStorage.getItem(JOBS_KEY)||"[]");return Array.isArray(j)?j:[]}catch(e){return[]}}
+    function isDevHash(v){return /^[0-9a-f]{24}$/.test(String(v||""))}
+    function loadJobs(){try{var j=JSON.parse(localStorage.getItem(JOBS_KEY)||"[]");
+      if(!Array.isArray(j))return[];
+      /* 只留原生设备哈希的任务；网页版匿名 ID 的旧任务丢弃不补发 */
+      return j.filter(function(x){return x&&isDevHash(x.dev)})}catch(e){return[]}}
     function saveJobs(j){try{localStorage.setItem(JOBS_KEY,JSON.stringify(j.slice(-20)))}catch(e){}}
     function saveJob(job){
       var cur=loadJobs();
@@ -16578,6 +16587,7 @@ const UPDATE_MIRRORS=[
       saveJobs(jobs);
       flushJobs();
     }
+    saveJobs(loadJobs()); /* 落盘清掉网页版匿名 ID 的旧队列任务 */
     /* 旧调用点兼容：更新下载等重复下载不再计数，调用了也不 +1 */
     window.__lxCountDownload=function(){};
 
@@ -16587,18 +16597,20 @@ const UPDATE_MIRRORS=[
       return String(v==null?"":v).trim().replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
     }
     function deviceId(){
-      /* App：原生桥 getDeviceHash 回 ANDROID_ID 哈希，删了重装不变；
-         网页版/旧壳无此方法：用本机匿名 ID（清数据会变，网页只能如此）。
-         桥在但没回值时也退回匿名 ID；桥迟迟不回就等它，宁可这次不登记，
-         也不拿匿名 ID 抢先计数、害重装设备被重复 +1。 */
+      /* 只认 App 原生桥 getDeviceHash 回的设备哈希（删了重装不变）。
+         网页版/旧壳无此方法、桥没回值或报错时回空：这次不计下载、
+         不登记，绝不退回本机匿名 ID 计数——匿名 ID 清数据就变、
+         且与 App 哈希不是同一标识，会让同一台设备被记两次。
+         在线心跳仍用匿名 ID，不受影响。 */
       try{
         if(typeof NB!=="undefined"&&NB.has&&NB.has("getDeviceHash")){
           return Promise.resolve(NB.call("getDeviceHash")).then(function(v){
-            return sanitizeDev(v)||id;
-          },function(){return id});
+            var h=sanitizeDev(v).toLowerCase();
+            return isDevHash(h)?h:"";
+          },function(){return ""});
         }
       }catch(e){}
-      return Promise.resolve(id);
+      return Promise.resolve("");
     }
     try{
       var ver=(typeof APP_VERSION!=="undefined")?String(APP_VERSION):"";
@@ -16619,8 +16631,9 @@ const UPDATE_MIRRORS=[
           var regAt=Number(localStorage.getItem("jqtb_dlDevAt")||0);
           if(regId===dev&&Date.now()-regAt<90*24*3600*1000)return; /* 已登记且未到期 */
           if(countedBefore){
-            /* 老用户补登记 / 标识变更（旧壳匿名 ID 换原生哈希）/ 登记续期：
-               只登记不计数。计数端登记键约 168 天过期，90 天续一次保住去重。 */
+            /* 老用户补登记 / 登记续期：只登记不计数（此处 dev 必为
+               原生哈希，无哈希已在上方 return，网页版不会走到这里）。
+               计数端登记键约 168 天过期，90 天续一次保住去重。 */
             enqueueJob({kind:"register",dev:dev,devDone:0});
           }else{
             /* 全新设备首次打开：队列里先查 info，已登记不计数，
