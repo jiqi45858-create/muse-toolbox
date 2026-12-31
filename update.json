@@ -1,12 +1,12 @@
 {
-  "version": "3.55",
-  "versionCode": 355,
+  "version": "3.56",
+  "versionCode": 356,
   "changelog": {
-    "added": [
-      "新增「网页爬虫」工具（查询类，共 101 个工具）：粘贴公开网页地址一键抓标题/简介/正文/链接/图片，多通道竞速，可连带爬本站链接（深度1层最多10页串行限速），结果可复制、导出 TXT/JSON，历史记录可重爬；只爬公开页面，不绕登录/付费墙/验证码"
-    ],
+    "added": [],
     "removed": [],
-    "fixed": []
+    "fixed": [
+      "影视大全按真机实测改标注：B站按钮标「需装B站App」（移动网页搜得到但不给播）、腾讯/爱奇艺/优酷/芒果标「VIP/试看」、央视频/西瓜标「网页免费看」、咪咕标「免费区网页看」、1905标「部分免费」；新片文案如实说明正规渠道没有免费整片，免费整片只承诺经典整片85部页内直播与平台免费区"
+    ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [

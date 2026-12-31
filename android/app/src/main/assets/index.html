@@ -1113,7 +1113,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.55</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.56</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1183,7 +1183,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.55</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.56</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
@@ -1216,7 +1216,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.55</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.56</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1294,7 +1294,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.55",code:355}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.56",code:356}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2789,7 +2789,7 @@ function initHome(){
   $("#toolCount").textContent=TOOLS.length;
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
-  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.55";
+  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.56";
   document.querySelectorAll("[data-app-ver]").forEach(el=>el.textContent="v"+_ver);
   const _au=$("#aboutUpdate"); if(_au)_au.textContent="检查更新（当前 v"+_ver+"）";
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
@@ -10792,7 +10792,7 @@ async function rssFetchFeed(url){
   for(const fn of attempts){try{return await fn()}catch(e){lastErr=e}}
   throw lastErr||new Error("fail");
 }
-/* ============ 网页爬虫 v3.55 ============
+/* ============ 网页爬虫 v3.56 ============
    只爬公开网页：多条公开 CORS 通道竞速取最快成功的一条
    （2027-01-01 实测 corsproxy.link 最快且内容正确、带跨域头，
    allorigins 能返回但慢，codetabs 当时故障作兜底竞速，
@@ -16227,18 +16227,18 @@ function mvShortItems(list,kind){
     sub:a[1]+(a[4]?" · "+a[4]:""),year:"",rating:"",cover:"",
     genre:a[1],plat:a[2],heat:a[3],eps:a[4],desc:a[5],gi:i%8}));
 }
-/* v3.55 免费平台跳转修复：五个搜索页逐个实测（手机 UA）均 200 直达
+/* v3.56 免费平台跳转修复：五个搜索页逐个实测（手机 UA）均 200 直达
    搜索结果；B站/西瓜改移动版搜索地址少一次跳转。App 内点平台链接
    走原生桥 openUrl 用系统浏览器打开——之前在工具箱 WebView 里打开，
    平台把 WebView 当异常环境，弹下载 App / 充会员落地页甚至白屏；
    系统浏览器有完整登录态与通用链接处理，能直达搜索结果。
    文案如实：各平台都有免费区也有会员片，不承诺新片免费整片。 */
 const MV_FREE_PLATFORMS=[
-  {name:"央视频",desc:"央视官方，全免费无广告，电视剧纪录片晚会都能看",home:"https://www.yangshipin.cn/",search:"https://www.yangshipin.cn/search/result?query="},
-  {name:"西瓜视频",desc:"字节旗下，网页版就能看，大量电影电视剧免费整片",home:"https://m.ixigua.com/",search:"https://m.ixigua.com/ugsearch/"},
-  {name:"哔哩哔哩",desc:"纪录片老剧很多免费，电影区部分需大会员，看免费标识",home:"https://m.bilibili.com/",search:"https://m.bilibili.com/search?keyword="},
-  {name:"咪咕视频",desc:"中国移动旗下，免费区不少，会员片会标会员专享",home:"https://www.miguvideo.com/",search:"https://www.miguvideo.com/p/search.html?keyword="},
-  {name:"1905电影网",desc:"CCTV6 电影频道官网，正版电影，部分免费部分会员",home:"https://www.1905.com/",search:"https://www.1905.com/search/?q="}
+  {name:"央视频",tag:"网页免费看",desc:"央视官方，全免费无广告，电视剧纪录片晚会网页就能看",home:"https://www.yangshipin.cn/",search:"https://www.yangshipin.cn/search/result?query="},
+  {name:"西瓜视频",tag:"网页免费看",desc:"字节旗下，网页版就能播，大量电影电视剧免费整片",home:"https://m.ixigua.com/",search:"https://m.ixigua.com/ugsearch/"},
+  {name:"哔哩哔哩",tag:"需装B站App",desc:"真机实测：移动网页搜得到但不给播，点播放强制打开B站App；装了App再点",home:"https://m.bilibili.com/",search:"https://m.bilibili.com/search?keyword="},
+  {name:"咪咕视频",tag:"免费区网页看",desc:"中国移动旗下，免费区网页能播，会员片标会员专享别点",home:"https://www.miguvideo.com/",search:"https://www.miguvideo.com/p/search.html?keyword="},
+  {name:"1905电影网",tag:"部分免费",desc:"CCTV6 电影频道官网，正版电影，免费的能网页播、会员片有标注",home:"https://www.1905.com/",search:"https://www.1905.com/search/?q="}
 ];
 function mvFreeUrl(plat,title){
   title=String(title||"").trim();
@@ -16587,9 +16587,9 @@ RENDER.movies=body=>{
   sInput.addEventListener("keydown",e=>{if(e.key==="Enter")doSearch(sInput.value)});
   /* ---- 免费看：免费平台入口 + 经典整片聚合 ---- */
   function showFree(){
-    status.textContent="免费正版看 · 五个官方平台免费区 + 经典整片点开直接完整观看";
+    status.textContent="正版平台（按钮已标注网页免费/需装App/部分免费）+ 经典整片页内直接播";
     view.innerHTML="";
-    view.appendChild(el("div","mv-sec","免费正版平台 · 输入片名一键去搜"));
+    view.appendChild(el("div","mv-sec","正版平台 · 输入片名一键去搜（标注以真机实测为准）"));
     const row=el("div","mv-free-search");
     const inp=el("input","input");inp.type="search";
     inp.placeholder="输入想看的片名，如：流浪地球";
@@ -16601,8 +16601,8 @@ RENDER.movies=body=>{
     MV_FREE_PLATFORMS.forEach(plat=>{
       const a=el("a","mv-plat");
       a.target="_blank";a.rel="noopener";
-      a.innerHTML="<b>"+esc(plat.name)+"</b><span>"+esc(plat.desc)+
-        '</span><span class="go">去免费看 →</span>';
+      a.innerHTML="<b>"+esc(plat.name)+" · "+esc(plat.tag||"")+"</b><span>"+esc(plat.desc)+
+        '</span><span class="go">'+esc(plat.tag||"去看")+' →</span>';
       a.onclick=()=>{const q=inp.value.trim();
         if(q)pushHist({key:"free:"+q,title:q,sub:"免费平台搜索"},"去"+plat.name+"搜《"+q+"》")};
       mvWireExternal(a,()=>mvFreeUrl(plat,inp.value));
@@ -16613,7 +16613,7 @@ RENDER.movies=body=>{
     inp.addEventListener("input",syncLinks);
     syncLinks();
     view.appendChild(plats);
-    view.appendChild(el("p","hint","输入片名后点平台，用系统浏览器直达该平台搜索结果（App 里打开容易被平台拦去下载/充会员，所以改走浏览器）。各平台都有免费区、也有会员片：带「免费」标识的点开就能看，标会员的是平台收费片。院线新片要等下线后才可能进免费区。"));
+    view.appendChild(el("p","hint","按钮上已写清：网页免费看的点开就能播；B站移动网页不给播、需装B站App；咪咕/1905 只有免费区能播、会员片有标注。院线新片正规渠道没有免费整片，只能看预告或去正版平台（多为VIP/试看），别被「免费看新片」的站骗。"));
     view.appendChild(el("div","mv-sec","经典整片 · "+MV_CLASSICS.length+" 部点开直接完整观看"));
     view.appendChild(gridOf(classicItems()));
     view.appendChild(el("p","hint","以上均为公共领域（公版）电影与免费共享作品，来自 archive.org 公版馆藏，可免费完整观看；多为原声，默片无对白。"));
@@ -17290,10 +17290,10 @@ RENDER.movies=body=>{
     ops.appendChild(dbLink);
     view.appendChild(ops);
     /* 免费正版看：放预告片之前，先给能看正片的入口 */
-    view.appendChild(el("div","mv-sec","免费正版看 · 点平台直接搜这部片"));
+    view.appendChild(el("div","mv-sec","正版平台搜这部片 · 按钮已标注能不能直接播"));
     const freeRow=el("div","mv-chips");
     MV_FREE_PLATFORMS.forEach(plat=>{
-      const b=el("a","chip",esc(plat.name)+" 免费看 ▶");
+      const b=el("a","chip",esc(plat.name)+" "+esc(plat.tag||"")+" ▶");
       b.href=mvFreeUrl(plat,full.title);
       b.target="_blank";b.rel="noopener";b.style.textDecoration="none";
       b.onclick=()=>pushHist(full,"去"+plat.name+"免费看");
@@ -17301,7 +17301,7 @@ RENDER.movies=body=>{
       freeRow.appendChild(b);
     });
     view.appendChild(freeRow);
-    view.appendChild(el("p","hint","点平台用系统浏览器直达搜索《"+esc(full.title)+"》（App 内打开容易被平台拦去下载/充会员）。各平台都有免费区也有会员片，带「免费」标识的直接看；这部若是院线新片，免费区暂时没有属正常。"));
+    view.appendChild(el("p","hint","《"+esc(full.title)+"》若是院线新片，正规渠道没有免费整片：下面平台要么免费区暂时没有、要么VIP/试看，按钮已标注。能直接完整看的免费整片在「经典整片」85 部公版片里，页内点开就播。"));
     /* 预告片 */
     const trailers=(d.trailers||[]).filter(t=>t.video_url);
     if(trailers.length){
@@ -17369,7 +17369,7 @@ RENDER.movies=body=>{
       vendors.forEach(v=>{
         const scheme=String(v.uri).split(":")[0];
         const name=MV_VENDOR_NAMES[scheme]||"正版平台";
-        const b=el("a","chip",esc(name)+" ▶");
+        const b=el("a","chip",esc(name)+" 打开App看 ▶");
         b.href=v.uri;b.style.textDecoration="none";
         b.onclick=()=>{
           pushHist(full,"去"+name+"看正片");
@@ -17378,16 +17378,16 @@ RENDER.movies=body=>{
         row.appendChild(b);
       });
       view.appendChild(row);
-      view.appendChild(el("p","hint","点平台名跳到对应 App 看正片；没装 App 时在应用商店搜平台名安装，或在平台网页搜片名。"));
+      view.appendChild(el("p","hint","点平台名跳到对应 App 看正片（多为VIP片、可能只有试看）；没装 App 时别硬装，用上面标「网页免费看」的平台或经典整片。"));
     }else{
-      view.appendChild(el("div","mv-sec","正版观看平台"));
+      view.appendChild(el("div","mv-sec","付费平台（VIP/试看）"));
       const row=el("div","mv-chips");
-      [["腾讯视频","https://v.qq.com/x/search/?q="],
-       ["爱奇艺","https://so.iqiyi.com/so/q_"],
-       ["优酷","https://so.youku.com/search_video/q_"],
-       ["芒果TV","https://so.mgtv.com/so/k-"],
-       ["哔哩哔哩","https://m.bilibili.com/search?keyword="]].forEach(pair=>{
-        const b=el("a","chip",esc(pair[0])+" 搜片名 ▶");
+      [["腾讯视频 VIP/试看","https://v.qq.com/x/search/?q="],
+       ["爱奇艺 VIP/试看","https://so.iqiyi.com/so/q_"],
+       ["优酷 VIP/试看","https://so.youku.com/search_video/q_"],
+       ["芒果TV VIP/试看","https://so.mgtv.com/so/k-"],
+       ["哔哩哔哩 需装App","https://m.bilibili.com/search?keyword="]].forEach(pair=>{
+        const b=el("a","chip",esc(pair[0])+" ▶");
         b.href=pair[1]+encodeURIComponent(full.title);
         b.target="_blank";b.rel="noopener";b.style.textDecoration="none";
         b.onclick=()=>pushHist(full,"去"+pair[0]+"搜正片");
@@ -17395,7 +17395,7 @@ RENDER.movies=body=>{
         row.appendChild(b);
       });
       view.appendChild(row);
-      view.appendChild(el("p","hint","点平台名打开对应平台并自动搜片名，有正版资源就能直接看；院线新片可能要等上线。"));
+      view.appendChild(el("p","hint","这几个是付费平台：新片多为VIP、只给几分钟试看（真机实测腾讯视频如此），按钮已标注。想免费完整看，去上面标「网页免费看」的平台找免费区，或看经典整片。"));
     }
     /* 简介与演职 */
     if(d.intro){
@@ -17596,7 +17596,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.55】LX 工作室出品，一个应用装下 101 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.56】LX 工作室出品，一个应用装下 101 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17654,8 +17654,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.55";
-const APP_VERSION_CODE=355;
+const APP_VERSION="3.56";
+const APP_VERSION_CODE=356;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
