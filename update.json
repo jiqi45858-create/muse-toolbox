@@ -1,13 +1,12 @@
 {
-  "version": "3.52",
-  "versionCode": 352,
+  "version": "3.53",
+  "versionCode": 353,
   "changelog": {
-    "added": [],
+    "added": [
+      "图片压缩升级批量处理：一次多选 JPG/PNG/WebP，质量、最大宽度、输出格式（JPG/PNG/WebP）可调，逐张显示原大小到压缩后大小和节省比例，单张保存或全部保存，本地处理不上传"
+    ],
     "removed": [],
-    "fixed": [
-      "壁纸封面修复：封面与点开的原图同一张同一构图，不再出现黑块、纯色块和局部放大封面",
-      "已缓存的错误封面自动清掉重新加载，壁纸速度优化保留"
-    ]
+    "fixed": []
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [
