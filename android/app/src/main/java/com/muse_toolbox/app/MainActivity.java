@@ -47,6 +47,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
+import android.webkit.WebResourceRequest;
 import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -96,7 +97,36 @@ public class MainActivity extends Activity {
         ws.setBuiltInZoomControls(false);
         ws.setDisplayZoomControls(false);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
-        web.setWebViewClient(new WebViewClient());
+        // v3.54 外链处理：影视平台等 http(s) 外链不在 WebView 里打开
+        // （平台把 WebView 当异常环境，弹下载/充会员落地页甚至白屏），
+        // 改交系统浏览器直达；App scheme（miguvideo://、bilibili:// 等）
+        // 尝试拉起对应 App，没装就提示，不再报网页错误页。
+        web.setWebViewClient(new WebViewClient(){
+            @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){
+                try{
+                    Uri u=req.getUrl();
+                    if(u==null)return false;
+                    String scheme=u.getScheme()==null?"":u.getScheme().toLowerCase();
+                    if("file".equals(scheme)||"about".equals(scheme)||"data".equals(scheme)||"blob".equals(scheme))
+                        return false;
+                    if("http".equals(scheme)||"https".equals(scheme)){
+                        if(!req.isForMainFrame())return false;
+                        Intent i=new Intent(Intent.ACTION_VIEW,u);
+                        i.addCategory(Intent.CATEGORY_BROWSABLE);
+                        startActivity(i);
+                        return true;
+                    }
+                    try{
+                        Intent i=new Intent(Intent.ACTION_VIEW,u);
+                        i.addCategory(Intent.CATEGORY_BROWSABLE);
+                        startActivity(i);
+                    }catch(Exception e){
+                        Toast.makeText(MainActivity.this,"没装这个平台的 App，用上面的免费平台在浏览器看",Toast.LENGTH_SHORT).show();
+                    }
+                    return true;
+                }catch(Exception e){ return false; }
+            }
+        });
         web.setWebChromeClient(new WebChromeClient(){
             @Override public void onPermissionRequest(final PermissionRequest request){
                 // v3.43 分贝仪：网页 getUserMedia 的音频捕获请求转发到系统运行时权限。
