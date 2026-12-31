@@ -1113,7 +1113,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.54</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.55</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1183,7 +1183,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.54</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.55</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
@@ -1216,7 +1216,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.54</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.55</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1294,7 +1294,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.54",code:354}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.55",code:355}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2629,6 +2629,7 @@ const TOOLS=[
  {id:"pdf",name:"PDF 工具",cat:"office",glyph:"档",desc:"图片转 PDF，PDF 预览"},
  {id:"chip",name:"芯片排行",cat:"device",glyph:"芯",desc:"2026 全部芯片天梯，搜索对比"},
  {id:"rss",name:"RSS 阅读",cat:"query",glyph:"订",desc:"订阅源阅读，可自定义"},
+ {id:"crawler",name:"网页爬虫",cat:"query",glyph:"爬",desc:"抓公开网页标题正文链接图片，可连带爬本站"},
  {id:"hotsearch",name:"热搜榜",cat:"query",glyph:"热",desc:"微博知乎百度等热搜"},
  {id:"battery",name:"电池信息",cat:"device",glyph:"电",desc:"实时电量、预计充满与健康度估算"},
  {id:"meihua",name:"梅花易数",cat:"fun",glyph:"梅",desc:"时间数字起卦，体用解读"},
@@ -2788,7 +2789,7 @@ function initHome(){
   $("#toolCount").textContent=TOOLS.length;
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
-  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.54";
+  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.55";
   document.querySelectorAll("[data-app-ver]").forEach(el=>el.textContent="v"+_ver);
   const _au=$("#aboutUpdate"); if(_au)_au.textContent="检查更新（当前 v"+_ver+"）";
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
@@ -10791,6 +10792,208 @@ async function rssFetchFeed(url){
   for(const fn of attempts){try{return await fn()}catch(e){lastErr=e}}
   throw lastErr||new Error("fail");
 }
+/* ============ 网页爬虫 v3.55 ============
+   只爬公开网页：多条公开 CORS 通道竞速取最快成功的一条
+   （2027-01-01 实测 corsproxy.link 最快且内容正确、带跨域头，
+   allorigins 能返回但慢，codetabs 当时故障作兜底竞速，
+   直连作最后尝试；whateverorigin 只回自己主页已排除）。
+   不绕登录/付费墙/验证码，不做平台视频解析下载。
+   连带爬本站链接：深度 1 层、最多 10 页、串行间隔限速。 */
+const CR_CHANNELS=[
+  {name:"corsproxy.link",url:u=>"https://corsproxy.link/?"+u},
+  {name:"allorigins",url:u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u)},
+  {name:"codetabs",url:u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)},
+  {name:"直连",url:u=>u}
+];
+function crNormalizeUrl(raw){
+  let u=String(raw||"").trim();
+  if(!u)return "";
+  if(!/^https?:\/\//i.test(u))u="https://"+u;
+  try{const p=new URL(u);if(p.protocol!=="http:"&&p.protocol!=="https:")return "";return p.href}catch(e){return ""}
+}
+async function crFetchHtml(url){
+  const attempts=CR_CHANNELS.map((ch,i)=>new Promise((resolve,reject)=>{
+    setTimeout(async()=>{
+      const ctl=("AbortController" in window)?new AbortController():null;
+      const timer=ctl?setTimeout(()=>{try{ctl.abort()}catch(e){}},16000):0;
+      try{
+        let r;
+        try{r=await fetch(ch.url(url),ctl?{signal:ctl.signal}:undefined)}
+        catch(e){if(e&&e.name==="TypeError")r=await fetch(ch.url(url));else throw e}
+        clearTimeout(timer);
+        if(!r.ok)throw new Error("http "+r.status);
+        const text=await r.text();
+        if(!text||text.length<20)throw new Error("empty");
+        resolve({html:text,channel:ch.name});
+      }catch(e){clearTimeout(timer);reject(e)}
+    },i*700);
+  }));
+  try{return await Promise.any(attempts)}
+  catch(e){throw new Error("all channels failed")}
+}
+function crParsePage(html,baseUrl){
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const title=(doc.querySelector("title")?.textContent||"").trim();
+  const meta=doc.querySelector('meta[name="description"]')||doc.querySelector('meta[property="og:description"]');
+  const desc=(meta?.getAttribute("content")||"").trim();
+  doc.querySelectorAll("script,style,noscript,iframe,svg,header,footer,nav,form").forEach(n=>n.remove());
+  const main=doc.querySelector("article")||doc.querySelector("main")||doc.body;
+  let text="";
+  if(main){
+    main.querySelectorAll("p,h1,h2,h3,h4,li,blockquote,pre,td").forEach(n=>{
+      const t=(n.textContent||"").replace(/\s+/g," ").trim();
+      if(t.length>=2)text+=t+"\n";
+    });
+    if(text.trim().length<80)text=(main.textContent||"").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
+  }
+  const links=[],seenL=new Set();
+  doc.querySelectorAll("a[href]").forEach(a=>{
+    try{
+      const href=new URL(a.getAttribute("href"),baseUrl).href;
+      if(!/^https?:/.test(href)||seenL.has(href))return;
+      seenL.add(href);
+      links.push({text:(a.textContent||"").replace(/\s+/g," ").trim().slice(0,80)||href,url:href});
+    }catch(e){}
+  });
+  const images=[],seenI=new Set();
+  doc.querySelectorAll("img").forEach(img=>{
+    const src=img.getAttribute("src")||img.getAttribute("data-src")||img.getAttribute("data-original")||"";
+    if(!src||src.startsWith("data:"))return;
+    try{
+      const href=new URL(src,baseUrl).href;
+      if(seenI.has(href))return;
+      seenI.add(href);
+      images.push({url:href,alt:(img.getAttribute("alt")||"").trim().slice(0,60)});
+    }catch(e){}
+  });
+  return {url:baseUrl,title:title||baseUrl,desc,text:text.trim().slice(0,60000),
+    links:links.slice(0,300),images:images.slice(0,200)};
+}
+RENDER.crawler=body=>{
+  let results=[],busy=false;
+  const head=card(body,'<h3 style="margin:0 0 6px;font-size:16.5px">网页爬虫 · 只爬公开网页</h3>'+
+    '<p class="hint" style="margin:0 0 10px">粘贴公开网页地址，一键抓标题、正文、链接和图片。需要登录、付费或验证码的页面抓不到，也不会绕过；请遵守目标站规则，别高频抓同一站。</p>');
+  const inp=el("input","input");inp.type="url";inp.placeholder="如：example.com 或 https://zh.wikipedia.org/wiki/爬虫";
+  inp.autocomplete="off";inp.style.marginBottom="10px";head.appendChild(inp);
+  const optRow=el("label","hint");optRow.style.cssText="display:flex;gap:8px;align-items:center;margin:0 0 12px";
+  const deep=el("input");deep.type="checkbox";
+  optRow.appendChild(deep);
+  optRow.appendChild(el("span","","连带爬本站链接（深度 1 层，最多 10 页，串行限速）"));
+  head.appendChild(optRow);
+  const goBtn=el("button","btn primary block","开始爬取");head.appendChild(goBtn);
+  const status=el("p","hint","");head.appendChild(status);
+  const histCard=card(body);const outCard=card(body);outCard.style.display="none";
+
+  function hist(){const h=store.get("crawlerHist",[]);return Array.isArray(h)?h:[]}
+  function renderHist(){
+    const h=hist();
+    histCard.innerHTML='<h3 style="margin:0 0 8px;font-size:16.5px">历史记录</h3>';
+    if(!h.length){histCard.appendChild(el("p","hint","还没有爬过，爬完的地址会记在这里，可一键重爬。"));return}
+    h.forEach((u,i)=>{
+      const row=el("div","x32-row",'<div class="x32-main"><b>'+esc(u)+'</b></div>');
+      const again=el("button","btn small","重爬");
+      again.onclick=()=>{inp.value=u;run()};
+      const del=el("button","btn small","删除");
+      del.onclick=()=>{const a=hist();a.splice(i,1);store.set("crawlerHist",a);renderHist()};
+      row.appendChild(again);row.appendChild(del);histCard.appendChild(row);
+    });
+  }
+  function pageText(p){
+    return "【"+p.title+"】\n"+p.url+(p.desc?"\n简介："+p.desc:"")+
+      "\n\n正文：\n"+(p.text||"（没抓到正文）")+
+      "\n\n链接（"+p.links.length+"）：\n"+p.links.map(l=>l.text+" "+l.url).join("\n")+
+      "\n\n图片（"+p.images.length+"）：\n"+p.images.map(i=>i.url).join("\n");
+  }
+  function renderResults(channel){
+    outCard.style.display="";
+    outCard.innerHTML='<h3 style="margin:0 0 4px;font-size:16.5px">爬取结果 · '+results.length+' 页</h3>'+
+      '<p class="hint" style="margin:0 0 10px">通道：'+esc(channel)+' · 共抓到链接 '+
+      results.reduce((n,p)=>n+p.links.length,0)+' 条、图片 '+
+      results.reduce((n,p)=>n+p.images.length,0)+' 张</p>';
+    const ops=el("div","chips");
+    const cp=el("button","chip","复制全部结果");
+    cp.onclick=()=>copyText(results.map(pageText).join("\n\n-----\n\n"),"结果已复制");
+    const exTxt=el("button","chip","导出 TXT");
+    exTxt.onclick=()=>NB.saveText(results.map(pageText).join("\n\n-----\n\n"),"爬虫结果.txt");
+    const exJson=el("button","chip","导出 JSON");
+    exJson.onclick=()=>NB.saveText(JSON.stringify(results,null,2),"爬虫结果.json","application/json;charset=utf-8");
+    ops.appendChild(cp);ops.appendChild(exTxt);ops.appendChild(exJson);
+    outCard.appendChild(ops);
+    results.forEach(p=>{
+      const sec=el("div","");
+      sec.innerHTML='<h4 style="margin:16px 0 2px;font-size:15.5px">'+esc(p.title)+'</h4>'+
+        '<p class="hint" style="margin:0 0 6px;word-break:break-all">'+esc(p.url)+'</p>'+
+        (p.desc?'<p class="hint" style="margin:0 0 6px">'+esc(p.desc)+'</p>':"");
+      const ta=el("textarea","input");ta.readOnly=true;ta.rows=8;
+      ta.value=p.text||"（没抓到正文，可能是脚本渲染的页面）";
+      sec.appendChild(ta);
+      if(p.images.length){
+        sec.appendChild(el("p","hint","图片 "+p.images.length+" 张（点开大图，长按或点保存）"));
+        const grid=el("div","");grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
+        p.images.slice(0,60).forEach(im=>{
+          const cell=el("div","");
+          const img=el("img");img.src=im.url;img.alt=im.alt;img.loading="lazy";
+          img.style.cssText="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--surface)";
+          img.onclick=()=>{if(typeof mvOpenExternal==="function"&&mvOpenExternal(im.url))return;window.open(im.url,"_blank","noopener")};
+          const sv=el("button","btn small block","保存");
+          sv.onclick=async()=>{try{const b=await (await fetch(im.url)).blob();NB.saveBlob(b,"crawler-"+Date.now()+".jpg")}catch(e){copyText(im.url,"图片直连被拦，地址已复制")}};
+          cell.appendChild(img);cell.appendChild(sv);grid.appendChild(cell);
+        });
+        sec.appendChild(grid);
+      }
+      if(p.links.length){
+        sec.appendChild(el("p","hint","链接 "+p.links.length+" 条（点开 / 复制）"));
+        p.links.slice(0,80).forEach(l=>{
+          const row=el("div","x32-row",'<div class="x32-main"><b>'+esc(l.text)+'</b><span>'+esc(l.url)+'</span></div>');
+          const open=el("button","btn small","打开");
+          open.onclick=()=>{if(typeof mvOpenExternal==="function"&&mvOpenExternal(l.url))return;window.open(l.url,"_blank","noopener")};
+          const cp2=el("button","btn small","复制");
+          cp2.onclick=()=>copyText(l.url,"链接已复制");
+          row.appendChild(open);row.appendChild(cp2);sec.appendChild(row);
+        });
+      }
+      outCard.appendChild(sec);
+    });
+  }
+  async function run(){
+    if(busy)return;
+    const url=crNormalizeUrl(inp.value);
+    if(!url){toast("先粘贴一个公开网页地址");return}
+    busy=true;goBtn.disabled=true;goBtn.textContent="爬取中…";
+    status.textContent="正在抓 "+url+" …";
+    try{
+      const first=await crFetchHtml(url);
+      results=[crParsePage(first.html,url)];
+      let channel=first.channel;
+      if(deep.checked){
+        const host=new URL(url).host;
+        const queue=[...new Set(results[0].links.map(l=>l.url)
+          .filter(u=>{try{return new URL(u).host===host&&u!==url}catch(e){return false}}))].slice(0,9);
+        for(const u of queue){
+          status.textContent="连带爬取 "+(results.length+1)+"/"+(queue.length+1)+"："+u;
+          await new Promise(r=>setTimeout(r,900));
+          try{
+            const got=await crFetchHtml(u);
+            results.push(crParsePage(got.html,u));
+          }catch(e){/* 单页失败跳过，不拖垮整批 */}
+        }
+        channel+="（连带 "+results.length+" 页）";
+      }
+      const h=[url].concat(hist().filter(u=>u!==url)).slice(0,20);
+      store.set("crawlerHist",h);renderHist();
+      status.textContent="完成："+results.length+" 页，标题「"+results[0].title+"」，链接 "+
+        results.reduce((n,p)=>n+p.links.length,0)+" 条，图片 "+
+        results.reduce((n,p)=>n+p.images.length,0)+" 张。";
+      renderResults(channel);
+    }catch(e){
+      status.textContent="抓取失败：所有通道都没拿到这个页面。该站可能拦截抓取、需要登录/验证码，或地址不对。换个公开页面试试。";
+      toast("抓取失败，换个公开页面试试");
+    }finally{busy=false;goBtn.disabled=false;goBtn.textContent="开始爬取"}
+  }
+  goBtn.onclick=run;
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+  renderHist();
+};
 RENDER.rss=body=>{
   let custom=store.get("rssFeeds",[]);
   if(!Array.isArray(custom))custom=[];
@@ -16024,7 +16227,7 @@ function mvShortItems(list,kind){
     sub:a[1]+(a[4]?" · "+a[4]:""),year:"",rating:"",cover:"",
     genre:a[1],plat:a[2],heat:a[3],eps:a[4],desc:a[5],gi:i%8}));
 }
-/* v3.54 免费平台跳转修复：五个搜索页逐个实测（手机 UA）均 200 直达
+/* v3.55 免费平台跳转修复：五个搜索页逐个实测（手机 UA）均 200 直达
    搜索结果；B站/西瓜改移动版搜索地址少一次跳转。App 内点平台链接
    走原生桥 openUrl 用系统浏览器打开——之前在工具箱 WebView 里打开，
    平台把 WebView 当异常环境，弹下载 App / 充会员落地页甚至白屏；
@@ -17393,7 +17596,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.54】LX 工作室出品，一个应用装下 100 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.55】LX 工作室出品，一个应用装下 101 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17451,8 +17654,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.54";
-const APP_VERSION_CODE=354;
+const APP_VERSION="3.55";
+const APP_VERSION_CODE=355;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);

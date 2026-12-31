@@ -1,14 +1,12 @@
 {
-  "version": "3.54",
-  "versionCode": 354,
+  "version": "3.55",
+  "versionCode": 355,
   "changelog": {
     "added": [
-      "公版经典整片扩到 85 部：新增福尔摩斯二世、不死之脑、最后一面、岳父大人、乞力马扎罗的雪、隐形幽灵、至尊神探大战怪人、蜘蛛女，点开页内直接完整观看"
+      "新增「网页爬虫」工具（查询类，共 101 个工具）：粘贴公开网页地址一键抓标题/简介/正文/链接/图片，多通道竞速，可连带爬本站链接（深度1层最多10页串行限速），结果可复制、导出 TXT/JSON，历史记录可重爬；只爬公开页面，不绕登录/付费墙/验证码"
     ],
     "removed": [],
-    "fixed": [
-      "影视大全免费正版平台跳转修复：央视频/西瓜/B站/咪咕/1905 改移动版搜索地址，App 内点平台改用系统浏览器直达搜索结果，不再被平台拦去下载 App/充会员落地页或白屏；正版平台 App 跳转没装时给提示不再报错误页；平台文案如实标注免费区与会员片"
-    ]
+    "fixed": []
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [
