@@ -5,7 +5,7 @@
     "added": [],
     "removed": [],
     "fixed": [
-      "网页爬虫封面图修复：补抓 og:image/twitter:image/video poster/JSON-LD 封面、网站图标和懒加载图片，封面排最前并标注「封面」，点开可看可保存"
+      "网页爬虫图片修复：补抓 og:image/twitter:image/video poster/JSON-LD 封面、网站图标和懒加载图片，多张照片合并去重成网格展示，封面排最前标注「封面」，每张可点开/保存并新增「全部保存」，连带爬的图片合并标注来源页"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

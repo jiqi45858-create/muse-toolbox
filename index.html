@@ -1645,12 +1645,12 @@ const NB=(()=>{
   function anchorDownload(url,name){
     const a=el("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   }
-  async function saveBlob(blob,name){
+  async function saveBlob(blob,name,quiet){
     if(has("saveFile")){
       try{
         const b64=await blobToBase64(blob);
         const r=await call("saveFile",name,blob.type||"application/octet-stream",b64);
-        if(r!==false){toast("已保存到手机："+name);return "native"}
+        if(r!==false){if(!quiet)toast("已保存到手机："+name);return "native"}
       }catch(e){}
     }
     const url=URL.createObjectURL(blob);anchorDownload(url,name);
@@ -10888,8 +10888,10 @@ function crParsePage(html,baseUrl){
     if(!src||src.startsWith("data:")||src.startsWith("blob:"))return;
     try{
       const href=new URL(src,baseUrl).href;
-      if(!/^https?:/.test(href)||seenI.has(href))return;
-      seenI.add(href);
+      if(!/^https?:/.test(href))return;
+      const key=href.replace(/([?&])utm_[^=&]+=[^&]*&?/g,"$1").replace(/[?&]$/,"");
+      if(seenI.has(key))return;
+      seenI.add(key);
       const im={url:href,alt:(alt||"").trim().slice(0,60)};
       if(tag)im.tag=tag;
       images.push(im);
@@ -10969,6 +10971,52 @@ RENDER.crawler=body=>{
     exJson.onclick=()=>NB.saveText(JSON.stringify(results,null,2),"爬虫结果.json","application/json;charset=utf-8");
     ops.appendChild(cp);ops.appendChild(exTxt);ops.appendChild(exJson);
     outCard.appendChild(ops);
+    /* 多张照片：所有页图片合并去重，封面排最前，标注来源页，可全部保存 */
+    const allImgs=[],seenAll=new Set();
+    results.forEach(p=>p.images.forEach(im=>{
+      if(seenAll.has(im.url))return;seenAll.add(im.url);
+      allImgs.push({url:im.url,alt:im.alt,tag:im.tag,from:p.title,fromUrl:p.url});
+    }));
+    allImgs.sort((a,b)=>(a.tag==="封面"?0:1)-(b.tag==="封面"?0:1));
+    if(allImgs.length){
+      const imgSec=el("div","");
+      imgSec.appendChild(el("p","hint","图片 "+allImgs.length+" 张（封面排最前，点开大图，每张可保存）"));
+      const allBtn=el("button","chip","全部保存（"+allImgs.length+" 张）");
+      const imgStatus=el("p","hint","");
+      allBtn.onclick=async()=>{
+        if(allBtn.disabled)return;allBtn.disabled=true;
+        let ok=0,fail=0;
+        for(let i=0;i<allImgs.length;i++){
+          imgStatus.textContent="正在保存 "+(i+1)+"/"+allImgs.length+" …";
+          try{
+            const b=await (await fetch(allImgs[i].url)).blob();
+            const ext=(allImgs[i].url.match(/\.(jpe?g|png|webp|gif|svg)(\?|$)/i)||[])[1]||"jpg";
+            await NB.saveBlob(b,"crawler-"+(i+1)+"-"+Date.now()+"."+ext.toLowerCase(),true);ok++;
+          }catch(e){fail++}
+          await new Promise(r=>setTimeout(r,350));
+        }
+        imgStatus.textContent="全部保存完成：成功 "+ok+" 张"+(fail?"，失败 "+fail+" 张（图片直连被拦，可点开大图长按保存）":"")+"。";
+        toast("图片保存完成 "+ok+"/"+allImgs.length);
+        allBtn.disabled=false;
+      };
+      imgSec.appendChild(allBtn);imgSec.appendChild(imgStatus);
+      const grid=el("div","");grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
+      allImgs.slice(0,120).forEach(im=>{
+        const cell=el("div","");
+        const img=el("img");img.src=im.url;img.alt=im.alt;img.loading="lazy";
+        img.style.cssText="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--surface)";
+        img.onclick=()=>{if(typeof mvOpenExternal==="function"&&mvOpenExternal(im.url))return;window.open(im.url,"_blank","noopener")};
+        cell.appendChild(img);
+        const lab=[im.tag,results.length>1?("来自："+im.from):""].filter(Boolean).join(" · ");
+        if(lab){const d=el("div","hint",lab);d.style.cssText="font-size:11px;word-break:break-all";cell.appendChild(d)}
+        const sv=el("button","btn small block","保存");
+        sv.onclick=async()=>{try{const b=await (await fetch(im.url)).blob();NB.saveBlob(b,"crawler-"+Date.now()+".jpg")}catch(e){copyText(im.url,"图片直连被拦，地址已复制")}};
+        cell.appendChild(sv);grid.appendChild(cell);
+      });
+      imgSec.appendChild(grid);
+      if(allImgs.length>120)imgSec.appendChild(el("p","hint","只显示前 120 张，全部保存会保存全部 "+allImgs.length+" 张。"));
+      outCard.appendChild(imgSec);
+    }
     results.forEach(p=>{
       const sec=el("div","");
       sec.innerHTML='<h4 style="margin:16px 0 2px;font-size:15.5px">'+esc(p.title)+'</h4>'+
@@ -10977,22 +11025,6 @@ RENDER.crawler=body=>{
       const ta=el("textarea","input");ta.readOnly=true;ta.rows=8;
       ta.value=p.text||"（没抓到正文，可能是脚本渲染的页面）";
       sec.appendChild(ta);
-      if(p.images.length){
-        sec.appendChild(el("p","hint","图片 "+p.images.length+" 张（点开大图，长按或点保存）"));
-        const grid=el("div","");grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
-        p.images.slice(0,60).forEach(im=>{
-          const cell=el("div","");
-          const img=el("img");img.src=im.url;img.alt=im.alt;img.loading="lazy";
-          img.style.cssText="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--surface)";
-          img.onclick=()=>{if(typeof mvOpenExternal==="function"&&mvOpenExternal(im.url))return;window.open(im.url,"_blank","noopener")};
-          const sv=el("button","btn small block","保存");
-          sv.onclick=async()=>{try{const b=await (await fetch(im.url)).blob();NB.saveBlob(b,"crawler-"+Date.now()+".jpg")}catch(e){copyText(im.url,"图片直连被拦，地址已复制")}};
-          cell.appendChild(img);
-          if(im.tag)cell.appendChild(el("div","hint",im.tag));
-          cell.appendChild(sv);grid.appendChild(cell);
-        });
-        sec.appendChild(grid);
-      }
       if(p.links.length){
         sec.appendChild(el("p","hint","链接 "+p.links.length+" 条（点开 / 复制）"));
         p.links.slice(0,80).forEach(l=>{
