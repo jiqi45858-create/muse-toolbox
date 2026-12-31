@@ -6,8 +6,8 @@ android {
         applicationId "com.muse_toolbox.app"
         minSdk 24
         targetSdk 35
-        versionCode 356
-        versionName "3.56"
+        versionCode 357
+        versionName "3.57"
     }
     signingConfigs {
         release {

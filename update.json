@@ -1,11 +1,11 @@
 {
-  "version": "3.56",
-  "versionCode": 356,
+  "version": "3.57",
+  "versionCode": 357,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "影视大全按真机实测改标注：B站按钮标「需装B站App」（移动网页搜得到但不给播）、腾讯/爱奇艺/优酷/芒果标「VIP/试看」、央视频/西瓜标「网页免费看」、咪咕标「免费区网页看」、1905标「部分免费」；新片文案如实说明正规渠道没有免费整片，免费整片只承诺经典整片85部页内直播与平台免费区"
+      "网页爬虫封面图修复：补抓 og:image/twitter:image/video poster/JSON-LD 封面、网站图标和懒加载图片，封面排最前并标注「封面」，点开可看可保存"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",

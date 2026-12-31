@@ -1113,7 +1113,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.56</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.57</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1183,7 +1183,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.56</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.57</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
@@ -1216,7 +1216,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.56</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.57</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1294,7 +1294,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.56",code:356}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.57",code:357}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2789,7 +2789,7 @@ function initHome(){
   $("#toolCount").textContent=TOOLS.length;
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
-  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.56";
+  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.57";
   document.querySelectorAll("[data-app-ver]").forEach(el=>el.textContent="v"+_ver);
   const _au=$("#aboutUpdate"); if(_au)_au.textContent="检查更新（当前 v"+_ver+"）";
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
@@ -10792,7 +10792,7 @@ async function rssFetchFeed(url){
   for(const fn of attempts){try{return await fn()}catch(e){lastErr=e}}
   throw lastErr||new Error("fail");
 }
-/* ============ 网页爬虫 v3.56 ============
+/* ============ 网页爬虫 v3.57 ============
    只爬公开网页：多条公开 CORS 通道竞速取最快成功的一条
    （2027-01-01 实测 corsproxy.link 最快且内容正确、带跨域头，
    allorigins 能返回但慢，codetabs 当时故障作兜底竞速，
@@ -10836,6 +10836,34 @@ function crParsePage(html,baseUrl){
   const title=(doc.querySelector("title")?.textContent||"").trim();
   const meta=doc.querySelector('meta[name="description"]')||doc.querySelector('meta[property="og:description"]');
   const desc=(meta?.getAttribute("content")||"").trim();
+  /* 封面图：很多页面（如 t.me 分享页）正文里没有 img，封面只在 og:image 等 meta 里，
+     必须在删 script 之前先抓 meta/link/video poster/JSON-LD */
+  const coverUrls=[],iconUrls=[];
+  const pushMeta=(sel,arr)=>doc.querySelectorAll(sel).forEach(n=>{
+    const v=(n.getAttribute("content")||n.getAttribute("href")||"").trim();
+    if(v)arr.push(v);
+  });
+  pushMeta('meta[property="og:image"],meta[property="og:image:url"],meta[property="og:image:secure_url"]',coverUrls);
+  pushMeta('meta[name="twitter:image"],meta[name="twitter:image:src"],meta[property="twitter:image"]',coverUrls);
+  pushMeta('meta[itemprop="image"],meta[name="thumbnail"],link[rel="image_src"]',coverUrls);
+  doc.querySelectorAll("video[poster]").forEach(v=>{const x=(v.getAttribute("poster")||"").trim();if(x)coverUrls.push(x)});
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(sc=>{
+    try{
+      const walk=o=>{
+        if(!o||typeof o!=="object")return;
+        if(Array.isArray(o)){o.forEach(walk);return}
+        const im=o.image;
+        if(typeof im==="string")coverUrls.push(im);
+        else if(Array.isArray(im))im.forEach(x=>{if(typeof x==="string")coverUrls.push(x);else if(x&&typeof x.url==="string")coverUrls.push(x.url)});
+        else if(im&&typeof im.url==="string")coverUrls.push(im.url);
+        Object.keys(o).forEach(k=>{if(k!=="image")walk(o[k])});
+      };
+      walk(JSON.parse(sc.textContent||"null"));
+    }catch(e){}
+  });
+  doc.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="apple-touch-icon-precomposed"],link[rel="shortcut icon"]').forEach(n=>{
+    const v=(n.getAttribute("href")||"").trim();if(v)iconUrls.push(v);
+  });
   doc.querySelectorAll("script,style,noscript,iframe,svg,header,footer,nav,form").forEach(n=>n.remove());
   const main=doc.querySelector("article")||doc.querySelector("main")||doc.body;
   let text="";
@@ -10856,16 +10884,38 @@ function crParsePage(html,baseUrl){
     }catch(e){}
   });
   const images=[],seenI=new Set();
-  doc.querySelectorAll("img").forEach(img=>{
-    const src=img.getAttribute("src")||img.getAttribute("data-src")||img.getAttribute("data-original")||"";
-    if(!src||src.startsWith("data:"))return;
+  const addImage=(src,alt,tag)=>{
+    if(!src||src.startsWith("data:")||src.startsWith("blob:"))return;
     try{
       const href=new URL(src,baseUrl).href;
-      if(seenI.has(href))return;
+      if(!/^https?:/.test(href)||seenI.has(href))return;
       seenI.add(href);
-      images.push({url:href,alt:(img.getAttribute("alt")||"").trim().slice(0,60)});
+      const im={url:href,alt:(alt||"").trim().slice(0,60)};
+      if(tag)im.tag=tag;
+      images.push(im);
     }catch(e){}
+  };
+  coverUrls.forEach(u=>addImage(u,"封面","封面"));
+  const pickSrcset=ss=>{
+    if(!ss)return "";
+    let best="",bestW=-1;
+    ss.split(",").forEach(part=>{
+      const bits=part.trim().split(/\s+/);if(!bits[0])return;
+      const w=bits[1]&&/w$/.test(bits[1])?parseInt(bits[1],10):0;
+      if(w>=bestW){bestW=w;best=bits[0]}
+    });
+    return best;
+  };
+  doc.querySelectorAll("img").forEach(img=>{
+    const src=pickSrcset(img.getAttribute("srcset")||img.getAttribute("data-srcset"))
+      ||img.getAttribute("src")||img.getAttribute("data-src")||img.getAttribute("data-original")
+      ||img.getAttribute("data-lazy-src")||img.getAttribute("data-url")||"";
+    addImage(src,img.getAttribute("alt")||"");
   });
+  doc.querySelectorAll("picture source[srcset],source[data-srcset]").forEach(n=>{
+    addImage(pickSrcset(n.getAttribute("srcset")||n.getAttribute("data-srcset")),"");
+  });
+  iconUrls.forEach(u=>addImage(u,"网站图标","图标"));
   return {url:baseUrl,title:title||baseUrl,desc,text:text.trim().slice(0,60000),
     links:links.slice(0,300),images:images.slice(0,200)};
 }
@@ -10902,7 +10952,7 @@ RENDER.crawler=body=>{
     return "【"+p.title+"】\n"+p.url+(p.desc?"\n简介："+p.desc:"")+
       "\n\n正文：\n"+(p.text||"（没抓到正文）")+
       "\n\n链接（"+p.links.length+"）：\n"+p.links.map(l=>l.text+" "+l.url).join("\n")+
-      "\n\n图片（"+p.images.length+"）：\n"+p.images.map(i=>i.url).join("\n");
+      "\n\n图片（"+p.images.length+"）：\n"+p.images.map(i=>(i.tag?"【"+i.tag+"】":"")+i.url).join("\n");
   }
   function renderResults(channel){
     outCard.style.display="";
@@ -10937,7 +10987,9 @@ RENDER.crawler=body=>{
           img.onclick=()=>{if(typeof mvOpenExternal==="function"&&mvOpenExternal(im.url))return;window.open(im.url,"_blank","noopener")};
           const sv=el("button","btn small block","保存");
           sv.onclick=async()=>{try{const b=await (await fetch(im.url)).blob();NB.saveBlob(b,"crawler-"+Date.now()+".jpg")}catch(e){copyText(im.url,"图片直连被拦，地址已复制")}};
-          cell.appendChild(img);cell.appendChild(sv);grid.appendChild(cell);
+          cell.appendChild(img);
+          if(im.tag)cell.appendChild(el("div","hint",im.tag));
+          cell.appendChild(sv);grid.appendChild(cell);
         });
         sec.appendChild(grid);
       }
@@ -17596,7 +17648,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.56】LX 工作室出品，一个应用装下 101 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.57】LX 工作室出品，一个应用装下 101 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17654,8 +17706,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.56";
-const APP_VERSION_CODE=356;
+const APP_VERSION="3.57";
+const APP_VERSION_CODE=357;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);

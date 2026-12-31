@@ -4,85 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>暮色工具箱官网 · 常用小工具装进一个 App</title>
-<meta name="description" content="暮色工具箱官方下载：很多常用小工具，头像、壁纸、电台、影视、天气都有，安卓安装包约 720KB，点一下就能下载。LX 工作室出品。">
+<meta property="og:title" content="暮色工具箱官网">
+<meta property="og:image" content="https://jiqioffice-lx.ms.show/icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="description" content="暮色工具箱官方网站：很多常用小工具，头像、壁纸、电台、影视、天气都有，绿色免费、无广告、数据存本机。安卓点一下直接下载，苹果打开网页版就能用。LX 工作室出品。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--green:#2e7d32;--deep:#1b4d2e;--mint:#e8f5e9;--ink:#17251b;--mut:#5a6b5f;--card:#fff;--line:#dfe9df}
-html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f4f8f3;overflow-x:hidden}
-section{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:56px 20px 96px;max-width:980px;margin:0 auto;width:100%}
+a{color:var(--green)}
+/* 顶部导航 */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font-weight:900;font-size:18px;white-space:nowrap}
+.brand .mark{width:38px;height:38px;border-radius:34% 66% 58% 42%/46% 38% 62% 54%;background:linear-gradient(145deg,#43a047,#1b5e20);color:#fff;font-size:19px;font-weight:800;display:grid;place-items:center}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:#33463a;text-decoration:none;font-size:15px;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.navlinks a:hover{background:var(--mint);color:var(--deep)}
+.navdl{background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;border:0;font-size:15px;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(46,125,50,.35)}
+main{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 8px}
 .kicker{color:var(--green);font-weight:700;letter-spacing:.18em;font-size:13px;margin-bottom:12px}
 h1{font-size:clamp(42px,11vw,76px);line-height:1.08;color:var(--deep)}
-h2{font-size:clamp(30px,7.5vw,48px);line-height:1.2;color:var(--deep);margin-bottom:14px}
+h2{font-size:clamp(28px,7vw,44px);line-height:1.2;color:var(--deep);margin-bottom:14px}
 h3{font-size:19px;margin-bottom:8px}
 p.lead{font-size:clamp(16px,4.4vw,20px);color:var(--mut);line-height:1.75;margin:14px 0}
+/* 首页大横幅 */
+.hero{padding-top:128px;text-align:left}
 .logo{width:92px;height:92px;border-radius:34% 66% 58% 42%/46% 38% 62% 54%;background:linear-gradient(145deg,#43a047,#1b5e20);color:#fff;font-size:46px;font-weight:800;display:grid;place-items:center;box-shadow:0 18px 40px rgba(46,125,50,.35);margin-bottom:22px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .badges span{background:var(--mint);color:var(--deep);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600}
-.dl{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;text-decoration:none;font-size:20px;font-weight:800;padding:18px 38px;border-radius:999px;box-shadow:0 16px 36px rgba(46,125,50,.4);border:0;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dl{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;text-decoration:none;font-size:19px;font-weight:800;padding:17px 34px;border-radius:999px;box-shadow:0 16px 36px rgba(46,125,50,.4);border:0;cursor:pointer}
 .dl:active{transform:scale(.98)}
-.dlsub{margin-top:12px;color:var(--mut);font-size:14px}
+.dl.dark{background:linear-gradient(145deg,#37474f,#102027);box-shadow:0 16px 36px rgba(16,32,39,.35)}
+.dlsub{margin-top:12px;color:var(--mut);font-size:14px;line-height:1.7}
 .alt{margin-top:8px;font-size:13px;color:var(--mut)}
-.alt a{color:var(--green)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 14px;text-align:center}
-.stat b{display:block;font-size:30px;color:var(--green)}
-.stat span{color:var(--mut);font-size:13px}
+/* 功能亮点 */
 .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
-.card,.catcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
-.card p,.catcard p{color:var(--mut);line-height:1.7;font-size:15px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.catcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.catcard p{color:var(--mut);line-height:1.7;font-size:15px}
 .catcard .glyph{width:48px;height:48px;border-radius:16px;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:10px}
-.catcard b{color:var(--green);font-size:13px}
-.toolcat{margin-top:22px}
-.toolcat h3{color:var(--deep)}
-.toolgrid{display:grid;grid-template-columns:1fr;gap:8px}
-@media(min-width:640px){.toolgrid{grid-template-columns:1fr 1fr}}
-@media(min-width:900px){.toolgrid{grid-template-columns:1fr 1fr 1fr}}
-.tool{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0}
-.tool>span{flex:0 0 36px;height:36px;border-radius:12px;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-weight:800}
-.tool b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tool small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
-.tool div{min-width:0}
-ul.feat{list-style:none;margin-top:10px}
-ul.feat li{padding:10px 0 10px 30px;position:relative;line-height:1.65;color:#33463a;border-bottom:1px dashed var(--line)}
+ul.feat{list-style:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 20px}
+ul.feat li{padding:13px 0 13px 30px;position:relative;line-height:1.65;color:#33463a;border-bottom:1px dashed var(--line)}
+ul.feat li:last-child{border-bottom:0}
 ul.feat li:before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+/* 下载与步骤 */
 .steps{counter-reset:s;margin-top:14px;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr 1fr}.steps.four{grid-template-columns:1fr 1fr}}
 .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 18px 62px;position:relative;line-height:1.7;color:#33463a}
 .step:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.note{background:#fff8e1;border:1px solid #f0dfae;border-radius:16px;padding:14px 16px;color:#6b5a1e;line-height:1.7;margin-top:14px;font-size:15px}
+/* 更新日志 */
+.log{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:12px}
+.log .ver{display:inline-block;background:var(--mint);color:var(--deep);font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:8px}
+.log p{color:var(--mut);line-height:1.75;font-size:15px}
+/* 常见问题 */
 .faq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px}
 .faq b{display:block;margin-bottom:6px}
 .faq p{color:var(--mut);line-height:1.7;font-size:15px}
-#floatDl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;border:0;font-size:17px;font-weight:800;padding:15px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(46,125,50,.45);cursor:pointer;white-space:nowrap}
-#dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:7px}
-#dots a{width:8px;height:8px;border-radius:50%;background:#b9cfba;display:block}
-#dots a.on{background:var(--green);height:20px;border-radius:99px}
+/* 页脚 */
+footer{margin-top:72px;background:var(--deep);color:#cfe6d2;text-align:center;line-height:2;padding:40px 20px calc(40px + env(safe-area-inset-bottom))}
+footer .flogo{width:56px;height:56px;border-radius:34% 66% 58% 42%/46% 38% 62% 54%;background:linear-gradient(145deg,#43a047,#2e7d32);color:#fff;font-size:28px;font-weight:800;display:grid;place-items:center;margin:0 auto 12px}
+footer b{color:#fff;font-size:18px}
+footer a{color:#9cd49b;word-break:break-all}
 #wxTip{display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:#102027;color:#fff;padding:16px 18px;font-size:16px;line-height:1.7;text-align:center}#wxTip b{color:#9cd49b}
-#pageno{position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;color:var(--mut);font-size:13px;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:99px}
-footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
-.big{font-size:clamp(34px,9vw,56px);font-weight:900;color:var(--deep);line-height:1.25}
-.note{background:#fff8e1;border:1px solid #f0dfae;border-radius:16px;padding:14px 16px;color:#6b5a1e;line-height:1.7;margin-top:14px;font-size:15px}
 </style>
 </head>
 <body>
 
-<section id="s1">
+<nav>
+ <div class="navin">
+  <a class="brand" href="#home"><span class="mark">暮</span>暮色工具箱</a>
+  <div class="navlinks">
+   <a href="#home">首页</a>
+   <a href="#features">功能亮点</a>
+   <a href="#download">下载</a>
+   <a href="#apple">苹果网页版</a>
+   <a href="#changelog">更新日志</a>
+   <a href="#faq">常见问题</a>
+  </div>
+  <button class="navdl" data-dl id="navDl">下载</button>
+ </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
  <div class="logo">暮</div>
- <div class="kicker">LX 工作室出品 · 官方下载</div>
+ <div class="kicker">LX 工作室出品 · 官方网站</div>
  <h1>暮色工具箱</h1>
  <p class="lead">很多常用小工具，装进一个小小的 App。<br>头像、壁纸、电台、影视、天气、记账打卡……日常要用的，打开就有。</p>
  <div class="badges"><span>✓ 绿色免费</span><span>✓ 无广告打扰</span><span>✓ 数据存本机</span><span>✓ 快速下载</span></div>
- <div id="coverBtns"><button class="dl" data-dl id="androidDl">⬇ 立即下载安装</button>
- <a class="dl" id="appleBtn" style="background:linear-gradient(145deg,#37474f,#102027);margin-top:12px" href="https://jiqioffice-lx.ms.show/toolbox.html">🍎 苹果版：打开网页版</a></div>
+ <div class="btnrow" id="coverBtns">
+  <button class="dl" data-dl id="androidDl">⬇ 安卓版：立即下载安装</button>
+  <a class="dl dark" id="appleBtn" href="https://jiqioffice-lx.ms.show/toolbox.html">🍎 苹果版：打开网页版</a>
+ </div>
  <p class="dlsub" id="appleTip">苹果手机点「苹果版」打开网页版，Safari 分享→添加到主屏幕，桌面图标点开即用。</p>
- <p class="dlsub">最新版 <b data-ver>v3.56</b> · 安卓安装包约 720KB</p>
- <p class="alt">下载没反应？备用下载：<a href="https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">下载二</a> · <a href="https://ghproxy.net/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">下载三</a> · <a href="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">原链</a></p>
- <p class="dlsub">向下滑动，看简单介绍 ↓</p>
+ <p class="dlsub">最新版 <b data-ver>v3.57</b> · 安卓安装包约 720KB · 点一下直接下载</p>
 </section>
 
-<section id="s2">
- <div class="kicker">能做什么</div>
+<section id="features">
+ <div class="kicker">功能亮点</div>
  <h2>一个 App，顶一堆小软件</h2>
  <p class="lead">不用为一个小功能装一个 App、看一堆广告。常用的都在这里，分类清楚，搜索直达。</p>
  <div class="grid">
@@ -93,11 +120,6 @@ footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
   <div class="catcard"><div class="glyph">生</div><h3>生活办公</h3><p>计算换算、记账、待办、打卡，日常小事一手搞定。</p></div>
   <div class="catcard"><div class="glyph">游</div><h3>小游戏</h3><p>抽签转盘、2048、贪吃蛇，闲下来玩一会儿。</p></div>
  </div>
-</section>
-
-<section id="s3">
- <div class="kicker">为什么好用</div>
- <h2>简单、顺手、越用越懂你</h2>
  <ul class="feat">
   <li><b>点开就用</b>：每个功能打开反应快，不用久等</li>
   <li><b>常用工具排前面</b>：你常用什么，首页就显示什么</li>
@@ -108,17 +130,26 @@ footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
  </ul>
 </section>
 
-<section id="s4">
- <div class="kicker">安装教程</div>
- <h2>三步装好</h2>
+<section id="download">
+ <div class="kicker">下载</div>
+ <h2>安卓版，三步装好</h2>
+ <p class="lead">最新版 <b data-ver>v3.57</b>，安装包约 720KB，快速下载。</p>
+ <div class="btnrow"><button class="dl" data-dl>⬇ 立即下载安装</button></div>
+ <p class="alt">下载没反应？备用下载：<a href="https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">下载二</a> · <a href="https://ghproxy.net/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">下载三</a> · <a href="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk">原链</a></p>
  <div class="steps">
   <div class="step"><b>点「立即下载安装」</b>，等安装包下完（很小，几秒钟）。</div>
   <div class="step"><b>点开安装包</b>，如果提示「未知应用」，按提示允许本浏览器/文件管理器安装应用，再点安装。</div>
   <div class="step"><b>打开暮色工具箱</b>就能用；以后有新版，打开软件就会弹窗提醒更新。</div>
  </div>
- <div class="note"><b>苹果手机：</b>不用装安装包，点下方按钮打开网页版，再添加到主屏幕，桌面就有图标，点开全屏像 App 一样用。</div>
- <div style="margin-top:16px"><a class="dl" style="background:linear-gradient(145deg,#37474f,#102027)" href="https://jiqioffice-lx.ms.show/toolbox.html">🍎 苹果版：打开网页版暮色工具箱</a></div>
- <div class="steps">
+ <div class="note"><b>在微信/QQ 里打开的：</b>下载安装包常被拦，请点右上角 <b>···</b> → <b>在浏览器打开</b>，再点下载安装。</div>
+</section>
+
+<section id="apple">
+ <div class="kicker">苹果网页版</div>
+ <h2>苹果手机，打开网页版就能用</h2>
+ <p class="lead">不用装安装包。打开网页版，再添加到主屏幕，桌面就有图标，点开全屏像 App 一样用。</p>
+ <div class="btnrow"><a class="dl dark" href="https://jiqioffice-lx.ms.show/toolbox.html">🍎 打开网页版暮色工具箱</a></div>
+ <div class="steps four">
   <div class="step">用 <b>Safari</b> 打开网页版暮色工具箱（点上面的苹果版按钮即可）。</div>
   <div class="step">点 Safari 底部中间的<b>分享按钮</b>（方框加向上箭头）。</div>
   <div class="step">在菜单里选<b>「添加到主屏幕」</b>，名字就是「暮色工具箱」，点添加。</div>
@@ -126,35 +157,40 @@ footer{text-align:center;color:var(--mut);line-height:2;padding:30px 20px 110px}
  </div>
 </section>
 
-<section id="s5">
+<section id="changelog">
+ <div class="kicker">更新日志</div>
+ <h2>最近更新了什么</h2>
+ <div class="log"><span class="ver">v3.57</span><p>网页爬虫能抓封面图了：分享页的封面、网站图标和懒加载图片都能抓出来，封面排最前标注清楚，点开可看可保存。</p></div>
+ <div class="log"><span class="ver">v3.56</span><p>影视大全标注改老实：哪个平台要装 App、哪个是 VIP 试看、哪个网页能免费看，按钮上写得清清楚楚；经典整片扩充，页内直接看完整片。</p></div>
+ <div class="log"><span class="ver">v3.55</span><p>新增网页爬虫工具：粘贴公开网页链接，抓取标题、正文、链接和图片，可导出保存。</p></div>
+ <div class="log"><span class="ver">v3.53</span><p>图片压缩升级批量版：JPG、PNG 一次选多张一起压，质量和尺寸可调，压缩前后大小一目了然。</p></div>
+ <p class="dlsub">打开软件有新版会自动弹窗提醒，点一下就能更新到最新版。</p>
+</section>
+
+<section id="faq">
  <div class="kicker">常见问题</div>
  <h2>你想问的，这里都有</h2>
  <div class="faq"><b>免费吗？有广告吗？</b><p>免费使用，没有开屏广告打扰你。LX 工作室出品，自己做自己玩，也分享给朋友。</p></div>
  <div class="faq"><b>我的数据会上传吗？</b><p>记账、打卡、待办等都只存在你手机本机，不上传服务器。</p></div>
- <div class="faq"><b>下载失败怎么办？</b><p>页面会自动换备用下载；还不行就点封面下的「下载二/下载三」，或换个网络再试。</p></div>
+ <div class="faq"><b>下载失败怎么办？</b><p>页面会自动换备用下载；还不行就点下载区的「下载二/下载三」，或换个网络再试。在微信/QQ 里打开的，先点右上角 ··· 在浏览器打开。</p></div>
  <div class="faq"><b>苹果手机能用吗？</b><p>能。用 Safari 打开网页版，分享→添加到主屏幕，桌面图标点开全屏使用；手电筒、震动等原生功能只有安卓 App 有。</p></div>
  <div class="faq"><b>怎么更新到最新版？</b><p>打开软件，有新版会自动弹窗，点立即下载即可；也可以随时回这个官网下载最新版覆盖安装。</p></div>
 </section>
+</main>
 
-<section id="s6" style="text-align:center;align-items:center">
- <div class="logo">暮</div>
- <p class="big">常用小工具<br>一个暮色工具箱就够了</p>
- <p class="lead">最新版 <b data-ver>v3.56</b> · 约 720KB · 快速下载</p>
- <div><button class="dl" data-dl>⬇ 立即下载安装</button></div>
- <p class="dlsub">LX 工作室出品 · 暮色工具箱</p>
-</section>
-
-<footer>暮色工具箱 · LX 工作室出品<br>官网下载页 · 安装包永远指向最新版</footer>
+<footer>
+ <div class="flogo">暮</div>
+ <b>暮色工具箱</b><br>
+ LX 工作室出品 · 常用小工具，一个就够了<br>
+ 官网：<a href="https://jiqioffice-lx.ms.show">https://jiqioffice-lx.ms.show</a><br>
+ © <span id="year">2027</span> LX 工作室
+</footer>
 
 <div id="wxTip">微信/QQ 里下载安装包常被拦<br>请点右上角 <b>···</b> → <b>在浏览器打开</b>，再点下载安装<br><small>苹果手机请用 Safari 打开，再添加到主屏幕</small></div>
-<button id="floatDl" data-dl>⬇ 下载暮色工具箱 <span data-ver>v3.56</span></button>
-<div id="dots"></div>
-<div id="pageno">1 / 6</div>
 
 <script>
 /* ===== 发版时只改这一处版本号（页面会自动尝试拉取 update.json 校准） ===== */
-const APP_VERSION="3.56";
-const APK_SIZE="约 720KB";
+const APP_VERSION="3.57";
 const DL_SOURCES=[
  "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
  "https://gh-proxy.org/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
@@ -163,13 +199,14 @@ const DL_SOURCES=[
 ];
 function setVer(v){document.querySelectorAll("[data-ver]").forEach(e=>e.textContent="v"+v)}
 setVer(APP_VERSION);
+document.getElementById("year").textContent=new Date().getFullYear();
 /* 自动校准最新版本号（失败就用上面常量） */
 (function(){
  const urls=["https://gh-proxy.org/https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json?t="+Date.now(),
              "https://gh-proxy.com/https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json?t="+Date.now()];
  urls.forEach(u=>{if(window.fetch)fetch(u).then(r=>r.json()).then(j=>{if(j&&j.version)setVer(j.version)}).catch(()=>{})});
 })();
-/* 下载：先探活前两个下载源（带 CORS），谁通下谁；都不通就直接走主下载源并提示备用下载 */
+/* 下载：先探活前两个下载源，谁通下谁；都不通就直接走主下载源并提示备用下载 */
 const IN_WX=/MicroMessenger/i.test(navigator.userAgent),IN_QQ=/QQ\//i.test(navigator.userAgent)||/MQQBrowser/i.test(navigator.userAgent);
 if(IN_WX||IN_QQ)document.getElementById("wxTip").style.display="block";
 let downloading=false;
@@ -197,24 +234,12 @@ document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=
  const ua=navigator.userAgent;
  const isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  if(isIOS){
-   const ab=document.getElementById("appleBtn"),ad=document.getElementById("androidDl"),fl=document.getElementById("floatDl");
+   const ab=document.getElementById("appleBtn"),ad=document.getElementById("androidDl"),nd=document.getElementById("navDl");
    if(ab&&ad){ab.parentNode.insertBefore(ab,ad);ab.textContent="🍎 打开网页版暮色工具箱";}
    if(ad)ad.style.display="none";
-   if(fl){fl.textContent="🍎 打开网页版暮色工具箱";fl.onclick=()=>location.href="https://jiqioffice-lx.ms.show/toolbox.html";}
+   if(nd){nd.textContent="打开网页版";nd.onclick=()=>location.href="https://jiqioffice-lx.ms.show/toolbox.html";}
  }
 })();
-/* 页码指示 */
-const secs=[...document.querySelectorAll("section")];
-const dots=document.getElementById("dots"),pageno=document.getElementById("pageno");
-secs.forEach((s,i)=>{const a=document.createElement("a");a.href="#"+s.id;a.title="第"+(i+1)+"页";dots.appendChild(a)});
-const io=window.IntersectionObserver?new IntersectionObserver(es=>{
- es.forEach(e=>{if(e.isIntersecting){
-   const i=secs.indexOf(e.target);
-   pageno.textContent=(i+1)+" / "+secs.length;
-   [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));
- }});
-},{threshold:.45}):null;
-if(io)secs.forEach(s=>io.observe(s));
 </script>
 </body>
 </html>
