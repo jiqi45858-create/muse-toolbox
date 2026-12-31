@@ -15,8 +15,12 @@
 <link rel="dns-prefetch" href="https://fastly.jsdelivr.net">
 <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
 <link rel="dns-prefetch" href="https://img5.adesk.com">
-<link rel="dns-prefetch" href="https://wsrv.nl">
-<link rel="dns-prefetch" href="https://i0.wp.com">
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
+<link rel="preconnect" href="https://images.weserv.nl" crossorigin>
+<link rel="preconnect" href="https://i0.wp.com" crossorigin>
+<link rel="dns-prefetch" href="https://th.wallhaven.cc">
+<link rel="dns-prefetch" href="https://picsum.photos">
+<link rel="dns-prefetch" href="https://cn.bing.com">
 <link rel="dns-prefetch" href="https://imagecdn.app">
 <link rel="dns-prefetch" href="https://txmov2.a.kwimgs.com">
 <link rel="dns-prefetch" href="https://alimov2.a.kwimgs.com">
@@ -385,7 +389,7 @@ th{color:var(--sub);font-weight:700}
 .wp-cell.done::after,.av-cell.done::after,.av-cat.done::after,.wp-cat.done::after{display:none}
 @keyframes shimmerSlide{to{transform:translateX(110%)}}
 .wp-cell .cap,.wp-cell .favdot,.av-cell .cap,.av-cell .favdot,.av-cell .heart,.av-cat span,.wp-cat span{z-index:1}
-img.av-im{opacity:0;transition:opacity .45s ease}
+img.av-im{opacity:0;transition:opacity .18s ease}
 img.av-im.on{opacity:1}
 .av-cell img.poll,.av-cat img.poll,.av-preview .stage img.poll{transform:scale(1.13) translateY(-3%)}
 .av-cell .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;color:var(--on-primary-container);font-size:12.5px;font-weight:750;opacity:.85;pointer-events:none;z-index:2}
@@ -1109,7 +1113,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.50</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.51</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1179,7 +1183,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.50</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.51</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
@@ -1212,7 +1216,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.50</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.51</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1290,7 +1294,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.50",code:350}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.51",code:351}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2047,7 +2051,7 @@ function imgFmtBytes(n){
   return (n/1073741824).toFixed(2)+" GB";
 }
 /* ---- 网络队列：全局并发 4（预览插队、预加载垫底），防通道限流 ---- */
-const IMG_NET_MAX=6,IMG_NET_LOW_MAX=3;
+const IMG_NET_MAX=9,IMG_NET_LOW_MAX=4; /* v3.51 缩略图仅几 KB，9 并发首屏更快；低优先预取 4 */
 let imgNetActive=0,imgNetLowActive=0,imgPumpTimer=0;
 const imgQLanes={hi:[],normal:[],low:[]};
 function imgEnqueue(lane,elFn,run){
@@ -2274,7 +2278,7 @@ function imgWhenVisible(el,cb){
           if(f)f();
         }
       });
-    },{root:null,rootMargin:"160px 0px 560px 0px"});
+    },{root:null,rootMargin:"160px 0px 900px 0px"}); /* v3.51 预取下一屏 */
   }
   imgVisWaiters.set(el,cb);
   imgVisObserver.observe(el);
@@ -2396,7 +2400,7 @@ function imgDisplay(img,spec){
 }
 /* 低优先级预加载进缓存：只在没人排队时才占通道，不和眼前图抢 */
 function imgPreload(specs){
-  (specs||[]).slice(0,12).forEach(s=>{
+  (specs||[]).slice(0,18).forEach(s=>{
     if(!s||!s.key)return;
     imgLoadCached(s.key,s.urls,{
       fallbackKeys:s.fallbackKeys,getChan:s.getChan,setChan:s.setChan,
@@ -2784,7 +2788,7 @@ function initHome(){
   $("#toolCount").textContent=TOOLS.length;
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
-  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.49";
+  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.51";
   document.querySelectorAll("[data-app-ver]").forEach(el=>el.textContent="v"+_ver);
   const _au=$("#aboutUpdate"); if(_au)_au.textContent="检查更新（当前 v"+_ver+"）";
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
@@ -4500,7 +4504,7 @@ RENDER.channel=body=>{
   document.body.appendChild(pv);
   let cur=null;
   onCleanup(()=>{pv.remove()});
-  const thumbUrl=id=>"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=400";
+  const thumbUrl=id=>"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=320&h=427&fit=crop"; /* v3.51 */
   const fullUrl=id=>"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1600";
   const coverUrl=id=>"https://images.pexels.com/videos/"+id+"/pictures/preview-0.jpg";
   /* 多通道竞速：直连 + Photon + wsrv，首个成功即显示 */
@@ -4523,7 +4527,8 @@ RENDER.channel=body=>{
   function cell(item){
     const id=Array.isArray(item)?item[0]:item;
     const b=el("button");b.style.cssText="position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--surface-low);aspect-ratio:3/4;cursor:pointer";
-    const img=el("img");img.alt="素材";img.loading="lazy";img.decoding="async";
+    const img=el("img");img.alt="素材";img.decoding="async";
+    if(shown<9){img.loading="eager";img.fetchPriority="high"}else img.loading="lazy";
     img.style.cssText="width:100%;height:100%;object-fit:cover;display:block";
     raceImg(img,kind==="photo"?thumbUrl(id):coverUrl(id));
     b.appendChild(img);
@@ -7576,8 +7581,9 @@ function wpGroupOf(item){
   if(u.indexOf("picsum.photos")>=0)return "unsplash";
   return "adesk";
 }
+const WP_THUMB_W=168,WP_THUMB_H=261; /* v3.51 三列格约 114 CSS px，168≈1.47 倍兼顾清晰与字节 */
 function wpQhimgThumb(url,w,h){
-  const q=w<=220?62:80;
+  const q=w<=220?52:80;
   const m=String(url).match(/^(?:https?:)?\/\/([^/]+)\/(?:bdr|bdm|bds)\/[^/]+\/(.+)$/);
   if(m)return "https://"+m[1]+"/bdm/"+w+"_"+h+"_"+q+"/"+m[2];
   return String(url).replace(/^http:\/\//,"https://");
@@ -7602,32 +7608,34 @@ function wpWallhavenUrls(item,w,h){
   const src=big?full:thumb;
   const bare=src.replace(/^https?:\/\//,"");
   const photon=n=>big
-    ?"https://i"+n+".wp.com/"+bare+"?w="+w+"&ssl=1"
-    :"https://i"+n+".wp.com/"+bare+"?resize="+w+","+h+"&ssl=1";
+    ?"https://i"+n+".wp.com/"+bare+"?w="+w+"&ssl=1&quality=82"
+    :"https://i"+n+".wp.com/"+bare+"?resize="+w+","+h+"&ssl=1&quality=72"; /* v3.51 Photon 质量档：缩略图字节约减四成 */
   return [photon(0),photon(1),photon(2),
     "https://imagecdn.app/v2/image/"+encodeURIComponent(src)+"?width="+w,
     "https://s.aolcdn.com/dims-shared/dims3/GLOB/crop/"+w+"x"+h+"+0+0/resize/"+
       w+"x"+h+"!/format/jpg/quality/85/"+src];
 }
 function wpImgUrls(item,w,h){
-  const q=w<=220?55:82;
+  /* v3.51 缩略/预览走 WebP（同尺寸字节更小），1080 下载档保留 jpg 兼容保存 */
+  const q=w<=220?56:(w<=800?78:84),fmt=w<=800?"webp":"jpg";
   const group=wpGroupOf(item);
   if(group==="wallhaven")return wpWallhavenUrls(item,w,h);
   if(group==="wall360")return [wpQhimgThumb(item.url,w,h)];
   const weservUrls=src=>[
-    "https://wsrv.nl/?url="+src+"&w="+w+"&h="+h+"&fit=cover&output=jpg&q="+q,
-    "https://images.weserv.nl/?url="+src+"&w="+w+"&h="+h+"&fit=cover&output=jpg&q="+q];
+    "https://wsrv.nl/?url="+src+"&w="+w+"&h="+h+"&fit=cover&output="+fmt+"&q="+q,
+    "https://images.weserv.nl/?url="+src+"&w="+w+"&h="+h+"&fit=cover&output="+fmt+"&q="+q];
   const extraUrls=(src,bare)=>[
     "https://i0.wp.com/"+bare+"?resize="+w+","+h+"&ssl="+(src.indexOf("https://")===0?1:0),
     "https://imagecdn.app/v2/image/"+encodeURIComponent(src)+"?width="+w,
     "https://s.aolcdn.com/dims-shared/dims3/GLOB/crop/"+w+"x"+h+"+0+0/resize/"+
-      w+"x"+h+"!/format/jpg/quality/85/"+src];
+      w+"x"+h+"!/format/jpg/quality/80/"+src];
   if(item&&item.url){
     const bare=item.url.replace(/^https?:\/\//,"");
     const wes=encodeURIComponent((item.url.indexOf("https://")===0?"ssl:":"")+bare);
-    if(group==="bing")return [wpBingThumb(item.url,w,h)].concat(weservUrls(wes));
-    if(group==="unsplash")return [wpPicsumThumb(item.url,w,h)].concat(weservUrls(wes));
-    if(group==="zhefeng")return [item.url].concat(weservUrls(wes),extraUrls(item.url,bare));
+    /* v3.51 压缩通道优先：哲风原图 PNG/Bing/Unsplash 直连大图只作后备，不再首屏拉原图 */
+    if(group==="bing")return weservUrls(wes).concat([wpBingThumb(item.url,w,h)]);
+    if(group==="unsplash")return weservUrls(wes).concat([wpPicsumThumb(item.url,w,h)]);
+    if(group==="zhefeng")return weservUrls(wes).concat(extraUrls(item.url,bare),[item.url]);
     return weservUrls(wes).concat(extraUrls(item.url,bare));
   }
   const id=item&&item.id?item.id:item;
@@ -7681,14 +7689,15 @@ function wpProbeChannels(){
   ["wsrv.nl","images.weserv.nl"].forEach((host,idx)=>{
     const ctl=("AbortController" in window)?new AbortController():null;
     const to=setTimeout(()=>{if(ctl)try{ctl.abort()}catch(e){}},4000);
-    fetch("https://"+host+"/?url="+src+"&w=60&h=90&fit=cover&output=jpg&q=40",
+    fetch("https://"+host+"/?url="+src+"&w=60&h=90&fit=cover&output=webp&q=40",
       {signal:ctl?ctl.signal:undefined,credentials:"omit",referrerPolicy:"no-referrer"})
       .then(r=>{clearTimeout(to);if(r.ok&&wpImgChannels.adesk==null)wpChanSpec(null).setChan(idx)})
       .catch(()=>clearTimeout(to));
   });
 }
-function wpImg(item,w,h,alt,onDone,tier){
+function wpImg(item,w,h,alt,onDone,tier,prio){
   const img=el("img","av-im");img.decoding="async";img.referrerPolicy="no-referrer";img.alt="";
+  if(prio==="hi"){img.fetchPriority="high";img.loading="eager"}else img.loading="lazy";
   tier=tier||"s";
   const chan=wpChanSpec(item);
   const noFetch=false;
@@ -7698,8 +7707,9 @@ function wpImg(item,w,h,alt,onDone,tier){
     urls:wpImgUrls(item,w,h),
     imgFallbackUrls:wpImgFallbackUrls(item,w,h),
     getChan:chan.getChan,setChan:chan.setChan,
-    priority:"normal",gate:true,
-    noFetch:noFetch,probeDelay:350,stagger:150,
+    priority:prio==="hi"?"hi":"normal",gate:prio!=="hi",
+    /* v3.51 竞速错峰 150→420ms、探活 350→900ms：不再每张图同时发 5 份重复请求抢带宽 */
+    noFetch:noFetch,probeDelay:900,stagger:420,
     onDone:ok=>{if(wpImgHook)wpImgHook(ok);if(onDone)onDone(ok)},
     onFail:retry=>{
       img.classList.add("failed","on");img.onload=null;img.onerror=null;img.src=imgRetryTile();
@@ -8035,7 +8045,7 @@ RENDER.wallpaper=body=>{
       imgFallbackUrls:wpImgFallbackUrls(it,720,1280),
       getChan:chan.getChan,setChan:chan.setChan,
       priority:"hi",gate:false,noFetch:false,
-      probeDelay:350,stagger:150,
+      probeDelay:700,stagger:300,
       onUnderlay:()=>{if(seq===pvSeq)pvLoad.classList.add("on")},
       onDone:()=>{if(seq===pvSeq){pvLoad.classList.remove("on");pvImg.onclick=null}},
       onFail:retry=>{
@@ -8103,9 +8113,9 @@ RENDER.wallpaper=body=>{
   function cell(item,list,idx){
     const b=el("button","wp-cell");b.type="button";b.dataset.id=item.id;
     b.setAttribute("aria-label",(item.tag||item.cat||"壁纸")+"，点开预览");
-    b.appendChild(wpImg(item,150,233,(item.tag||item.cat||"")+"壁纸",ok=>{
+    b.appendChild(wpImg(item,WP_THUMB_W,WP_THUMB_H,(item.tag||item.cat||"")+"壁纸",ok=>{
       b.classList.add("done");b.classList.toggle("failed",!ok);
-    }));
+    },"s",idx<12?"hi":null));
     const dot=el("span","favdot","♥");
     dot.style.display=wpIsFav(item.id)?"flex":"none";
     b.appendChild(dot);
@@ -8218,9 +8228,9 @@ RENDER.wallpaper=body=>{
             newBar.show("有新壁纸，点击刷新");
             latestMeta.textContent="已加载 "+homeLatest.length+" 张 · 内置图库秒开";
           }
-          imgPreload(fresh.slice(9,18).map(it=>({
+          imgPreload(fresh.slice(9,27).map(it=>({
             key:wpCacheKey(it,"s"),fallbackKeys:[wpCacheKey(it,"l")],
-            urls:wpImgUrls(it,150,233),
+            urls:wpImgUrls(it,WP_THUMB_W,WP_THUMB_H),
             getChan:wpChanSpec(it).getChan,setChan:wpChanSpec(it).setChan})));
         })
         .catch(()=>{});
@@ -8422,11 +8432,11 @@ RENDER.wallpaper=body=>{
     }
     function preloadAhead(){
       const specs=[];
-      for(let i=0;i<pool.length&&specs.length<9;i++){
+      for(let i=0;i<pool.length&&specs.length<18;i++){
         const it=pool[(cursor+i)%pool.length];
         if(!isSeen(it)&&wpGroupOf(it)!=="wallhaven")specs.push({
           key:wpCacheKey(it,"s"),fallbackKeys:[wpCacheKey(it,"l")],
-          urls:wpImgUrls(it,150,233),
+          urls:wpImgUrls(it,WP_THUMB_W,WP_THUMB_H),
           getChan:wpChanSpec(it).getChan,setChan:wpChanSpec(it).setChan});
       }
       imgPreload(specs);
@@ -9114,10 +9124,10 @@ function avRemoteUrls(d,size){
   const bare=direct.replace(/^https?:\/\//,"");
   const wes="url="+encodeURIComponent((direct.indexOf("https://")===0?"ssl:":"")+bare);
   const px=Math.max(160,Math.min(size||360,1024));
-  const out=(d.k==="robo"||d.k==="boring")?"png":"jpg";
+  const out="webp"; /* v3.51 头像缩略图 WebP 优先 */
   const proxied=[
-    "https://wsrv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?82:70),
-    "https://images.weserv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?82:70),
+    "https://wsrv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?80:62),
+    "https://images.weserv.nl/?"+wes+"&w="+px+"&h="+px+"&fit=cover&output="+out+"&q="+(px>400?80:62),
     "https://i0.wp.com/"+bare+"?resize="+px+","+px+"&ssl="+(direct.indexOf("https://")===0?1:0),
     "https://imagecdn.app/v2/image/"+encodeURIComponent(direct)+"?width="+px];
   if(d.k==="dice"||d.k==="ui")return [direct].concat(proxied);
@@ -9125,9 +9135,9 @@ function avRemoteUrls(d,size){
 }
 function avAdeskImgUrls(id,size){
   const s=Math.max(160,Math.min(size||512,1024));
-  const q=s>400?82:62;
+  const q=s>400?80:58,fmt=s>800?"jpg":"webp"; /* v3.51 180px WebP 约省四成字节，900 预览 WebP、1024 保存档 jpg */
   const crop="?imageMogr2/thumbnail/!750x750r/gravity/Center/crop/750x750";
-  const weserv=(host,px)=>"https://"+host+"/?url="+encodeURIComponent("http://img6.dl.ltimg.net/"+id)+"&w="+px+"&h="+px+"&fit=cover&output=jpg&q="+q;
+  const weserv=(host,px)=>"https://"+host+"/?url="+encodeURIComponent("http://img6.dl.ltimg.net/"+id)+"&w="+px+"&h="+px+"&fit=cover&output="+fmt+"&q="+q;
   const orig="http://img6.dl.ltimg.net/"+id;
   return [weserv("wsrv.nl",s),weserv("images.weserv.nl",s),
     "https://i0.wp.com/img6.dl.ltimg.net/"+id+"?resize="+s+","+s+"&ssl=0",
@@ -9537,7 +9547,8 @@ function avImg(d,alt,onDone,priority,size,underlayUrl){
       imgFallbackUrls:["https://external-content.duckduckgo.com/iu/?u="+
         encodeURIComponent("http://img6.dl.ltimg.net/"+d.id)+"&f=1&nofb=1"],
       getChan:chan.getChan,setChan:chan.setChan,
-      priority:isPreview?"hi":"normal",gate:!isPreview,
+      priority:(isPreview||priority==="hi")?"hi":"normal",gate:!isPreview,
+      stagger:isPreview?300:420,probeDelay:isPreview?700:900,
       onDone:ok=>{
         if(ok)avAdeskImgOk++;
         else{avAdeskImgFail++;if(avImgFailHook)try{avImgFailHook()}catch(e){}}
@@ -9555,7 +9566,7 @@ function avImg(d,alt,onDone,priority,size,underlayUrl){
     });
     return img;
   }
-  const px=isPreview?720:360;
+  const px=isPreview?720:240; /* v3.51 列表格约 114 CSS px，240 足够清晰且字节更小 */
   const tier=isPreview?"l":"s";
   const chan=avProxyChanSpec();
   imgDisplay(img,{
@@ -9566,7 +9577,8 @@ function avImg(d,alt,onDone,priority,size,underlayUrl){
     urls:avRemoteUrls(d,px),
     imgFallbackUrls:d.k==="ai"?null:[avUrl(d,px)],
     getChan:chan.getChan,setChan:chan.setChan,
-    priority:isPreview?"hi":"normal",gate:!isPreview,
+    priority:(isPreview||priority==="hi")?"hi":"normal",gate:!isPreview,
+    stagger:isPreview?300:420,probeDelay:isPreview?700:900,
     onDone:done,
     onFail:()=>failLocal()
   });
@@ -10223,7 +10235,7 @@ RENDER.avatars=body=>{
     }
     function preloadAhead(){
       const specs=[];
-      for(let i=0;i<pool.length&&specs.length<9;i++){
+      for(let i=0;i<pool.length&&specs.length<18;i++){
         const id=pool[(cursor+i)%pool.length];
         if(!avSeen(id)&&!seenLocal.has(id)){
           const d={k:"adesk",id:id};
@@ -17310,7 +17322,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.50】LX 工作室出品，一个应用装下 100 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.51】LX 工作室出品，一个应用装下 100 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17368,8 +17380,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.50";
-const APP_VERSION_CODE=350;
+const APP_VERSION="3.51";
+const APP_VERSION_CODE=351;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);

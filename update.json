@@ -1,11 +1,13 @@
 {
-  "version": "3.50",
-  "versionCode": 350,
+  "version": "3.51",
+  "versionCode": 351,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "音乐去伴奏大幅加强：新增默认「极强」清唱档，伴奏压到最低只留人声"
+      "壁纸加载大幅提速：缩略图改 WebP 小图、首屏优先加载、并发提高、预取下一屏，点开更快出图",
+      "哲风/Bing/Unsplash 壁纸不再首屏拉原图，改走压缩小图通道",
+      "头像大全同步提速：缩略图改 WebP、加载并发与预取加强"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
