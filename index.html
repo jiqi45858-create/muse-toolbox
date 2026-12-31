@@ -10974,7 +10974,8 @@ RENDER.crawler=body=>{
     /* 多张照片：所有页图片合并去重，封面排最前，标注来源页，可全部保存 */
     const allImgs=[],seenAll=new Set();
     results.forEach(p=>p.images.forEach(im=>{
-      if(seenAll.has(im.url))return;seenAll.add(im.url);
+      const key=im.url.replace(/([?&])utm_[^=&]+=[^&]*&?/g,"$1").replace(/[?&]$/,"");
+      if(seenAll.has(key))return;seenAll.add(key);
       allImgs.push({url:im.url,alt:im.alt,tag:im.tag,from:p.title,fromUrl:p.url});
     }));
     allImgs.sort((a,b)=>(a.tag==="封面"?0:1)-(b.tag==="封面"?0:1));
