@@ -15,3 +15,4 @@
 4. 本 README 的安装包版本号同步。
 5. 推送 GitHub main，确认 Actions 打包成功、Releases 的 `apk-latest` 已更新。
 6. 抽查官网链接与下载按钮（能打开、能下载）；官网改版后重新上传 official.html 到魔搭创空间部署，官方链接不变。
+大家好由于暮色工具箱bug过多先下架修复，敬请期待
