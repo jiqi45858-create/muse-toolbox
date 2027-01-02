@@ -1,12 +1,12 @@
 {
-  "version": "3.58",
-  "versionCode": 358,
+  "version": "3.59",
+  "versionCode": 359,
   "changelog": {
-    "added": [],
+    "added": [
+      "新增「环境音效生成器」：下雨、雷声、海浪、风声、鸟叫、咖啡、风铃、木鱼等 16 种环境音全部本机合成，可多选混音、每种独立音量，带雨夜/海边/森林/咖啡馆/助眠/专注模式和定时关闭"
+    ],
     "removed": [],
-    "fixed": [
-      "修复跨年横幅到期（2027-01-02）后首页初始化中断：工具页打不开、首页搜索和常用工具失效的问题，现已恢复正常"
-    ]
+    "fixed": []
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
   "downloadUrls": [

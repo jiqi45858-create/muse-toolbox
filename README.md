@@ -5,7 +5,7 @@
 - 官网宣传页（官方链接）：https://jiqioffice-lx.ms.show （魔搭创空间部署，简洁介绍 + 下载按钮，下载指向 Releases 最新版；官网改版后需重新上传 official.html 到创空间并部署）
 - 官网分享链接：https://jiqioffice-lx.ms.show（index.html 分享文案常量 SHARE_DOWNLOAD_URL 同步此链接）
 - 网页版：https://jiqioffice-lx.ms.show/toolbox.html
-- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.58）
+- 安卓安装包：见 Releases 的 Muse-Toolbox.apk（v3.59）
 
 ## 发版清单（每次发版逐项做）
 
