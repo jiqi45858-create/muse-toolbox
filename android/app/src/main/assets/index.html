@@ -2635,7 +2635,7 @@ const TOOLS=[
  {id:"meihua",name:"梅花易数",cat:"fun",glyph:"梅",desc:"时间数字起卦，体用解读"},
  {id:"music",name:"音乐播放器",cat:"media",glyph:"乐",desc:"导入本地歌曲，歌单播放"},
  {id:"vocal",name:"音乐去伴奏",cat:"media",glyph:"唱",desc:"导入歌曲提取人声变清唱，本地处理不上传"},
- {id:"ambience",name:"环境音效生成器",cat:"media",glyph:"境",desc:"16 种环境音本地合成，混音助眠专注"},
+ {id:"ambience",name:"环境音效生成器",cat:"media",glyph:"境",desc:"16 种真实环境录音，混音助眠专注"},
  {id:"comic",name:"漫画阅读器",cat:"media",glyph:"漫",desc:"本地图片集，条漫翻页书签"},
  {id:"news",name:"新闻聚合",cat:"query",glyph:"闻",desc:"分类新闻，公开源阅读缓存"},
  {id:"bazi",name:"八字排盘",cat:"fun",glyph:"命",desc:"四柱五行，娱乐版"},
@@ -12880,22 +12880,35 @@ function x33DemoWav(){
   }
   return new Blob([buf],{type:"audio/wav"});
 }
-/* ===== 环境音效生成器：16 种声音全部 WebAudio 本地合成，无外部音频 ===== */
+/* ===== 环境音效生成器：16 种真实录音（Wikimedia Commons / NASA，公版或 CC 授权），逐条标注来源 ===== */
 RENDER.ambience=body=>{
-  const SOUNDS=[["rain","下雨声"],["thunder","雷声"],["waves","海浪声"],["wind","风声"],
-    ["fire","着火声"],["birds","鸟叫声"],["insects","虫叫声"],["cafe","咖啡声"],
-    ["bell","敲钟声"],["chime","风铃声"],["stream","溪水声"],["page","翻书声"],
-    ["train","火车声"],["heart","心跳声"],["cosmos","宇宙声"],["muyu","木鱼声"]];
+  const BASE="https://upload.wikimedia.org/wikipedia/commons/transcoded/";
+  const SOUNDS=[
+    ["rain","下雨声","0/0e/Rain_%281%29.ogg","Rain (1).ogg · Public domain"],
+    ["thunder","雷声","5/54/Thunder_Claps.ogg","Thunder Claps.ogg · CC BY-SA 4.0"],
+    ["waves","海浪声","7/73/On_a_pebble_beach.ogg","On a pebble beach.ogg · Public domain"],
+    ["wind","风声","f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg","Wind in Swedish pine forest · CC BY-SA 4.0"],
+    ["fire","着火声","b/b1/Campfire_sound_ambience.ogg","Campfire sound ambience.ogg · CC BY 3.0"],
+    ["birds","鸟叫声","8/80/Birds_singing_in_garden.ogg","Birds singing in garden.ogg · Public domain"],
+    ["insects","虫叫声","5/5d/Cricket_Gryllus_bimaculatus_Chirps.oga","Cricket Gryllus bimaculatus Chirps.oga · CC BY-SA 4.0"],
+    ["cafe","咖啡声","d/d7/Espresso_machine.ogg","Espresso machine.ogg · Public domain"],
+    ["bell","敲钟声","3/36/Church_bells_-_Leverkusen%2C_2007.oga","Church bells - Leverkusen, 2007.oga · Public domain"],
+    ["chime","风铃声","2/28/Windchime.ogg","Windchime.ogg · Public domain"],
+    ["stream","溪水声","8/84/Swale.ogg","Swale.ogg · CC0"],
+    ["page","翻书声","b/bf/Old_book.ogg","Old book.ogg · Public domain"],
+    ["train","火车声","8/83/Taiwan_railways_EP727_train_cars_sounds.ogg","Taiwan railways EP727 train cars sounds.ogg · CC0"],
+    ["heart","心跳声","b/b5/Human_heart_beating_at_61_bpm_%28Cc-by-3.0%29.ogg","Human heart beating at 61 bpm · CC BY 3.0"],
+    ["cosmos","宇宙声","9/90/Saturn_sound2.ogg","NASA/JPL 土星电波录音 Saturn sound2.ogg · Public domain"],
+    ["muyu","木鱼声","0/07/Blok_music.ogg","Blok music.ogg（木块敲击录音）· CC BY-SA 4.0"]];
   const PRESETS=[["雨夜",{rain:75,thunder:55}],["海边",{waves:75,wind:40,birds:35}],
     ["森林",{birds:55,insects:40,stream:55}],["咖啡馆",{cafe:70,page:45}],
     ["助眠",{rain:45,waves:35}],["专注",{stream:45,chime:25}]];
   const prefs=store.get("ambiencePrefs",null)||{};
   const vols={};SOUNDS.forEach(([k])=>vols[k]=(prefs.vols&&typeof prefs.vols[k]==="number")?prefs.vols[k]:(k==="rain"?70:0));
   let masterVol=typeof prefs.master==="number"?prefs.master:80;
-  let ctx=null,master=null,noiseBuf=null,playing=false,nodes={},timers=[];
-  let timerMin=0,timerLeft=0,timerInt=null;
+  let playing=false,timerMin=0,timerLeft=0,timerInt=null;
   const save=()=>store.set("ambiencePrefs",{vols,master:masterVol});
-  const AC=window.AudioContext||window.webkitAudioContext;
+  const audios={},sliders={},statusEls={};
 
   const topCard=card(body);
   const topRow=el("div","row");topRow.style.flexWrap="wrap";
@@ -12917,7 +12930,9 @@ RENDER.ambience=body=>{
   const modeChips=el("div","chips");
   PRESETS.forEach(([name,preset])=>{
     const c=el("button","chip",name);
-    c.onclick=()=>{SOUNDS.forEach(([k])=>{vols[k]=preset[k]||0;syncSlider(k)});save();modeChips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));startPlay();toast("已套用「"+name+"」模式")};
+    c.onclick=()=>{SOUNDS.forEach(([k])=>{vols[k]=preset[k]||0;syncSlider(k)});save();
+      modeChips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
+      startPlay();toast("已套用「"+name+"」模式")};
     modeChips.appendChild(c)});
   modePanel.appendChild(modeChips);topCard.appendChild(modePanel);
   timerB.onclick=()=>{timerPanel.style.display=timerPanel.style.display==="none"?"":"none";modePanel.style.display="none"};
@@ -12928,14 +12943,13 @@ RENDER.ambience=body=>{
   const mLab=el("span","","总音量");mLab.style.cssText="flex:none;font-size:14px;font-weight:800";
   const mVal=el("span","",masterVol+"%");mVal.style.cssText="flex:none;font-size:14px;color:var(--sub);font-weight:750;min-width:44px;text-align:right";
   const mSlider=el("input");mSlider.type="range";mSlider.min=0;mSlider.max=100;mSlider.value=masterVol;mSlider.setAttribute("aria-label","总音量");
-  mSlider.oninput=()=>{masterVol=+mSlider.value;mVal.textContent=masterVol+"%";if(master)master.gain.setTargetAtTime(masterVol/100,ctx.currentTime,.03);save()};
+  mSlider.oninput=()=>{masterVol=+mSlider.value;mVal.textContent=masterVol+"%";save();SOUNDS.forEach(([k])=>applyVol(k))};
   mRow.appendChild(mLab);mRow.appendChild(mSlider);mRow.appendChild(mVal);masterCard.appendChild(mRow);
   volB.onclick=()=>{masterCard.scrollIntoView({behavior:"smooth",block:"center"});mSlider.focus();toast("总音量 "+masterVol+"%")};
 
   const grid=el("div");grid.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:10px";
   body.appendChild(grid);
-  const sliders={};
-  SOUNDS.forEach(([k,name])=>{
+  SOUNDS.forEach(([k,name,path])=>{
     const c=el("div","card");c.style.margin="0";
     const head=el("div","row");
     const nm=el("span","",name);nm.style.cssText="flex:1;font-size:15px;font-weight:800";
@@ -12943,107 +12957,30 @@ RENDER.ambience=body=>{
     head.appendChild(nm);head.appendChild(val);c.appendChild(head);
     const s=el("input");s.type="range";s.min=0;s.max=100;s.value=vols[k];s.setAttribute("aria-label",name+"音量");
     s.oninput=()=>{vols[k]=+s.value;val.textContent=vols[k]+"%";save();applyVol(k);
-      if(playing&&vols[k]>0&&!nodes[k])startSound(k)};
-    c.appendChild(s);grid.appendChild(c);sliders[k]={s,val};
+      if(playing)syncPlay(k)};
+    c.appendChild(s);
+    const st=el("button","btn small","");st.style.display="none";st.style.marginTop="4px";
+    st.onclick=()=>{const a=audios[k];if(a){a.load();if(playing&&vols[k]>0)syncPlay(k,true)}};
+    c.appendChild(st);statusEls[k]=st;
+    grid.appendChild(c);sliders[k]={s,val};
+    const a=new Audio();a.loop=true;a.preload="none";
+    a.src=BASE+path+"/"+path.split("/").pop()+".mp3";
+    a.addEventListener("error",()=>{st.textContent="加载失败，点重试";st.style.display=""});
+    a.addEventListener("canplay",()=>{st.style.display="none"});
+    audios[k]=a;applyVol(k);
   });
+  function applyVol(k){const a=audios[k];if(a)a.volume=Math.min(1,(vols[k]/100)*(masterVol/100))}
   function syncSlider(k){sliders[k].s.value=vols[k];sliders[k].val.textContent=vols[k]+"%";applyVol(k);
-    if(playing&&vols[k]>0&&!nodes[k])startSound(k)}
-  const tip=el("div","","16 种声音全部在本机合成，不联网、不占流量。可以多开几种混在一起，滑杆拉到 0 就是关掉那种声音。离开这个页面会自动停声。");
-  tip.style.cssText="font-size:13px;color:var(--sub);line-height:1.6;padding:12px 4px 4px";
-  body.appendChild(tip);
-  if(!AC){tip.textContent="当前浏览器不支持 WebAudio，环境音效无法播放，请换系统浏览器或更新 App 后再试。";playB.disabled=true}
-
-  function later2(ms,fn){const id=setTimeout(fn,ms);timers.push(id);return id}
-  function everyRand(min,max,fn){const loop=()=>{fn();later2(min+Math.random()*(max-min),loop)};later2(300+Math.random()*1200,loop)}
-  function noiseSrc(){const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;return s}
-  function filt(type,freq,q){const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;return f}
-  function gn(v){const g=ctx.createGain();g.gain.value=v;return g}
-  function lfo(freq,depth,param,base){const o=ctx.createOscillator();o.frequency.value=freq;const g=gn(depth);o.connect(g);g.connect(param);if(base!=null)param.value=base;o.start();return o}
-  function envGain(peak,attack,decay){const g=gn(0),t=ctx.currentTime;g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(peak,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+attack+decay);return g}
-  function tone(freq,type){const o=ctx.createOscillator();o.type=type||"sine";o.frequency.value=freq;return o}
-
-  const BUILD={
-    rain(out){const n=noiseSrc(),hp=filt("highpass",350),lp=filt("lowpass",1500),g=gn(.55);
-      n.connect(hp);hp.connect(lp);lp.connect(g);g.connect(out);n.start();
-      const n2=noiseSrc(),bp=filt("bandpass",3200,.6),g2=gn(.10);
-      n2.connect(bp);bp.connect(g2);g2.connect(out);n2.start();lfo(.13,.05,g2.gain,.10)},
-    thunder(out){const rumble=()=>{const n=noiseSrc(),lp=filt("lowpass",130),g=envGain(.95,.5,3.2);
-        n.connect(lp);lp.connect(g);g.connect(out);n.start();n.stop(ctx.currentTime+4.2)};
-      later2(900,rumble);everyRand(8000,16000,rumble)},
-    waves(out){const n=noiseSrc(),lp=filt("lowpass",650),g=gn(.4);
-      n.connect(lp);lp.connect(g);g.connect(out);n.start();lfo(.08,.32,g.gain,.42);lfo(.05,220,lp.frequency,650)},
-    wind(out){const n=noiseSrc(),bp=filt("bandpass",520,1.1),g=gn(.32);
-      n.connect(bp);bp.connect(g);g.connect(out);n.start();lfo(.07,260,bp.frequency,540);lfo(.11,.16,g.gain,.32)},
-    fire(out){const n=noiseSrc(),lp=filt("lowpass",420),g=gn(.34);
-      n.connect(lp);lp.connect(g);g.connect(out);n.start();lfo(.4,.08,g.gain,.34);
-      everyRand(120,700,()=>{const c=noiseSrc(),bp=filt("bandpass",1400+Math.random()*1800,2),cg=envGain(.16+Math.random()*.2,.005,.05);
-        c.connect(bp);bp.connect(cg);cg.connect(out);c.start();c.stop(ctx.currentTime+.12)})},
-    birds(out){const chirp=()=>{const t=ctx.currentTime,o=tone(2300+Math.random()*700),g=gn(0);
-        o.frequency.setValueAtTime(o.frequency.value,t);
-        o.frequency.exponentialRampToValueAtTime(3100+Math.random()*600,t+.09);
-        o.frequency.exponentialRampToValueAtTime(2500+Math.random()*400,t+.2);
-        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);
-        g.gain.exponentialRampToValueAtTime(.0001,t+.24);
-        o.connect(g);g.connect(out);o.start(t);o.stop(t+.3);
-        if(Math.random()<.45)later2(300,chirp)};
-      everyRand(1600,4200,chirp)},
-    insects(out){const o=tone(4500),g=gn(0),am=tone(21),amG=gn(.035);
-      am.connect(amG);amG.connect(g.gain);o.connect(g);g.connect(out);o.start();am.start();
-      const gate=()=>{g.gain.setTargetAtTime(.035,ctx.currentTime,.4);
-        later2(1800+Math.random()*2500,()=>{g.gain.setTargetAtTime(0,ctx.currentTime,.4);later2(900+Math.random()*1600,gate)})};
-      gate()},
-    cafe(out){const n=noiseSrc(),lp=filt("lowpass",480),g=gn(.16);
-      n.connect(lp);lp.connect(g);g.connect(out);n.start();lfo(.09,.05,g.gain,.16);
-      everyRand(3500,9000,()=>{const o=tone(2600+Math.random()*1100),cg=envGain(.05,.004,.35);
-        o.connect(cg);cg.connect(out);o.start();o.stop(ctx.currentTime+.5)})},
-    bell(out){const strike=()=>{[174,261,349,523].forEach((f,i)=>{const o=tone(f),g=envGain(.22/(i+1),.01,4.5-i*.7);
-        o.connect(g);g.connect(out);o.start();o.stop(ctx.currentTime+5.2)})};
-      later2(600,strike);everyRand(7000,11000,strike)},
-    chime(out){const notes=[1568,1760,2093,2349,2637];
-      everyRand(900,3400,()=>{const o=tone(notes[Math.floor(Math.random()*notes.length)]),g=envGain(.09,.004,2.2);
-        o.connect(g);g.connect(out);o.start();o.stop(ctx.currentTime+2.6)})},
-    stream(out){const n=noiseSrc(),bp=filt("bandpass",950,.7),hp=filt("highpass",500),g=gn(.3);
-      n.connect(hp);hp.connect(bp);bp.connect(g);g.connect(out);n.start();
-      lfo(.6,260,bp.frequency,950);lfo(.23,.08,g.gain,.3)},
-    page(out){everyRand(4200,8500,()=>{const n=noiseSrc(),bp=filt("bandpass",900,1),g=gn(0),t=ctx.currentTime;
-        bp.frequency.setValueAtTime(800,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.3);
-        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.12);
-        g.gain.exponentialRampToValueAtTime(.0001,t+.42);
-        n.connect(bp);bp.connect(g);g.connect(out);n.start(t);n.stop(t+.55)})},
-    train(out){const n=noiseSrc(),lp=filt("lowpass",190),g=gn(.55);
-      n.connect(lp);lp.connect(g);g.connect(out);n.start();
-      const clack=()=>{[0,190].forEach(d=>later2(d,()=>{const c=noiseSrc(),f=filt("lowpass",700),cg=envGain(.3,.004,.07);
-        c.connect(f);f.connect(cg);cg.connect(out);c.start();c.stop(ctx.currentTime+.14)}))};
-      everyRand(880,980,clack)},
-    heart(out){const thump=(delay,peak)=>later2(delay,()=>{const o=tone(56),g=envGain(peak,.012,.2);
-        o.connect(g);g.connect(out);o.start();o.stop(ctx.currentTime+.3)});
-      const beat=()=>{thump(0,.85);thump(230,.55)};beat();everyRand(1080,1180,beat)},
-    cosmos(out){[55,82.5,110].forEach((f,i)=>{const o=tone(f),g=gn(.12/(i+1));
-        o.connect(g);g.connect(out);o.start();lfo(.03+i*.017,.04/(i+1),g.gain,.12/(i+1))});
-      const n=noiseSrc(),bp=filt("bandpass",320,2),g=gn(.05);
-      n.connect(bp);bp.connect(g);g.connect(out);n.start();lfo(.025,190,bp.frequency,330)},
-    muyu(out){const knock=()=>{const o=tone(820),g=envGain(.32,.003,.13);
-        o.connect(g);g.connect(out);o.start();o.stop(ctx.currentTime+.2);
-        const n=noiseSrc(),bp=filt("bandpass",1300,2),ng=envGain(.1,.002,.04);
-        n.connect(bp);bp.connect(ng);ng.connect(out);n.start();n.stop(ctx.currentTime+.08)};
-      knock();everyRand(980,1040,knock)}
-  };
-  function applyVol(k){if(nodes[k]&&ctx)nodes[k].gain.setTargetAtTime(Math.pow(vols[k]/100,1.6)*.9,ctx.currentTime,.03)}
-  function startSound(k){if(!ctx||nodes[k])return;const out=gn(Math.pow(vols[k]/100,1.6)*.9);
-    out.connect(master);nodes[k]=out;try{BUILD[k](out)}catch(e){}}
-  function ensureCtx(){if(ctx)return true;if(!AC)return false;
-    ctx=new AC();master=gn(masterVol/100);master.connect(ctx.destination);
-    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
-    const d=noiseBuf.getChannelData(0);let last=0;
-    for(let i=0;i<d.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=(last*3.2+w*.55)*.6}
-    return true}
-  function startPlay(){if(!ensureCtx()){toast("当前浏览器不支持 WebAudio，无法播放");return}
-    if(SOUNDS.every(([k])=>vols[k]===0)){vols.rain=70;syncSlider("rain");save()}
-    ctx.resume();SOUNDS.forEach(([k])=>{if(vols[k]>0)startSound(k);applyVol(k)});
-    playing=true;playB.textContent="⏸ 暂停播放"}
-  function pausePlay(){if(ctx)ctx.suspend();playing=false;playB.textContent="▶ 开始播放"}
+    if(playing)syncPlay(k)}
+  function syncPlay(k,force){const a=audios[k];if(!a)return;
+    if(playing&&vols[k]>0){if(a.paused||force){const p=a.play();if(p&&p.catch)p.catch(()=>{
+      statusEls[k].textContent="加载失败，点重试";statusEls[k].style.display=""})}}
+    else a.pause()}
+  function startPlay(){if(SOUNDS.every(([k])=>vols[k]===0)){vols.rain=70;sliders.rain.s.value=70;sliders.rain.val.textContent="70%";save()}
+    playing=true;playB.textContent="⏸ 暂停播放";SOUNDS.forEach(([k])=>{applyVol(k);syncPlay(k)})}
+  function pausePlay(){playing=false;playB.textContent="▶ 开始播放";SOUNDS.forEach(([k])=>audios[k].pause())}
   playB.onclick=()=>{playing?pausePlay():startPlay()};
+  function fmtLeft(){const m=Math.floor(timerLeft/60),s=timerLeft%60;return m+":"+(s<10?"0":"")+s}
   function setTimer(m){timerMin=m;timerLeft=m*60;
     if(timerInt){clearInterval(timerInt);timerInt=null}
     if(m>0){timerLab.textContent="定时 "+m+" 分钟后自动停止，剩余 "+fmtLeft();
@@ -13053,10 +12990,14 @@ RENDER.ambience=body=>{
         else timerLab.textContent="定时 "+timerMin+" 分钟后自动停止，剩余 "+fmtLeft()},1000);
       toast("已设定时 "+m+" 分钟")}
     else timerLab.textContent=""}
-  function fmtLeft(){const m=Math.floor(timerLeft/60),s=timerLeft%60;return m+":"+(s<10?"0":"")+s}
-  onCleanup(()=>{timers.forEach(id=>clearTimeout(id));timers=[];
-    if(timerInt)clearInterval(timerInt);
-    if(ctx){try{ctx.close()}catch(e){}ctx=null}nodes={};playing=false});
+  const tip=el("div","","16 种都是真实录音，联网播放、循环混音，滑杆拉到 0 就是关掉那种声音。离开这个页面会自动停声。");
+  tip.style.cssText="font-size:13px;color:var(--sub);line-height:1.6;padding:12px 4px 2px";
+  body.appendChild(tip);
+  const credits=el("div","","录音来源（Wikimedia Commons / NASA）："+SOUNDS.map(s=>s[1]+" "+s[3]).join("；"));
+  credits.style.cssText="font-size:11px;color:var(--sub);line-height:1.6;padding:2px 4px 8px;word-break:break-all";
+  body.appendChild(credits);
+  onCleanup(()=>{if(timerInt)clearInterval(timerInt);playing=false;
+    SOUNDS.forEach(([k])=>{const a=audios[k];try{a.pause();a.removeAttribute("src");a.load()}catch(e){}})});
 };
 RENDER.music=body=>{
   const prefs=store.get("musicPrefs",{mode:"seq",volume:.85,rate:1,lastName:"",lastId:"",lastPos:0,autoplay:true});
