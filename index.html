@@ -1113,7 +1113,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="hero">
       <div class="hero-top">
         <div class="hero-logo">暮</div>
-        <h1>暮色工具箱<span class="ver" data-app-ver>v3.59</span></h1>
+        <h1>暮色工具箱<span class="ver" data-app-ver>v3.60</span></h1>
         <button class="theme-btn" id="themeBtn" aria-label="外观：跟随系统，点按切换" title="外观：跟随系统，点按切换">◐</button>
       </div>
       <p class="todayline" id="todayLine"></p>
@@ -1183,7 +1183,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
     <div class="card" style="text-align:center;padding:30px 20px">
       <div class="about-logo">暮</div>
       <h2 style="margin:0 0 4px;font-size:24px;font-weight:900">暮色工具箱</h2>
-      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.59</span> · 共 <span id="aboutCount"></span> 个工具</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">版本 <span data-app-ver>v3.60</span> · 共 <span id="aboutCount"></span> 个工具</p>
       <p class="about-studio">LX 工作室出品</p>
       <div class="about-actions">
         <button class="btn primary" id="aboutShare" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>分享给朋友</button>
@@ -1216,7 +1216,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
         <span id="imgCacheStat">正在读取缓存占用…</span>
       </div>
     </div>
-    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.59</span> · 感谢使用，欢迎分享给朋友</div>
+    <div class="about-foot"><b>LX 工作室出品</b><br>暮色工具箱 <span data-app-ver>v3.60</span> · 感谢使用，欢迎分享给朋友</div>
   </section>
 </div>
 
@@ -1294,7 +1294,7 @@ button,.tool-cell,.tab,.chip,.seg button{touch-action:manipulation}
    弹窗的新增/删除/修复日志与立即下载镜像多源回退与主逻辑一致，
    主逻辑加载后通过 window.__updState 接管下载。 */
 (function(){
-  var CUR={version:"3.59",code:359}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
+  var CUR={version:"3.60",code:360}; /* 发版必须同步改这里，否则更新弹窗会反复提示同一版本 */
   var RAW="https://raw.githubusercontent.com/jiqi45858-create/muse-toolbox/main/update.json";
   var URLS=[
     "https://gh-proxy.org/"+RAW,
@@ -2636,6 +2636,7 @@ const TOOLS=[
  {id:"music",name:"音乐播放器",cat:"media",glyph:"乐",desc:"导入本地歌曲，歌单播放"},
  {id:"vocal",name:"音乐去伴奏",cat:"media",glyph:"唱",desc:"导入歌曲提取人声变清唱，本地处理不上传"},
  {id:"ambience",name:"环境音效生成器",cat:"media",glyph:"境",desc:"16 种真实环境录音，混音助眠专注"},
+ {id:"reconcile",name:"朋友和好测试",cat:"fun",glyph:"和",desc:"23 道题梳理和好指数，五维解读"},
  {id:"comic",name:"漫画阅读器",cat:"media",glyph:"漫",desc:"本地图片集，条漫翻页书签"},
  {id:"news",name:"新闻聚合",cat:"query",glyph:"闻",desc:"分类新闻，公开源阅读缓存"},
  {id:"bazi",name:"八字排盘",cat:"fun",glyph:"命",desc:"四柱五行，娱乐版"},
@@ -2790,7 +2791,7 @@ function initHome(){
   $("#toolCount").textContent=TOOLS.length;
   $("#toolCount2").textContent=TOOLS.length;
   $("#aboutCount").textContent=TOOLS.length;
-  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.59";
+  const _ver=(window.__updState&&window.__updState.CUR&&window.__updState.CUR.version)||"3.60";
   document.querySelectorAll("[data-app-ver]").forEach(el=>el.textContent="v"+_ver);
   const _au=$("#aboutUpdate"); if(_au)_au.textContent="检查更新（当前 v"+_ver+"）";
   const now=new Date(),wk="日一二三四五六"[now.getDay()];
@@ -12999,6 +13000,142 @@ RENDER.ambience=body=>{
   onCleanup(()=>{if(timerInt)clearInterval(timerInt);playing=false;
     SOUNDS.forEach(([k])=>{const a=audios[k];try{a.pause();a.removeAttribute("src");a.load()}catch(e){}})});
 };
+RENDER.reconcile=body=>{
+  const DIMS=["和解意愿","感情基础","信任与安全感","沟通与理解","矛盾修复"];
+  /* 每题：[维度下标, 题干, 5 个选项（从低分到高分）]；矛盾修复维的选项由重到轻排列，分数越高代表伤痕越可修复 */
+  const Q=[
+   [0,"想到这位朋友时，你心里更接近哪种感觉？",["只想躲开，不想再有交集","有点烦躁，最好互不打扰","说不清，偶尔会想起 TA","有点想念，只是拉不下脸","很想念，希望我们能好起来"]],
+   [0,"如果 TA 明天主动发来一条普通消息，你会？",["直接不回，或拉黑算了","看了也不想回","可能会回个表情应付一下","会正常回复，顺势聊两句","会很开心，想把话说开"]],
+   [0,"你愿意为这段友谊先迈出一小步吗？",["不愿意，凭什么总是我","除非 TA 先低头我才考虑","看情况，心情好了也许","愿意发条低压力的消息试探","愿意主动约 TA 聊聊"]],
+   [0,"夜里想起你们闹僵的事，你更多是？",["越想越气，觉得不值得","庆幸自己抽身了","有点遗憾，但也能接受","常常后悔当时话说太重","一直惦记，想找机会弥补"]],
+   [0,"如果和好需要你先说一句软话，你觉得？",["绝无可能，我没做错","很难，面子过不去","看 TA 的态度再决定","可以，我不在乎谁先开口","完全可以，关系比面子重要"]],
+   [1,"你们认识多久、一起经历过多少事？",["刚认识不久，没什么交集","认识一阵子，交情比较浅","相处过一段时间，有过开心回忆","认识很久，经历过不少事","是多年老朋友，彼此知根知底"]],
+   [1,"在闹僵之前，你们相处得怎么样？",["一直有摩擦，早就想疏远","时好时坏，经常别扭","总体还行，偶尔小吵","一直挺合拍，很少红脸","非常亲近，像家人一样"]],
+   [1,"TA 在你生活里曾经扮演什么角色？",["可有可无的普通朋友","一起玩的搭子","聊得来的朋友","重要的倾诉对象","最信任的人之一"]],
+   [1,"回想你们最好的那段时光，你的感觉是？",["想不起来有什么特别好的","有过开心，但已经淡了","偶尔怀念","很怀念，那段时光很珍贵","那是我很宝贵的一段人生"]],
+   [1,"你们之间有没有共同的朋友圈或共同经历在维系？",["完全没有，各过各的","有一点，但不影响生活","有几个共同朋友，偶尔碰面","共同圈子不少，抬头不见低头见","生活高度交织，绕不开彼此"]],
+   [2,"你相信 TA 不是故意要伤害你吗？",["不信，TA 就是故意的","很难相信，TA 以前也有过","半信半疑","大体相信，多半是误会或情绪上头","完全相信，TA 不是那样的人"]],
+   [2,"如果把心里话说给 TA 听，你觉得安全吗？",["一点都不安全，怕被拿来攻击我","不太安全，要防着点","看说什么，小事可以","基本安全，TA 守得住秘密","很安全，什么都能说"]],
+   [2,"TA 以前有没有在你需要时真正帮过你？",["从来没有，只会添乱","很少，基本指望不上","帮过几次小忙","多次雪中送炭","关键时刻从没缺席过"]],
+   [2,"你担心和好之后同样的事会再发生吗？",["非常担心，几乎肯定会重演","挺担心的，TA 改不了","有点担心，但可以观察","不太担心，相信能说开","不担心，我们能吸取教训"]],
+   [2,"在 TA 面前，你能做真实的自己吗？",["不能，要一直小心翼翼","经常要看 TA 脸色","大多数时候可以","基本可以，很放松","完全可以，毫无负担"]],
+   [3,"你们平时有话能直说吗？",["完全不能，一说就吵","很难，总是绕弯子或冷战","小事能说，大事说不出口","大多能直说，偶尔别扭","什么都能摊开说，很坦诚"]],
+   [3,"吵架时，你们通常是怎么收场的？",["互相拉黑或绝交威胁","冷战很久，谁也不理谁","不了了之，心里留疙瘩","冷静后会聊聊，各退一步","当场就能说开，不隔夜"]],
+   [3,"你觉得 TA 能理解你的感受吗？",["完全不能，TA 只想着自己","很少理解，总是曲解我","有时能，有时不能","大多能理解，愿意听我说","很懂我，不用多解释"]],
+   [3,"如果坐下来谈，你有把握把话说清楚吗？",["没有，一开口就会失控","很难，怕越说越僵","需要准备一下，也许可以","可以，我能平静表达","完全可以，我们都愿意听对方说"]],
+   [4,"这次闹僵的导火索，严重程度更接近？",["触碰了底线，很难原谅","大事，伤到了根本","不算小事，心里一直过不去","小事，但当时情绪上头","鸡毛蒜皮，回头看不值一提"]],
+   [4,"冲突里有没有说出很伤人的话？",["说了很难听的话，翻旧账揭短","说了重话，现在想起来还难受","语气不好，但没到伤人地步","只是声音大了点","几乎没说重话，主要是冷战或误会"]],
+   [4,"这件事过去多久了，你心里的气消了多少？",["刚发生，气头上","过去一阵，还是很介意","气消了一半，偶尔想起会难受","基本消气了，只剩一点别扭","早就翻篇了，就差一个台阶"]],
+   [4,"除了这次，你们之间积压的旧账多吗？",["很多，新仇旧恨一起算","不少，一直没真正解决","有几件，心里有数","很少，基本就这一次","几乎没有，这是唯一一次闹僵"]]
+  ];
+  const BANDS=[
+   [80,"很值得试着开口","你们的感情底子还在，心里的意愿也已经很明确了。缺的往往只是一个台阶——先发一条低压力的消息，或者约一顿饭，把话慢慢说开。"],
+   [65,"可以慢慢靠近","这段友谊还有温度，只是需要一点耐心。不用急着谈对错，先恢复日常联系，让气氛软下来，再找机会聊那件事。"],
+   [50,"先给彼此一点时间","现在硬凑上去，可能两个人都不舒服。给彼此一段冷静期，期间保持基本的礼貌和善意，等情绪真正平了再决定要不要靠近。"],
+   [35,"距离也许更保护你","裂痕不浅，意愿也还在犹豫。维持距离不是绝情，而是先保护好自己。如果将来想起 TA 时不再难受，再考虑联系也不迟。"],
+   [0,"先照顾好自己","以你现在的状态，强行和好大概率会再次受伤。把精力放回自己身上，友谊的事可以先放一放——放下也是一种选择，不丢人。"]];
+  const DIM_TIP={
+   "和解意愿":"你现在最卡的是「想不想」——意愿还没真正回来时，不必逼自己，先顺其自然。",
+   "感情基础":"你们的底子相对薄，修复需要时间和新的共同经历，不是一句话就能补回来的。",
+   "信任与安全感":"信任是这里最脆弱的一环。就算联系，也建议从小事开始，慢慢观察对方是否值得重新托付。",
+   "沟通与理解":"你们缺的不是感情，而是好好说话的方式。真要谈，选一个都平静的时机，一次只说一件事。",
+   "矛盾修复":"这次的伤痕本身比较重。先让伤口结痂，急着和好反而容易把旧账一起翻出来。"};
+  let answers=new Array(Q.length).fill(-1),idx=0;
+  const wrap=el("div");body.appendChild(wrap);
+  const head=card(wrap);
+  head.innerHTML='<div style="font-size:21px;font-weight:800">朋友和好测试</div><div style="color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px">针对一段出现裂痕的友谊，从 5 个核心维度、23 道题温柔梳理「和好指数」。</div>';
+  const stage=el("div");wrap.appendChild(stage);
+  function showStart(){
+    stage.innerHTML="";answers=new Array(Q.length).fill(-1);idx=0;
+    const c=card(stage);
+    const tag=el("div","","开始之前");tag.style.cssText="display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:999px;padding:5px 16px;font-weight:800;font-size:14px;margin-bottom:12px";
+    c.appendChild(tag);
+    const items=[
+     "请在心里选定一位具体的朋友，回想你们最近的疏远、争吵或冷战，按此刻最真实的感受作答。每题的选项都不一样，没有标准答案，大概需要 4 ~ 6 分钟。",
+     "这是一份帮助你整理内心的自陈问卷，不能替代心理咨询，也不能替你做「要不要和好」的决定。分数高不代表必须复合，分数低也不代表你「太绝情」——它只反映你当下的意愿与安全感。",
+     "若你正在经历严重的人际伤害、恐吓或持续无法承受的情绪痛苦，请优先联系你信任的人，或向当地心理健康/危机支持资源求助。"];
+    items.forEach(t=>{const p=el("div","","●&nbsp;&nbsp;"+esc(t));p.style.cssText="font-size:15px;line-height:1.75;margin:10px 0";c.appendChild(p)});
+    const last=store.get("reconcileLast",null);
+    if(last&&typeof last.score==="number"){
+      const lp=el("div","","上次结果：和好指数 "+last.score+" 分"+(last.date?"（"+esc(last.date)+"）":""));
+      lp.style.cssText="color:var(--sub);font-size:13.5px;margin:12px 0 2px";c.appendChild(lp);
+    }
+    const b=el("button","btn primary block","▶ 开始测试");b.style.marginTop="14px";
+    b.onclick=()=>{idx=0;showQ()};c.appendChild(b);
+  }
+  function showQ(){
+    stage.innerHTML="";
+    const q=Q[idx],pct=Math.round((idx+1)/Q.length*100);
+    const c=card(stage);
+    const top=el("div");top.style.cssText="display:flex;justify-content:space-between;color:var(--sub);font-size:13.5px;font-weight:700";
+    top.innerHTML="<span>第 "+(idx+1)+" / "+Q.length+" 题</span><span>"+pct+"%</span>";c.appendChild(top);
+    const track=el("div");track.style.cssText="height:8px;border-radius:99px;background:var(--surface-low);margin:10px 0 18px;overflow:hidden";
+    const fill=el("div");fill.style.cssText="height:100%;border-radius:99px;background:var(--primary);width:"+pct+"%";track.appendChild(fill);c.appendChild(track);
+    const qt=el("div","",esc(q[1]));qt.style.cssText="font-size:18px;font-weight:750;line-height:1.55;margin-bottom:16px";c.appendChild(qt);
+    const optWrap=el("div");c.appendChild(optWrap);
+    const nav=el("div","row");nav.style.marginTop="16px";
+    const prev=el("button","btn","上一题");prev.disabled=idx===0;
+    const next=el("button","btn primary",idx===Q.length-1?"查看结果":"下一题");
+    const quit=el("button","btn","退出");quit.style.cssText="background:transparent;color:var(--primary);box-shadow:none";
+    nav.appendChild(prev);nav.appendChild(next);nav.appendChild(quit);c.appendChild(nav);
+    function paint(){
+      optWrap.innerHTML="";
+      q[2].forEach((t,i)=>{
+        const on=answers[idx]===i;
+        const o=el("button");
+        o.style.cssText="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid "+(on?"var(--primary)":"var(--outline-variant)")+";background:"+(on?"var(--secondary-container)":"var(--surface-low)")+";color:var(--on-surface);border-radius:16px;padding:15px 16px;font-size:15px;line-height:1.5;margin-bottom:10px;cursor:pointer";
+        o.innerHTML='<span style="flex:none;width:20px;height:20px;border-radius:50%;border:2px solid '+(on?"var(--primary)":"var(--outline-variant)")+';display:inline-flex;align-items:center;justify-content:center">'+(on?'<span style="width:11px;height:11px;border-radius:50%;background:var(--primary)"></span>':"")+"</span><span>"+esc(t)+"</span>";
+        o.onclick=()=>{answers[idx]=i;paint()};
+        optWrap.appendChild(o);
+      });
+      next.disabled=answers[idx]<0;
+    }
+    prev.onclick=()=>{if(idx>0){idx--;showQ()}};
+    next.onclick=()=>{if(answers[idx]<0)return;if(idx===Q.length-1)showResult();else{idx++;showQ()}};
+    quit.onclick=()=>showStart();
+    paint();
+  }
+  function scores(){
+    const sum=[0,0,0,0,0],cnt=[0,0,0,0,0];
+    Q.forEach((q,i)=>{sum[q[0]]+=answers[i];cnt[q[0]]++});
+    const dims=sum.map((v,i)=>Math.round(v/(cnt[i]*4)*100));
+    const total=Math.round(dims.reduce((a,b)=>a+b,0)/dims.length);
+    return{dims,total};
+  }
+  function showResult(){
+    stage.innerHTML="";
+    const{dims,total}=scores();
+    const band=BANDS.find(b=>total>=b[0])||BANDS[BANDS.length-1];
+    const lowI=dims.indexOf(Math.min.apply(null,dims));
+    const d=new Date(),dateStr=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    store.set("reconcileLast",{score:total,date:dateStr});
+    const c=card(stage);
+    const lab=el("div","","和好指数");lab.style.cssText="text-align:center;color:var(--sub);font-weight:750;font-size:14px";c.appendChild(lab);
+    const big=el("div","",String(total));big.style.cssText="text-align:center;font-size:64px;font-weight:900;line-height:1.15;color:var(--primary)";c.appendChild(big);
+    const verdict=el("div","",esc(band[1]));verdict.style.cssText="text-align:center;font-size:19px;font-weight:800;margin-bottom:18px";c.appendChild(verdict);
+    DIMS.forEach((name,i)=>{
+      const row=el("div");row.style.cssText="display:flex;align-items:center;gap:10px;margin:9px 0";
+      const nm=el("div","",esc(name));nm.style.cssText="flex:none;width:96px;font-size:13.5px;font-weight:700";
+      const track=el("div");track.style.cssText="flex:1;height:10px;border-radius:99px;background:var(--surface-low);overflow:hidden";
+      const fill=el("div");fill.style.cssText="height:100%;border-radius:99px;background:var(--primary);width:"+dims[i]+"%";track.appendChild(fill);
+      const sc=el("div","",String(dims[i]));sc.style.cssText="flex:none;width:34px;text-align:right;font-weight:800;font-size:14px";
+      row.appendChild(nm);row.appendChild(track);row.appendChild(sc);c.appendChild(row);
+    });
+    const read=el("div","",esc(band[2])+" "+esc(DIM_TIP[DIMS[lowI]]));
+    read.style.cssText="font-size:15px;line-height:1.8;margin-top:16px";c.appendChild(read);
+    const note=el("div","","分数只反映你当下的意愿与安全感，不替你做决定。全程本地计算，答案不上传。");
+    note.style.cssText="color:var(--sub);font-size:12.5px;line-height:1.6;margin-top:12px";c.appendChild(note);
+    const nav=el("div","row");nav.style.marginTop="16px";
+    const again=el("button","btn primary","再测一次");again.onclick=()=>showStart();
+    const copy=el("button","btn","复制结果");
+    copy.onclick=()=>{
+      const text="【朋友和好测试】和好指数 "+total+" 分 · "+band[1]+"\n"+DIMS.map((n,i)=>n+" "+dims[i]).join(" / ")+"\n"+band[2];
+      copyText(text,"结果已复制");
+    };
+    nav.appendChild(again);nav.appendChild(copy);c.appendChild(nav);
+  }
+  showStart();
+};
 RENDER.music=body=>{
   const prefs=store.get("musicPrefs",{mode:"seq",volume:.85,rate:1,lastName:"",lastId:"",lastPos:0,autoplay:true});
   let tracks=[],cur=-1,mode=prefs.mode||"seq",loading=true;
@@ -17801,7 +17938,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.59】LX 工作室出品，一个应用装下 102 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.60】LX 工作室出品，一个应用装下 103 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
@@ -17859,8 +17996,8 @@ initHome();
    }
    发布时把 UPDATE_URL 换成正式更新源地址（GitHub 仓库 update.json /
    Release 固定地址均可），下方镜像会自动兜底。 */
-const APP_VERSION="3.59";
-const APP_VERSION_CODE=359;
+const APP_VERSION="3.60";
+const APP_VERSION_CODE=360;
 const APK_GITHUB_URL="https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk";
 const APK_MIRROR_PREFIXES=["https://gh-proxy.com/","https://gh-proxy.org/","https://ghproxy.net/"];
 const APK_DOWNLOAD_FALLBACKS=APK_MIRROR_PREFIXES.map(function(prefix){return prefix+APK_GITHUB_URL}).concat([APK_GITHUB_URL]);
