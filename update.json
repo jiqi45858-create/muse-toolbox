@@ -1,11 +1,11 @@
 {
-  "version": "3.57",
-  "versionCode": 357,
+  "version": "3.58",
+  "versionCode": 358,
   "changelog": {
     "added": [],
     "removed": [],
     "fixed": [
-      "网页爬虫图片修复：补抓 og:image/twitter:image/video poster/JSON-LD 封面、网站图标和懒加载图片，多张照片合并去重成网格展示，封面排最前标注「封面」，每张可点开/保存并新增「全部保存」，连带爬的图片合并标注来源页"
+      "修复跨年横幅到期（2027-01-02）后首页初始化中断：工具页打不开、首页搜索和常用工具失效的问题，现已恢复正常"
     ]
   },
   "downloadUrl": "https://gh-proxy.com/https://github.com/jiqi45858-create/muse-toolbox/releases/download/apk-latest/Muse-Toolbox.apk",
