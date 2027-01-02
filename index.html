@@ -2630,6 +2630,7 @@ const TOOLS=[
  {id:"chip",name:"芯片排行",cat:"device",glyph:"芯",desc:"2026 全部芯片天梯，搜索对比"},
  {id:"rss",name:"RSS 阅读",cat:"query",glyph:"订",desc:"订阅源阅读，可自定义"},
  {id:"crawler",name:"网页爬虫",cat:"query",glyph:"爬",desc:"抓公开网页标题正文链接图片，可连带爬本站"},
+ {id:"ipcheck",name:"IP纯净度检测",cat:"query",glyph:"净",desc:"出口 IP 类型判定与纯净度估算评分"},
  {id:"hotsearch",name:"热搜榜",cat:"query",glyph:"热",desc:"微博知乎百度等热搜"},
  {id:"battery",name:"电池信息",cat:"device",glyph:"电",desc:"实时电量、预计充满与健康度估算"},
  {id:"meihua",name:"梅花易数",cat:"fun",glyph:"梅",desc:"时间数字起卦，体用解读"},
@@ -13193,6 +13194,150 @@ RENDER.chemistry=body=>quizEngine(body,{
   "兴趣与节奏":"兴趣和节奏差得最多。找一两件都喜欢的事固定一起做，比硬凑全部活动更有效。",
   "付出与回应":"付出不太平衡。把你的需要说出来，也看看对方是否愿意回应——双向才走得远。"}
 });
+RENDER.ipcheck=body=>{
+  const wrap=el("div");body.appendChild(wrap);
+  const head=card(wrap);
+  head.innerHTML='<div style="font-size:21px;font-weight:800">IP 纯净度检测</div><div style="color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px">检测当前出口 IP 的归属、类型与纯净度估算，也可手动输入任意 IP 查询。</div>';
+  const inputCard=card(wrap);
+  const row=el("div","row");
+  const input=el("input");input.placeholder="输入 IPv4 / IPv6，留空查本机出口";
+  input.style.cssText="flex:1;min-width:0;padding:13px 15px;border:1.5px solid var(--outline-variant);border-radius:14px;background:var(--surface-low);color:var(--on-surface);font-size:15px";
+  const goB=el("button","btn primary","检测");
+  row.appendChild(input);row.appendChild(goB);inputCard.appendChild(row);
+  const stage=el("div");wrap.appendChild(stage);
+  let lastText="";
+  function fetchT(url,ms){
+    return new Promise((res,rej)=>{
+      const c=("AbortController" in window)?new AbortController():null;
+      const t=setTimeout(()=>{if(c)c.abort();rej(new Error("timeout"))},ms||7000);
+      fetch(url,c?{signal:c.signal}:undefined).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(res,rej);
+    });
+  }
+  function normWho(d){if(!d||d.success===false||!d.ip)throw new Error("bad");
+    return{ip:d.ip,country:d.country||"",region:d.region||"",city:d.city||"",
+      isp:(d.connection&&d.connection.isp)||"",org:(d.connection&&d.connection.org)||"",
+      asn:(d.connection&&d.connection.asn)?"AS"+d.connection.asn:"",
+      type:(d.connection&&d.connection.type)||"",host:"",src:"ipwho.is"};}
+  function normSb(d){if(!d||!d.ip)throw new Error("bad");
+    return{ip:d.ip,country:d.country||"",region:d.region||"",city:d.city||"",
+      isp:d.isp||"",org:d.organization||d.asn_organization||"",
+      asn:d.asn?"AS"+d.asn:"",type:"",host:"",src:"ip.sb"};}
+  function normIs(d){if(!d||!d.ip)throw new Error("bad");
+    return{ip:d.ip,country:d.country||"",region:d.region||"",city:d.city||"",
+      isp:d.company||"",org:d.company||"",
+      asn:(d.asn||"").split(" ")[0]||"",type:"",host:d.hostname||"",src:"ipapi.is"};}
+  function normCo(d){if(!d||d.error||!d.ip)throw new Error("bad");
+    return{ip:d.ip,country:d.country_name||"",region:d.region||"",city:d.city||"",
+      isp:d.org||"",org:d.org||"",asn:d.asn||"",type:"",host:"",src:"ipapi.co"};}
+  function queryIp(ip){
+    const jobs=[
+      fetchT("https://ipwho.is/"+encodeURIComponent(ip)).then(normWho),
+      fetchT("https://api.ip.sb/geoip/"+encodeURIComponent(ip)).then(normSb),
+      fetchT("https://api.ipapi.is/?q="+encodeURIComponent(ip)).then(normIs),
+      fetchT("https://ipapi.co/"+encodeURIComponent(ip)+"/json/").then(normCo)];
+    return Promise.any(jobs);
+  }
+  function queryOwn(){
+    return Promise.any([
+      fetchT("https://ipwho.is/").then(normWho),
+      fetchT("https://api64.ipify.org?format=json").then(d=>queryIp(d.ip))]);
+  }
+  function judge(d){
+    const hay=((d.org||"")+" "+(d.isp||"")+" "+(d.host||"")).toLowerCase();
+    const isTor=/tor-exit|tor\.|exit node/.test(hay);
+    const isVpnKw=/\bvpn\b|proxy|proxies|anonym/.test(hay);
+    const isHostKw=/hosting|datacenter|data center|cloud|server|colo|vps/.test(hay);
+    let type="未知",deduct=[];
+    if(isTor){type="Tor 出口节点";deduct.push(["Tor 出口节点",45]);}
+    else if(d.type==="hosting"){type="机房 IDC";deduct.push(["机房 IDC IP，非住宅宽带",35]);}
+    else if(d.type==="mobile"){type="移动网络";deduct.push(["移动网络共享出口",5]);}
+    else if(d.type==="isp"||d.type==="residential"){type="住宅宽带（推断）";}
+    else if(isHostKw){type="疑似机房 IDC（推断）";deduct.push(["运营商名称含机房/云服务特征",30]);}
+    else{deduct.push(["接口未给出连接类型",10]);}
+    if(isVpnKw&&!isTor){type+=" · 疑似代理/VPN";deduct.push(["运营商/主机名含代理/VPN 特征",25]);}
+    let score=100-deduct.reduce((a,x)=>a+x[1],0);
+    score=Math.max(0,Math.min(100,score));
+    const grade=score>=90?"纯净":score>=75?"良好":score>=55?"一般":"风险较高";
+    const advice=score>=75?"刷视频、注册账号相对稳妥（仅供参考）":
+      score>=55?"刷视频没问题；注册账号可能弹验证，建议谨慎":
+      "刷视频可用；注册账号容易被拦或弹验证，不建议用它注册重要账号";
+    return{type,deduct,score,grade,advice};
+  }
+  function showLoading(msg){
+    stage.innerHTML="";
+    const c=card(stage);
+    c.innerHTML='<div style="text-align:center;padding:18px 0;color:var(--sub);font-weight:750">'+esc(msg||"检测中…")+'</div>';
+  }
+  function showError(){
+    stage.innerHTML="";
+    const c=card(stage);
+    c.innerHTML='<div style="font-size:16px;font-weight:800;margin-bottom:8px">检测失败</div><div style="color:var(--sub);font-size:14px;line-height:1.7">几个公开接口都没连上，可能是当前网络拦截或接口限流。换个网络或稍后再试，不会给你假数据。</div>';
+    const b=el("button","btn primary block","重新检测");b.style.marginTop="14px";
+    b.onclick=()=>run(input.value.trim());c.appendChild(b);
+  }
+  function showResult(d){
+    const j=judge(d);
+    stage.innerHTML="";
+    const c=card(stage);
+    const lab=el("div","","纯净度估算");lab.style.cssText="text-align:center;color:var(--sub);font-weight:750;font-size:14px";c.appendChild(lab);
+    const big=el("div","",String(j.score));big.style.cssText="text-align:center;font-size:64px;font-weight:900;line-height:1.15;color:var(--primary)";c.appendChild(big);
+    const gr=el("div","",esc(j.grade));gr.style.cssText="text-align:center;font-size:19px;font-weight:800;margin-bottom:16px";c.appendChild(gr);
+    const loc=[d.country,d.region,d.city].filter(Boolean).join(" · ")||"未知";
+    const rows=[["IP 地址",d.ip],["归属地",loc],["运营商",d.isp||"未知"],["组织",d.org||"未知"],
+      ["ASN",d.asn||"未知"],["IP 类型",j.type],["数据来源",d.src]];
+    rows.forEach(([k,v])=>{
+      const r=el("div");r.style.cssText="display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--outline-variant);font-size:14.5px";
+      r.innerHTML='<span style="flex:none;width:76px;color:var(--sub);font-weight:700">'+esc(k)+'</span><span style="word-break:break-all">'+esc(v)+"</span>";
+      c.appendChild(r);
+    });
+    const dt=el("div","","评分依据");dt.style.cssText="font-weight:800;margin:16px 0 6px";c.appendChild(dt);
+    if(!j.deduct.length){const p=el("div","","无扣分项：住宅宽带特征，未见代理/VPN/Tor 标记。");p.style.cssText="font-size:14px;line-height:1.7";c.appendChild(p);}
+    j.deduct.forEach(([t,n])=>{
+      const p=el("div","","· "+esc(t)+"，扣 "+n+" 分");p.style.cssText="font-size:14px;line-height:1.7";c.appendChild(p);
+    });
+    const adv=el("div","",esc(j.advice));adv.style.cssText="font-size:14.5px;line-height:1.75;margin-top:12px;font-weight:700";c.appendChild(adv);
+    const note=el("div","","这是基于公开接口数据的估算，不是任何平台的官方风控值；适用性建议仅供参考，不打包票。接口没给的字段如实标未知。");
+    note.style.cssText="color:var(--sub);font-size:12.5px;line-height:1.6;margin-top:10px";c.appendChild(note);
+    const rtc=el("div","","WebRTC 本地 IP 泄漏：检测中…");
+    rtc.style.cssText="font-size:14px;line-height:1.7;margin-top:14px;padding-top:12px;border-top:1px solid var(--outline-variant)";
+    c.appendChild(rtc);checkWebRTC(rtc);
+    const nav=el("div","row");nav.style.marginTop="16px";
+    const again=el("button","btn primary","重新检测");again.onclick=()=>run(input.value.trim());
+    const copy=el("button","btn","复制结果");
+    lastText="【IP 纯净度检测】"+d.ip+"\n归属地："+loc+"\n运营商："+(d.isp||"未知")+" / "+(d.asn||"未知")+
+      "\n类型："+j.type+"\n纯净度估算："+j.score+" 分（"+j.grade+"）\n"+j.advice;
+    copy.onclick=()=>copyText(lastText,"结果已复制");
+    nav.appendChild(again);nav.appendChild(copy);c.appendChild(nav);
+  }
+  function checkWebRTC(elm){
+    if(!window.RTCPeerConnection){elm.textContent="WebRTC 本地 IP 泄漏：当前浏览器不支持 WebRTC，无法检测。";return;}
+    const found=new Set();let done=false;
+    try{
+      const pc=new RTCPeerConnection({iceServers:[]});
+      pc.createDataChannel("x");
+      pc.onicecandidate=e=>{
+        if(!e.candidate){finish();return;}
+        const m=/candidate:\S+ \d+ \S+ \d+ (\S+) \d+ typ (\w+)/.exec(e.candidate.candidate||"");
+        if(m)found.add(m[1]+"（"+m[2]+"）");
+      };
+      pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>finish());
+      setTimeout(finish,3000);
+      function finish(){
+        if(done)return;done=true;try{pc.close()}catch(e){}
+        if(found.size)elm.textContent="WebRTC 本地 IP 泄漏：浏览器暴露了本地地址 "+Array.from(found).join("、")+"。用代理时若这里出现真实内网/公网地址，说明 WebRTC 可能绕过代理泄漏。";
+        else elm.textContent="WebRTC 本地 IP 泄漏：未读到本地地址（浏览器未暴露，或已被 mDNS 隐藏）。";
+      }
+    }catch(e){elm.textContent="WebRTC 本地 IP 泄漏：检测失败，浏览器未暴露本地地址。";}
+  }
+  function run(ip){
+    if(ip&&!/^[0-9a-fA-F:.]+$/.test(ip)){toast("IP 格式不对，检查一下");return;}
+    showLoading(ip?"正在查询 "+ip+" …":"正在检测当前出口 IP…");
+    (ip?queryIp(ip):queryOwn()).then(showResult).catch(showError);
+  }
+  goB.onclick=()=>run(input.value.trim());
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")run(input.value.trim())});
+  run("");
+};
 RENDER.music=body=>{
   const prefs=store.get("musicPrefs",{mode:"seq",volume:.85,rate:1,lastName:"",lastId:"",lastPos:0,autoplay:true});
   let tracks=[],cur=-1,mode=prefs.mode||"seq",loading=true;
@@ -17995,7 +18140,7 @@ initHome();
   function shareLink(){return SHARE_DOWNLOAD_URL||""}
   function sharePayload(){
     var link=shareLink();
-    var text="【暮色工具箱 v3.60】LX 工作室出品，一个应用装下 104 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
+    var text="【暮色工具箱 v3.60】LX 工作室出品，一个应用装下 105 个实用小工具：设备测评、影视短剧、壁纸头像、电台天气、日常计算全都有，免费无广告。快来下载体验吧！";
     text+=link?"\n下载体验："+link:"\n想体验的话找我拿安装包，装上就能用！";
     return {title:"暮色工具箱 · LX 工作室出品",text:text};
   }
